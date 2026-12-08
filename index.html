@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kinh Dịch Quán - Gieo Quẻ Lục Hào & Mai Hoa</title>
+    <title>Kinh Dịch Quán - Gieo Quẻ Lục Hào Nạp Giáp</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Serif & Be Vietnam Pro -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -38,7 +38,7 @@
     <style>
         body {
             background-color: #F7F3E8;
-            background-image: 
+            background-image:
                 radial-gradient(rgba(184, 134, 11, 0.08) 1px, transparent 0),
                 radial-gradient(rgba(158, 42, 43, 0.05) 1px, transparent 0);
             background-size: 32px 32px;
@@ -119,18 +119,18 @@
         }
 
         /* Chuẩn hóa màu sắc Hào Quẻ:
-           - Hào Dương (Nét liền): LUÔN LÀ MÀU ĐỎ SON
-           - Hào Âm (Nét đứt): LUÔN LÀ MÀU ĐEN MỰC
-           - Hào Động: Có viền/hào quang vàng đồng & nhãn riêng biệt để không nhầm màu sắc Âm/Dương */
+           - Hào Dương (Nét liền): MÀU ĐỎ SON
+           - Hào Âm (Nét đứt): MÀU ĐEN MỰC
+           - Hào Động: Viền vàng đồng nổi bật */
         .yao-yang {
-            height: 12px;
+            height: 11px;
             background: linear-gradient(90deg, #9E2A2B, #C03537, #9E2A2B);
             border-radius: 3px;
             box-shadow: 0 1px 2px rgba(158, 42, 43, 0.35);
         }
         .yao-yin-part {
-            height: 12px;
-            width: 43%;
+            height: 11px;
+            width: 44%;
             background: linear-gradient(90deg, #1E1B1C, #383234, #1E1B1C);
             border-radius: 3px;
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -161,8 +161,8 @@
 
     <!-- Header & Đồng hồ Real-time -->
     <header class="w-full border-b border-bronze/30 bg-paperDark/90 backdrop-blur-sm sticky top-0 z-30">
-        <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <!-- Thương hiệu -->
                 <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-full bg-cinnabar text-paper flex items-center justify-center border-2 border-bronzeLight shadow-md shrink-0">
@@ -170,12 +170,12 @@
                     </div>
                     <div>
                         <h1 class="font-serif text-xl sm:text-2xl font-bold text-cinnabar tracking-wide">KINH DỊCH QUÁN</h1>
-                        <p class="text-xs text-inkLight">Gieo Quẻ Lục Hào • Ngẫu Nhiên Thuần Khiết (CSPRNG)</p>
+                        <p class="text-xs text-inkLight">Gieo Quẻ Lục Hào Nạp Giáp • Ngẫu Nhiên Thuần Khiết (CSPRNG)</p>
                     </div>
                 </div>
 
-                <!-- Đồng hồ Dương lịch, Âm lịch & Can Chi -->
-                <div class="bg-paper border border-bronze/40 rounded-xl px-3.5 py-2 shadow-inner flex flex-wrap items-center justify-between md:justify-end gap-x-4 gap-y-1 text-xs sm:text-sm">
+                <!-- Đồng hồ Dương lịch, Âm lịch, Can Chi & Tuần Không -->
+                <div class="bg-paper border border-bronze/40 rounded-xl px-3.5 py-2 shadow-inner flex flex-wrap items-center justify-between lg:justify-end gap-x-3 gap-y-1 text-xs sm:text-sm">
                     <div class="flex items-center gap-2">
                         <span class="inline-block w-2 h-2 rounded-full bg-cinnabar animate-pulse"></span>
                         <span id="clock-solar" class="font-mono font-bold text-ink">--:--:-- • --/--/----</span>
@@ -184,9 +184,10 @@
                     <div id="clock-lunar" class="font-serif font-semibold text-cinnabar">
                         Đang tính lịch Âm...
                     </div>
-                    <div class="w-full md:w-auto text-[11px] sm:text-xs text-inkLight font-medium border-t md:border-t-0 pt-1 md:pt-0 border-bronze/20 flex flex-wrap items-center gap-2">
+                    <div class="w-full lg:w-auto text-[11px] sm:text-xs text-inkLight font-medium border-t lg:border-t-0 pt-1 lg:pt-0 border-bronze/20 flex flex-wrap items-center gap-2">
                         <span id="canchi-full">Năm ... • Tháng ... • Ngày ... • Giờ ...</span>
                         <span id="solar-term" class="px-1.5 py-0.5 rounded bg-bronze/15 text-bronze font-semibold">Tiết: ...</span>
+                        <span id="tuan-khong-badge" class="px-1.5 py-0.5 rounded bg-cinnabar/10 text-cinnabar font-semibold">Tuần Không: ...</span>
                     </div>
                 </div>
             </div>
@@ -194,7 +195,7 @@
     </header>
 
     <!-- Nội dung chính -->
-    <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 flex-grow space-y-6">
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 flex-grow space-y-6">
 
         <!-- Bước 1: Khởi tâm & Đặt câu hỏi -->
         <section class="traditional-card rounded-2xl p-5 sm:p-6">
@@ -205,17 +206,18 @@
                 </label>
                 <span class="text-xs text-inkLight italic">"Tâm thành thì linh, vô sự bất chiếm"</span>
             </div>
-            
+
             <div class="flex flex-col sm:flex-row gap-3">
-                <input 
-                    type="text" 
-                    id="question-input" 
-                    placeholder="Nhập điều bạn đang trăn trở (VD: Công việc sắp tới có thuận lợi không? Có nên đầu tư lúc này?)..." 
+                <input
+                    type="text"
+                    id="question-input"
+                    placeholder="Nhập điều bạn đang trăn trở (VD: Công việc sắp tới có thuận lợi không? Người này có duyên với mình không?)..."
                     class="flex-grow px-4 py-3 rounded-xl bg-white border border-bronze/40 focus:border-cinnabar focus:ring-2 focus:ring-cinnabar/20 outline-none text-ink placeholder:text-inkLight/50 text-sm sm:text-base transition"
                 >
-                <button 
+                <button
                     id="btn-reset"
-                    onclick="resetDivination()" 
+                    type="button"
+                    onclick="resetDivination()"
                     class="px-4 py-3 rounded-xl border border-bronze/50 bg-paperDark hover:bg-bronze/20 active:scale-[0.98] text-ink font-semibold text-sm flex items-center justify-center gap-2 transition shrink-0 cursor-pointer select-none"
                     title="Làm mới bàn gieo để gieo quẻ mới"
                 >
@@ -229,7 +231,7 @@
 
         <!-- Bước 2: Gieo đồng xu & Đồ hình 6 hào trực tiếp -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
+
             <!-- Cột trái: Bàn tung 3 đồng xu (7 cột) -->
             <div class="lg:col-span-7 traditional-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
                 <div>
@@ -244,7 +246,7 @@
                     </div>
 
                     <p class="text-xs sm:text-sm text-inkLight mb-5 leading-relaxed">
-                        Mỗi lần bấm nút, hệ thống trộn <strong>nhiễu phần cứng (Crypto API)</strong> cùng <strong>mốc thời gian mili-giây & tọa độ nhấp chuột</strong> để tạo kết quả khách quan nhất. Quy ước: <span class="text-bronze font-semibold">Mặt Ngửa (Chữ) = 3</span>, <span class="text-ink font-semibold">Mặt Sấp (Hoa văn) = 2</span>.
+                        Mỗi lần bấm nút, hệ thống trộn <strong>nhiễu phần cứng (Crypto API)</strong> cùng <strong>mốc thời gian mili-giây & tọa độ nhấp chuột</strong> để tạo kết quả công tâm. Quy ước: <span class="text-bronze font-semibold">Mặt Ngửa (Chữ) = 3</span>, <span class="text-ink font-semibold">Mặt Sấp (Hoa văn) = 2</span>.
                     </p>
 
                     <!-- Hiển thị 3 đồng xu cổ -->
@@ -255,7 +257,7 @@
                                 <div class="coin-container">
                                     <div id="coin-0" class="coin">
                                         <div class="coin-face coin-yang">
-                                            <div class="coin-hole flex items-center justify-center"></div>
+                                            <div class="coin-hole"></div>
                                             <span class="absolute top-1.5 font-serif text-[10px] sm:text-xs font-bold">乾</span>
                                             <span class="absolute bottom-1.5 font-serif text-[10px] sm:text-xs font-bold">隆</span>
                                             <span class="absolute left-1.5 font-serif text-[10px] sm:text-xs font-bold">寶</span>
@@ -308,9 +310,10 @@
 
                 <!-- Các nút bấm gieo xu -->
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <button 
+                    <button
                         id="btn-toss-one"
-                        onclick="handleTossOne(event)" 
+                        type="button"
+                        onclick="handleTossOne(event)"
                         class="flex-grow py-3.5 px-5 rounded-xl bg-cinnabar hover:bg-cinnabarHover active:scale-[0.99] text-white font-semibold text-base shadow-lg shadow-cinnabar/25 border border-bronzeLight/40 flex items-center justify-center gap-2 transition cursor-pointer"
                     >
                         <svg class="w-5 h-5 text-bronzeLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -319,16 +322,17 @@
                         <span id="btn-toss-text">Gieo Hào 1 (Lần 1/6)</span>
                     </button>
 
-                    <button 
+                    <button
                         id="btn-toss-all"
-                        onclick="handleTossAll(event)" 
+                        type="button"
+                        onclick="handleTossAll(event)"
                         class="py-3.5 px-4 rounded-xl bg-paperDark hover:bg-bronze/20 text-ink font-medium text-sm border border-bronze/50 flex items-center justify-center gap-1.5 transition shrink-0 cursor-pointer"
                         title="Tự động gieo đủ 6 hào ngay lập tức"
                     >
                         <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                         </svg>
-                        <span>Gieo nhanh 1 lần</span>
+                        <span>Gieo nhanh 6 hào</span>
                     </button>
                 </div>
             </div>
@@ -338,11 +342,11 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="font-serif text-lg font-bold text-ink">Đồ Hình Lục Hào</h3>
-                        <span class="text-xs text-inkLight">Xếp từ dưới lên (Hào 1 → 6)</span>
+                        <span class="text-xs text-inkLight">Lập từ dưới lên (Hào 1 → 6)</span>
                     </div>
 
                     <!-- Khung chứa 6 hào (Hiển thị từ trên xuống: Hào 6 ở đỉnh, Hào 1 ở đáy) -->
-                    <div id="live-lines-container" class="space-y-2.5 my-4 bg-paperDark/50 p-4 rounded-xl border border-bronze/25">
+                    <div id="live-lines-container" class="space-y-2 my-4 bg-paperDark/50 p-3.5 rounded-xl border border-bronze/25">
                         <!-- Được render bằng JS -->
                     </div>
                 </div>
@@ -372,24 +376,25 @@
             </div>
         </section>
 
-        <!-- Bước 3: Kết quả luận quẻ & Sao chép gửi AI (Ẩn cho đến khi gieo đủ 6 hào) -->
+        <!-- Bước 3: Kết quả Lục Hào Nạp Giáp & Sao chép gửi AI (Ẩn cho đến khi gieo đủ 6 hào) -->
         <section id="result-section" class="hidden space-y-6">
-            
+
             <!-- Banner Copy Text nổi bật -->
             <div class="traditional-card rounded-2xl p-5 sm:p-6 border-2 border-cinnabar/60 bg-gradient-to-r from-[#FCF9F2] via-[#F9F1DF] to-[#FCF9F2]">
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                     <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="px-2.5 py-0.5 rounded-md bg-cinnabar text-white text-xs font-bold uppercase tracking-wider">Hoàn tất lập quẻ</span>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-md bg-cinnabar text-white text-xs font-bold uppercase tracking-wider">Hoàn tất Lục Hào</span>
                             <h3 class="font-serif text-lg sm:text-xl font-bold text-ink">Xuất Dữ Liệu Để Nhờ AI Luận Giải</h3>
                         </div>
                         <p class="text-xs sm:text-sm text-inkLight">
-                            Bấm nút bên cạnh để sao chép đầy đủ câu hỏi, thời gian Can Chi, <strong>sơ đồ hình gạch mô phỏng từng hào (kèm chú thích màu Đỏ/Đen & Động/Tĩnh)</strong> để dán vào khung chat AI.
+                            Bao gồm câu hỏi, <strong>THỜI ĐIỂM KHỞI QUẺ (NHẬT NGUYỆT KIẾN)</strong> kèm giờ phút giây thực tế lúc gieo, Cung/Thế/Ứng/Tuần Không, <strong>sơ đồ ký tự gạch có ghi chú màu sắc</strong>, bảng Lục Thân - Địa Chi - Lục Thú và Phục Tàng.
                         </p>
                     </div>
 
-                    <button 
-                        onclick="copyResultForAI()" 
+                    <button
+                        type="button"
+                        onclick="copyResultForAI()"
                         class="w-full md:w-auto py-3.5 px-6 rounded-xl bg-jade hover:bg-[#234735] active:scale-[0.98] text-white font-semibold text-sm sm:text-base shadow-lg shadow-jade/25 border border-bronzeLight/50 flex items-center justify-center gap-2.5 transition shrink-0 cursor-pointer"
                     >
                         <svg class="w-5 h-5 text-bronzeLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -402,17 +407,38 @@
                 <!-- Xem trước nội dung văn bản sẽ copy -->
                 <details class="mt-4 group" open>
                     <summary class="text-xs font-semibold text-bronze hover:text-cinnabar cursor-pointer select-none flex items-center gap-1">
-                        <span>Xem trước nội dung văn bản sẽ sao chép (Kèm sơ đồ ký tự gạch & màu sắc)</span>
+                        <span>Xem trước nội dung văn bản sẽ sao chép</span>
                         <svg class="w-4 h-4 transform group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </summary>
                     <pre id="copy-preview-box" class="mt-2 p-3.5 rounded-xl bg-paperDark border border-bronze/30 text-[11px] sm:text-xs font-mono text-ink whitespace-pre-wrap leading-relaxed select-all overflow-x-auto"></pre>
                 </details>
             </div>
 
+            <!-- Khung thông tin tổng quan Bát Cung & Thời điểm khởi quẻ -->
+            <div class="traditional-card rounded-2xl p-5 sm:p-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                    <div class="p-3.5 rounded-xl bg-paper border border-bronze/25">
+                        <div class="text-[11px] uppercase font-bold text-bronze mb-1">Cung & Ngũ Hành Bản Mệnh</div>
+                        <div id="meta-palace" class="font-serif text-base font-bold text-ink">--</div>
+                        <div id="meta-the-ung" class="text-xs text-inkLight mt-1">--</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-paper border border-bronze/25">
+                        <div class="text-[11px] uppercase font-bold text-cinnabar mb-1">Thời Điểm Khởi Quẻ (Khóa Real-time)</div>
+                        <div id="meta-locked-time" class="font-mono font-bold text-ink">--</div>
+                        <div id="meta-canchi" class="text-xs text-inkLight mt-1">--</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-paper border border-bronze/25">
+                        <div class="text-[11px] uppercase font-bold text-jade mb-1">Tuần Không & Phục Tàng</div>
+                        <div id="meta-tuan-khong" class="font-bold text-ink">--</div>
+                        <div id="meta-phuc-tang" class="text-xs text-inkLight mt-1">--</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- So sánh Quẻ Chủ & Quẻ Biến -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                <!-- Quẻ Chủ (Hiện tại) -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+                <!-- Quẻ Chủ (Bảng Lục Hào đầy đủ) -->
                 <div class="traditional-card rounded-2xl p-5 sm:p-6">
                     <div class="border-b border-bronze/30 pb-3 mb-4 flex items-start justify-between gap-2">
                         <div>
@@ -424,25 +450,23 @@
                         </div>
                     </div>
 
-                    <!-- Đồ hình Quẻ Chủ kèm Lục Thú & Huy hiệu Hào Động -->
-                    <div id="primary-hex-diagram" class="space-y-2.5 bg-paperDark/50 p-3.5 sm:p-4 rounded-xl border border-bronze/20 mb-4">
+                    <!-- Bảng Lục Hào Quẻ Chủ -->
+                    <div id="primary-hex-diagram" class="space-y-2 bg-paperDark/50 p-3 sm:p-4 rounded-xl border border-bronze/20 mb-4 overflow-x-auto">
                         <!-- Render bởi JS -->
                     </div>
 
                     <!-- Ý nghĩa Quẻ Chủ -->
-                    <div class="space-y-2.5 text-sm">
-                        <div class="p-3.5 rounded-xl bg-paper border border-bronze/20">
-                            <span class="font-serif font-bold text-cinnabar">Hình tượng & Quái từ: </span>
-                            <span id="primary-hex-desc" class="text-ink leading-relaxed">--</span>
-                        </div>
+                    <div class="p-3.5 rounded-xl bg-paper border border-bronze/20 text-sm">
+                        <span class="font-serif font-bold text-cinnabar">Hình tượng & Quái từ: </span>
+                        <span id="primary-hex-desc" class="text-ink leading-relaxed">--</span>
                     </div>
                 </div>
 
-                <!-- Quẻ Biến (Xu hướng / Kết quả) -->
+                <!-- Quẻ Biến (Bảng Lục Hào sau khi biến) -->
                 <div class="traditional-card rounded-2xl p-5 sm:p-6">
                     <div class="border-b border-bronze/30 pb-3 mb-4 flex items-start justify-between gap-2">
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-jade">Quẻ Biến (Xu hướng / Kết quả)</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-jade">Quẻ Biến (Xu hướng / Chuyển hóa)</span>
                             <h3 id="changed-hex-name" class="font-serif text-xl sm:text-2xl font-bold text-ink mt-0.5">--</h3>
                         </div>
                         <div class="text-right shrink-0">
@@ -450,27 +474,25 @@
                         </div>
                     </div>
 
-                    <!-- Đồ hình Quẻ Biến -->
-                    <div id="changed-hex-diagram" class="space-y-2.5 bg-paperDark/50 p-3.5 sm:p-4 rounded-xl border border-bronze/20 mb-4">
+                    <!-- Bảng Quẻ Biến -->
+                    <div id="changed-hex-diagram" class="space-y-2 bg-paperDark/50 p-3 sm:p-4 rounded-xl border border-bronze/20 mb-4 overflow-x-auto">
                         <!-- Render bởi JS -->
                     </div>
 
                     <!-- Ý nghĩa Quẻ Biến -->
-                    <div class="space-y-2.5 text-sm">
-                        <div class="p-3.5 rounded-xl bg-paper border border-bronze/20">
-                            <span class="font-serif font-bold text-jade">Ý nghĩa Quẻ Biến: </span>
-                            <span id="changed-hex-desc" class="text-ink leading-relaxed">--</span>
-                        </div>
+                    <div class="p-3.5 rounded-xl bg-paper border border-bronze/20 text-sm">
+                        <span class="font-serif font-bold text-jade">Ý nghĩa Quẻ Biến: </span>
+                        <span id="changed-hex-desc" class="text-ink leading-relaxed">--</span>
                     </div>
                 </div>
 
             </div>
 
-            <!-- Phân tích Hào Động -->
+            <!-- Phân tích Hào Động & Phục Tàng -->
             <div class="traditional-card rounded-2xl p-5 sm:p-6">
                 <h3 class="font-serif text-lg font-bold text-ink mb-3 flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-cinnabar"></span>
-                    Luận Điểm Hào Động & Vị Trí Trong Quẻ
+                    Luận Điểm Hào Động, Phục Tàng & Vị Trí Hào
                 </h3>
                 <div id="changing-lines-analysis" class="space-y-3 text-sm text-ink leading-relaxed">
                     <!-- Render bởi JS -->
@@ -483,19 +505,26 @@
 
     <!-- Footer -->
     <footer class="w-full border-t border-bronze/30 bg-paperDark/60 py-4 mt-8">
-        <div class="max-w-5xl mx-auto px-4 text-center text-xs text-inkLight space-y-1">
-            <p class="font-serif font-semibold text-ink">Kinh Dịch Quán — Công Cụ Gieo Quẻ Lục Hào & Lịch Vạn Niên</p>
-            <p>Thuật toán ngẫu nhiên sử dụng Web Crypto API (CSPRNG) kết hợp Entropy tương tác thực tế của người dùng.</p>
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-inkLight space-y-1">
+            <p class="font-serif font-semibold text-ink">Kinh Dịch Quán — Công Cụ Gieo Quẻ Lục Hào Nạp Giáp & Lịch Vạn Niên</p>
+            <p>Ngẫu nhiên hóa bằng Web Crypto API (CSPRNG) kết hợp Entropy tương tác người dùng.</p>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT: LỊCH ÂM, THUẬT TOÁN CÔNG TÂM, 64 QUẺ & XUẤT COPY TEXT -->
+    <!-- JAVASCRIPT: LỊCH ÂM, THUẬT TOÁN CÔNG TÂM, LỤC HÀO NẠP GIÁP & XUẤT COPY TEXT -->
     <script>
         /* ==========================================================================
-           1. THUẬT TOÁN LỊCH ÂM VIỆT NAM & CAN CHI (Chuẩn Hồ Ngọc Đức)
+           1. THUẬT TOÁN LỊCH ÂM VIỆT NAM, CAN CHI & TUẦN KHÔNG
            ========================================================================== */
         const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
         const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+        const CHI_ELEMENT = {
+            "Tý": "Thủy", "Hợi": "Thủy",
+            "Dần": "Mộc", "Mão": "Mộc",
+            "Tỵ": "Hỏa", "Ngọ": "Hỏa",
+            "Thân": "Kim", "Dậu": "Kim",
+            "Thìn": "Thổ", "Tuất": "Thổ", "Sửu": "Thổ", "Mùi": "Thổ"
+        };
         const TIET_KHI = [
             "Xuân Phân", "Thanh Minh", "Cốc Vũ", "Lập Hạ", "Tiểu Mãn", "Mang Chủng",
             "Hạ Chí", "Tiểu Thử", "Đại Thử", "Lập Thu", "Xử Thử", "Bạch Lộ",
@@ -622,6 +651,20 @@
             return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap, jd: dayNumber };
         }
 
+        // Tính Tuần Không (2 Địa Chi trống trong tuần Giáp 10 ngày)
+        function getTuanKhong(dayCanIdx, dayChiIdx) {
+            // Khoảng cách từ Chi hiện tại lùi về Chi của ngày Giáp trong tuần đó
+            // Ví dụ: Giáp Dần -> canIdx=0, chiIdx=2 -> tuanStartChi = (2 - 0 + 12) % 12 = 2 (Dần).
+            // Trong tuần Giáp Dần (10 ngày: Dần..Hợi, thiếu Tý, Sửu) -> Tuần Không là Tuất, Hợi?
+            // Chuẩn Can Chi: Giáp Tý (0,0) -> hết Quý Dậu (9,9) -> còn Tuất (10), Hợi (11) không có Can -> Tuần Không là Tuất - Hợi.
+            // Công thức chuẩn: chi tại vị trí (canIdx) là chi của ngày Giáp: giapChiIdx = (dayChiIdx - dayCanIdx + 12) % 12.
+            // Tuần Không gồm 2 chi kế tiếp sau vị trí thứ 10 của tuần (tức là +10 và +11 từ giapChiIdx).
+            const giapChiIdx = (dayChiIdx - dayCanIdx + 12) % 12;
+            const void1 = CHI[(giapChiIdx + 10) % 12];
+            const void2 = CHI[(giapChiIdx + 11) % 12];
+            return [void1, void2];
+        }
+
         function getCanChiInfo(dateObj) {
             const dd = dateObj.getDate();
             const mm = dateObj.getMonth() + 1;
@@ -629,18 +672,15 @@
             const hh = dateObj.getHours();
 
             const lunar = convertSolar2Lunar(dd, mm, yy, 7);
-            
-            // Can Chi Năm
+
             const yearCanIdx = (lunar.year + 6) % 10;
             const yearChiIdx = (lunar.year + 8) % 12;
             const yearCanChi = `${CAN[yearCanIdx]} ${CHI[yearChiIdx]}`;
 
-            // Can Chi Tháng
             const monthCanIdx = (lunar.year * 12 + lunar.month + 3) % 10;
             const monthChiIdx = (lunar.month + 1) % 12;
             const monthCanChi = `${CAN[monthCanIdx]} ${CHI[monthChiIdx]}`;
 
-            // Can Chi Ngày (Giờ Tý 23h-1h tính sang ngày mới theo Dịch lý)
             let effectiveJd = lunar.jd;
             if (hh >= 23) effectiveJd += 1;
 
@@ -648,14 +688,13 @@
             const dayChiIdx = (effectiveJd + 1) % 12;
             const dayCanChi = `${CAN[dayCanIdx]} ${CHI[dayChiIdx]}`;
 
-            // Can Chi Giờ
             const hourChiIdx = Math.floor((hh + 1) / 2) % 12;
             const hourCanIdx = (dayCanIdx * 2 + hourChiIdx) % 10;
             const hourCanChi = `${CAN[hourCanIdx]} ${CHI[hourChiIdx]}`;
 
-            // Tiết khí
             const termIdx = getSunLongitudeExact(lunar.jd + (hh / 24), 7);
             const tietKhi = TIET_KHI[termIdx];
+            const tuanKhong = getTuanKhong(dayCanIdx, dayChiIdx);
 
             return {
                 lunar,
@@ -664,24 +703,174 @@
                 dayCanChi,
                 dayCanIdx,
                 hourCanChi,
-                tietKhi
+                tietKhi,
+                tuanKhong
             };
         }
 
         /* ==========================================================================
-           2. CƠ SỞ DỮ LIỆU BÁT QUÁI & 64 QUẺ KINH DỊCH
-           Quy ước bit (từ Hào 1 dưới cùng lên Hào 6 trên cùng): 1 = Dương, 0 = Âm
+           2. CƠ SỞ DỮ LIỆU BÁT QUÁI, BÁT CUNG, NẠP GIÁP & 64 QUẺ KINH DỊCH
+           Bit string từ Hào 1 (index 0) đến Hào 6 (index 5): '1' = Dương, '0' = Âm
            ========================================================================== */
         const TRIGRAM_MAP = {
-            "111": { name: "Càn", nature: "Thiên" },
-            "110": { name: "Đoài", nature: "Trạch" },
-            "101": { name: "Ly", nature: "Hỏa" },
-            "100": { name: "Chấn", nature: "Lôi" },
-            "011": { name: "Tốn", nature: "Phong" },
-            "010": { name: "Khảm", nature: "Thủy" },
-            "001": { name: "Cấn", nature: "Sơn" },
-            "000": { name: "Khôn", nature: "Địa" }
+            "111": { name: "Càn", nature: "Thiên", element: "Kim" },
+            "110": { name: "Đoài", nature: "Trạch", element: "Kim" },
+            "101": { name: "Ly", nature: "Hỏa", element: "Hỏa" },
+            "100": { name: "Chấn", nature: "Lôi", element: "Mộc" },
+            "011": { name: "Tốn", nature: "Phong", element: "Mộc" },
+            "010": { name: "Khảm", nature: "Thủy", element: "Thủy" },
+            "001": { name: "Cấn", nature: "Sơn", element: "Thổ" },
+            "000": { name: "Khôn", nature: "Địa", element: "Thổ" }
         };
+
+        // Địa Chi nạp cho từng Quẻ Đơn (Hạ quái: Hào 1-2-3; Thượng quái: Hào 4-5-6) theo chuẩn Lục Hào Nạp Giáp
+        const LOWER_TRIGRAM_BRANCHES = {
+            "111": ["Tý", "Dần", "Thìn"],     // Càn hạ: Tý, Dần, Thìn
+            "110": ["Tỵ", "Mão", "Sửu"],     // Đoài hạ: Tỵ, Mão, Sửu
+            "101": ["Mão", "Sửu", "Hợi"],    // Ly hạ: Mão, Sửu, Hợi
+            "100": ["Tý", "Dần", "Thìn"],     // Chấn hạ: Tý, Dần, Thìn
+            "011": ["Sửu", "Hợi", "Dậu"],    // Tốn hạ: Sửu, Hợi, Dậu
+            "010": ["Dần", "Thìn", "Ngọ"],    // Khảm hạ: Dần, Thìn, Ngọ
+            "001": ["Thìn", "Ngọ", "Thân"],   // Cấn hạ: Thìn, Ngọ, Thân
+            "000": ["Ngọ", "Thân", "Tuất"]    // Khôn hạ: Ngọ, Thân, Tuất
+        };
+
+        const UPPER_TRIGRAM_BRANCHES = {
+            "111": ["Ngọ", "Thân", "Tuất"],   // Càn thượng: Ngọ, Thân, Tuất
+            "110": ["Hợi", "Dậu", "Mùi"],    // Đoài thượng: Hợi, Dậu, Mùi
+            "101": ["Dậu", "Mùi", "Tỵ"],     // Ly thượng: Dậu, Mùi, Tỵ
+            "100": ["Ngọ", "Thân", "Tuất"],   // Chấn thượng: Ngọ, Thân, Tuất
+            "011": ["Mùi", "Tỵ", "Mão"],     // Tốn thượng: Mùi, Tỵ, Mão
+            "010": ["Thân", "Tuất", "Tý"],   // Khảm thượng: Thân, Tuất, Tý
+            "001": ["Tuất", "Tý", "Dần"],    // Cấn thượng: Tuất, Tý, Dần
+            "000": ["Tý", "Dần", "Thìn"]     // Khôn thượng: Tý, Dần, Thìn
+        };
+
+        // Bát Cung: 8 quẻ Thuần và thứ tự biến hào để xác định Cung, Thế, Ứng
+        const EIGHT_PALACES = [
+            { palaceKey: "111", palaceName: "Càn", element: "Kim", pureName: "Thuần Càn" },
+            { palaceKey: "110", palaceName: "Đoài", element: "Kim", pureName: "Thuần Đoài" },
+            { palaceKey: "101", palaceName: "Ly", element: "Hỏa", pureName: "Thuần Ly" },
+            { palaceKey: "100", palaceName: "Chấn", element: "Mộc", pureName: "Thuần Chấn" },
+            { palaceKey: "011", palaceName: "Tốn", element: "Mộc", pureName: "Thuần Tốn" },
+            { palaceKey: "010", palaceName: "Khảm", element: "Thủy", pureName: "Thuần Khảm" },
+            { palaceKey: "001", palaceName: "Cấn", element: "Thổ", pureName: "Thuần Cấn" },
+            { palaceKey: "000", palaceName: "Khôn", element: "Thổ", pureName: "Thuần Khôn" }
+        ];
+
+        // Quy tắc sinh khắc Ngũ Hành để tính Lục Thân
+        // Hành: Mộc -> Hỏa -> Thổ -> Kim -> Thủy -> Mộc
+        const ELEMENT_ORDER = ["Mộc", "Hỏa", "Thổ", "Kim", "Thủy"];
+
+        function getLucThan(palaceElement, lineElement) {
+            if (palaceElement === lineElement) return "Huynh Đệ";
+            const pIdx = ELEMENT_ORDER.indexOf(palaceElement);
+            const lIdx = ELEMENT_ORDER.indexOf(lineElement);
+
+            // lineElement sinh palaceElement (lIdx + 1 === pIdx) => Phụ Mẫu
+            if ((lIdx + 1) % 5 === pIdx) return "Phụ Mẫu";
+            // palaceElement sinh lineElement (pIdx + 1 === lIdx) => Tử Tôn
+            if ((pIdx + 1) % 5 === lIdx) return "Tử Tôn";
+            // palaceElement khắc lineElement (pIdx + 2 === lIdx) => Thê Tài
+            if ((pIdx + 2) % 5 === lIdx) return "Thê Tài";
+            // lineElement khắc palaceElement (lIdx + 2 === pIdx) => Quan Quỷ
+            if ((lIdx + 2) % 5 === pIdx) return "Quan Quỷ";
+
+            return "Huynh Đệ";
+        }
+
+        function flipBit(bits, index0Based) {
+            const arr = bits.split('');
+            arr[index0Based] = arr[index0Based] === '1' ? '0' : '1';
+            return arr.join('');
+        }
+
+        // Xác định Cung, Thế, Ứng cho bất kỳ quẻ 6-bit nào
+        function analyzePalaceAndTheUng(bits) {
+            for (const p of EIGHT_PALACES) {
+                // Bậc 0: Thuần quẻ (Thế 6, Ứng 3)
+                if (bits === p.palaceKey + p.palaceKey) {
+                    return { palace: p, rankLabel: "Bát Thuần", the: 6, ung: 3 };
+                }
+                // Bậc 1: Nhất thế (biến hào 1 -> Thế 1, Ứng 4)
+                let cur = flipBit(p.palaceKey + p.palaceKey, 0);
+                if (bits === cur) return { palace: p, rankLabel: "Nhất Thế", the: 1, ung: 4 };
+
+                // Bậc 2: Nhị thế (biến hào 2 -> Thế 2, Ứng 5)
+                cur = flipBit(cur, 1);
+                if (bits === cur) return { palace: p, rankLabel: "Nhị Thế", the: 2, ung: 5 };
+
+                // Bậc 3: Tam thế (biến hào 3 -> Thế 3, Ứng 6)
+                cur = flipBit(cur, 2);
+                if (bits === cur) return { palace: p, rankLabel: "Tam Thế", the: 3, ung: 6 };
+
+                // Bậc 4: Tứ thế (biến hào 4 -> Thế 4, Ứng 1)
+                cur = flipBit(cur, 3);
+                if (bits === cur) return { palace: p, rankLabel: "Tứ Thế", the: 4, ung: 1 };
+
+                // Bậc 5: Ngũ thế (biến hào 5 -> Thế 5, Ứng 2)
+                cur = flipBit(cur, 4);
+                if (bits === cur) return { palace: p, rankLabel: "Ngũ Thế", the: 5, ung: 2 };
+
+                // Bậc 6: Du hồn (biến ngược hào 4 -> Thế 4, Ứng 1)
+                cur = flipBit(cur, 3);
+                if (bits === cur) return { palace: p, rankLabel: "Du Hồn", the: 4, ung: 1 };
+
+                // Bậc 7: Quy hồn (biến hạ quái 3 hào 1,2,3 về quẻ gốc cung -> Thế 3, Ứng 6)
+                cur = p.palaceKey + cur.slice(3, 6);
+                if (bits === cur) return { palace: p, rankLabel: "Quy Hồn", the: 3, ung: 6 };
+            }
+            return { palace: EIGHT_PALACES[0], rankLabel: "Càn Cung", the: 6, ung: 3 };
+        }
+
+        // Nạp Địa Chi & Lục Thân cho 6 hào của một quẻ
+        function napGiapHexagram(bits, palaceElement) {
+            const lowerBranches = LOWER_TRIGRAM_BRANCHES[bits.slice(0, 3)];
+            const upperBranches = UPPER_TRIGRAM_BRANCHES[bits.slice(3, 6)];
+            const allBranches = [...lowerBranches, ...upperBranches];
+
+            return allBranches.map((branch, idx) => {
+                const element = CHI_ELEMENT[branch];
+                const lucThan = getLucThan(palaceElement, element);
+                return {
+                    hao: idx + 1,
+                    isYang: bits[idx] === '1',
+                    branch,
+                    element,
+                    lucThan
+                };
+            });
+        }
+
+        // Tìm Phục Tàng (lấy từ quẻ Thuần của cùng Cung khi quẻ chính khuyết Lục Thân)
+        function findPhucTang(mainLines, palaceInfo) {
+            const pureBits = palaceInfo.palace.palaceKey + palaceInfo.palace.palaceKey;
+            const pureLines = napGiapHexagram(pureBits, palaceInfo.palace.element);
+
+            const presentSet = new Set(mainLines.map(l => l.lucThan));
+            const allSixRelatives = ["Phụ Mẫu", "Huynh Đệ", "Tử Tôn", "Thê Tài", "Quan Quỷ"];
+            const missing = allSixRelatives.filter(rel => !presentSet.has(rel));
+
+            // Trong Lục Hào, phục thần thường phục dưới hào tương ứng (cùng vị trí hào) của quẻ chính
+            const items = [];
+            missing.forEach(rel => {
+                const pureLine = pureLines.find(pl => pl.lucThan === rel);
+                if (pureLine) {
+                    const phiLine = mainLines[pureLine.hao - 1];
+                    items.push({
+                        missingRelative: rel,
+                        phucBranch: pureLine.branch,
+                        phucElement: pureLine.element,
+                        underHao: pureLine.hao,
+                        phiRelative: phiLine.lucThan,
+                        phiBranch: phiLine.branch,
+                        phiElement: phiLine.element
+                    });
+                }
+            });
+
+            return { missing, items };
+        }
 
         const HEXAGRAM_DB = {
             "111111": { num: 1, name: "Thuần Càn", desc: "Cương kiện, sáng suốt, tự cường không ngừng. Thời vận hanh thông, đại cát đại lợi nếu giữ được sự chính trực và khiêm nhường." },
@@ -777,7 +966,7 @@
             for (let i = 0; i < 6; i++) {
                 result.push(LUC_THU_NAMES[(startIdx + i) % 6]);
             }
-            return result; // Index 0 = Hào 1 ... Index 5 = Hào 6
+            return result;
         }
 
         /* ==========================================================================
@@ -805,26 +994,28 @@
            5. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG & GIAO DIỆN
            ========================================================================== */
         let tossedLines = [];
-        let divinationTimestamp = null;
+        let lockedTimestamp = null; // Khóa cứng thời điểm thực tế khi hoàn tất 6 hào
         let isAnimating = false;
         let generatedCopyText = "";
 
-        // Đồng hồ thời gian thực
+        function formatSolarFull(dateObj) {
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}:${pad(dateObj.getSeconds())} • ${pad(dateObj.getDate())}/${pad(dateObj.getMonth() + 1)}/${dateObj.getFullYear()}`;
+        }
+
         function updateClock() {
             const now = new Date();
-            const pad = (n) => String(n).padStart(2, '0');
-            const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-            const dateStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
-            
-            document.getElementById('clock-solar').textContent = `${timeStr} • ${dateStr}`;
+            document.getElementById('clock-solar').textContent = formatSolarFull(now);
 
             const cc = getCanChiInfo(now);
+            const pad = (n) => String(n).padStart(2, '0');
             const leapText = cc.lunar.leap ? " (Nhuận)" : "";
-            document.getElementById('clock-lunar').textContent = 
+            document.getElementById('clock-lunar').textContent =
                 `Âm lịch: ${pad(cc.lunar.day)}/${pad(cc.lunar.month)}${leapText}/${cc.lunar.year}`;
-            document.getElementById('canchi-full').textContent = 
+            document.getElementById('canchi-full').textContent =
                 `Năm ${cc.yearCanChi} • Tháng ${cc.monthCanChi} • Ngày ${cc.dayCanChi} • Giờ ${cc.hourCanChi}`;
             document.getElementById('solar-term').textContent = `Tiết: ${cc.tietKhi}`;
+            document.getElementById('tuan-khong-badge').textContent = `Tuần Không: ${cc.tuanKhong[0]} - ${cc.tuanKhong[1]}`;
         }
 
         setInterval(updateClock, 1000);
@@ -877,7 +1068,6 @@
             }
         }
 
-        // Vẽ 6 hào trực tiếp trong quá trình gieo (Hào Dương = Đỏ, Hào Âm = Đen)
         function renderLiveLines() {
             const container = document.getElementById('live-lines-container');
             let html = '';
@@ -913,7 +1103,7 @@
                         badgeHTML = `<span class="px-1.5 py-0.5 rounded bg-red-100 text-cinnabar border border-red-400 font-bold text-[10px]">Âm Động (X)</span>`;
                     } else if (lineData.sum === 7) {
                         badgeHTML = `<span class="text-cinnabar font-medium text-[11px]">Dương Tĩnh (7)</span>`;
-                    } else if (lineData.sum === 8) {
+                    } else {
                         badgeHTML = `<span class="text-ink font-medium text-[11px]">Âm Tĩnh (8)</span>`;
                     }
 
@@ -929,7 +1119,7 @@
             container.innerHTML = html;
 
             const count = tossedLines.length;
-            document.getElementById('toss-counter-badge').textContent = 
+            document.getElementById('toss-counter-badge').textContent =
                 count === 6 ? "Đã hoàn tất (6/6 hào)" : `Tiến trình: ${count}/6 hào`;
 
             const btnOne = document.getElementById('btn-toss-one');
@@ -954,10 +1144,6 @@
         function handleTossOne(event) {
             if (isAnimating || tossedLines.length >= 6) return;
 
-            if (tossedLines.length === 0) {
-                divinationTimestamp = new Date();
-            }
-
             isAnimating = true;
             const coins = fairTossThreeCoins(event);
             const sum = coins[0] + coins[1] + coins[2];
@@ -969,7 +1155,7 @@
             setTimeout(() => {
                 tossedLines.push({ coins, sum, isYang, isChanging });
                 const currentNum = tossedLines.length;
-                
+
                 const typeDesc = sum === 9 ? "Lão Dương (9) - Nét liền Đỏ, Hào Động (O)" :
                                  sum === 6 ? "Lão Âm (6) - Nét đứt Đen, Hào Động (X)" :
                                  sum === 7 ? "Thiếu Dương (7) - Nét liền Đỏ, Tĩnh" : "Thiếu Âm (8) - Nét đứt Đen, Tĩnh";
@@ -984,6 +1170,8 @@
                 isAnimating = false;
 
                 if (tossedLines.length === 6) {
+                    // Khóa cứng thời điểm thực tế ngay tại giây phút hoàn tất quẻ
+                    lockedTimestamp = new Date();
                     finalizeHexagram();
                 }
             }, 650);
@@ -991,10 +1179,6 @@
 
         function handleTossAll(event) {
             if (isAnimating || tossedLines.length >= 6) return;
-
-            if (tossedLines.length === 0) {
-                divinationTimestamp = new Date();
-            }
 
             isAnimating = true;
             let lastCoins = [3, 3, 3];
@@ -1011,9 +1195,11 @@
             renderCoins(lastCoins, true);
 
             setTimeout(() => {
+                // Khóa cứng thời điểm thực tế ngay tại giây phút hoàn tất quẻ
+                lockedTimestamp = new Date();
                 document.getElementById('current-toss-info').innerHTML = `
                     <span class="text-sm font-semibold text-jade">
-                        Đã gieo hoàn tất 6 hào bằng thuật toán ngẫu nhiên thuần khiết!
+                        Đã gieo hoàn tất 6 hào! Thời điểm khởi quẻ đã được khóa chính xác.
                     </span>
                 `;
                 renderLiveLines();
@@ -1023,7 +1209,7 @@
         }
 
         function finalizeHexagram() {
-            const timeObj = divinationTimestamp || new Date();
+            const timeObj = lockedTimestamp || new Date();
             const cc = getCanChiInfo(timeObj);
             const lucThuArr = getLucThuArray(cc.dayCanIdx);
 
@@ -1046,6 +1232,10 @@
                 }
             });
 
+            const palaceInfo = analyzePalaceAndTheUng(primaryBits);
+            const mainNapGiap = napGiapHexagram(primaryBits, palaceInfo.palace.element);
+            const phucTang = findPhucTang(mainNapGiap, palaceInfo);
+
             const primaryLower = TRIGRAM_MAP[primaryBits.slice(0, 3)];
             const primaryUpper = TRIGRAM_MAP[primaryBits.slice(3, 6)];
             const primaryHex = HEXAGRAM_DB[primaryBits] || { num: 0, name: `${primaryUpper.nature} ${primaryLower.nature}`, desc: "" };
@@ -1054,16 +1244,43 @@
             const changedLower = TRIGRAM_MAP[changedBits.slice(0, 3)];
             const changedUpper = TRIGRAM_MAP[changedBits.slice(3, 6)];
             const changedHex = HEXAGRAM_DB[changedBits] || { num: 0, name: `${changedUpper.nature} ${changedLower.nature}`, desc: "" };
+            const changedNapGiap = napGiapHexagram(changedBits, palaceInfo.palace.element);
 
-            // Cập nhật thông tin Quẻ Chủ
+            // Cập nhật khung tổng quan
+            document.getElementById('meta-palace').textContent =
+                `Cung ${palaceInfo.palace.name} (${palaceInfo.palace.element}) • ${palaceInfo.rankLabel}`;
+            document.getElementById('meta-the-ung').textContent =
+                `Thế ở Hào ${palaceInfo.the} • Ứng ở Hào ${palaceInfo.ung}`;
+
+            const pad = (n) => String(n).padStart(2, '0');
+            const exactTimeStr = `${pad(timeObj.getHours())}:${pad(timeObj.getMinutes())}:${pad(timeObj.getSeconds())} (${pad(timeObj.getDate())}/${pad(timeObj.getMonth() + 1)}/${timeObj.getFullYear()})`;
+            document.getElementById('meta-locked-time').textContent = `Giờ khóa: ${exactTimeStr}`;
+            document.getElementById('meta-canchi').textContent =
+                `Nguyệt: ${cc.monthCanChi} • Nhật: ${cc.dayCanChi} • Tiết: ${cc.tietKhi}`;
+
+            document.getElementById('meta-tuan-khong').textContent =
+                `Tuần Không: ${cc.tuanKhong[0]} - ${cc.tuanKhong[1]}`;
+            if (phucTang.items.length === 0) {
+                document.getElementById('meta-phuc-tang').textContent = "Lục Thân đủ cả (Không khuyết Phục Tàng)";
+            } else {
+                const ptSummary = phucTang.items.map(x => `${x.missingRelative} (${x.phucBranch} ${x.phucElement}) ẩn dưới Hào ${x.underHao}`).join("; ");
+                document.getElementById('meta-phuc-tang').textContent = `Phục Tàng: ${ptSummary}`;
+            }
+
+            // Cập nhật Quẻ Chủ
             document.getElementById('primary-hex-name').textContent = `Quẻ ${primaryHex.num}: ${primaryHex.name}`;
             document.getElementById('primary-hex-trigrams').textContent = `Thượng ${primaryUpper.name} (${primaryUpper.nature}) • Hạ ${primaryLower.name} (${primaryLower.nature})`;
             document.getElementById('primary-hex-desc').textContent = primaryHex.desc;
 
-            // Vẽ đồ hình Quẻ Chủ (Dương = Đỏ, Âm = Đen, Hào động có nhãn riêng)
             let primaryDiagHTML = '';
             for (let i = 5; i >= 0; i--) {
                 const line = tossedLines[i];
+                const ng = mainNapGiap[i];
+                const haoNum = i + 1;
+                const isThe = palaceInfo.the === haoNum;
+                const isUng = palaceInfo.ung === haoNum;
+                const isVoid = cc.tuanKhong.includes(ng.branch);
+
                 const ringClass = line.isChanging ? 'yao-changing-ring' : '';
                 const yaoHTML = line.isYang
                     ? `<div class="yao-yang w-full ${ringClass}"></div>`
@@ -1072,6 +1289,10 @@
                            <div class="yao-yin-part"></div>
                        </div>`;
 
+                const theUngTag = isThe
+                    ? `<span class="px-1 py-0.5 rounded bg-cinnabar text-white font-bold text-[9px]">THẾ</span>`
+                    : (isUng ? `<span class="px-1 py-0.5 rounded bg-jade text-white font-bold text-[9px]">ỨNG</span>` : ``);
+
                 const statusBadge = line.isChanging
                     ? (line.isYang
                         ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-400 font-bold text-[10px]">O Động</span>`
@@ -1079,17 +1300,19 @@
                     : `<span class="text-[10px] text-inkLight/70">${line.isYang ? 'Dương' : 'Âm'}</span>`;
 
                 primaryDiagHTML += `
-                    <div class="flex items-center justify-between text-xs py-1.5 px-2 rounded-lg ${line.isChanging ? 'bg-amber-50/80 border border-bronze/30' : ''}">
-                        <span class="w-20 sm:w-24 font-semibold text-jade shrink-0">${lucThuArr[i]}</span>
-                        <span class="w-11 text-inkLight font-medium shrink-0">Hào ${i + 1}</span>
-                        <div class="flex-grow mx-2 flex items-center">${yaoHTML}</div>
+                    <div class="flex items-center justify-between gap-1.5 text-xs py-1.5 px-2 rounded-lg min-w-[460px] ${line.isChanging ? 'bg-amber-50/90 border border-bronze/35' : 'bg-paper/60'}">
+                        <span class="w-20 font-semibold text-jade shrink-0">${lucThuArr[i]}</span>
+                        <span class="w-16 font-bold text-ink shrink-0">${ng.lucThan}</span>
+                        <span class="w-16 font-medium text-inkLight shrink-0">${ng.branch} <span class="text-[10px]">(${ng.element})</span>${isVoid ? '<span class="text-cinnabar font-bold" title="Tuần Không">空</span>' : ''}</span>
+                        <span class="w-12 text-inkLight font-medium shrink-0 flex items-center gap-1">H${haoNum} ${theUngTag}</span>
+                        <div class="flex-grow mx-1.5 flex items-center">${yaoHTML}</div>
                         <div class="w-16 text-right shrink-0">${statusBadge}</div>
                     </div>
                 `;
             }
             document.getElementById('primary-hex-diagram').innerHTML = primaryDiagHTML;
 
-            // Cập nhật thông tin Quẻ Biến
+            // Cập nhật Quẻ Biến
             if (hasChanges) {
                 document.getElementById('changed-hex-name').textContent = `Quẻ ${changedHex.num}: ${changedHex.name}`;
                 document.getElementById('changed-hex-trigrams').textContent = `Thượng ${changedUpper.name} (${changedUpper.nature}) • Hạ ${changedLower.name} (${changedLower.nature})`;
@@ -1100,11 +1323,11 @@
                 document.getElementById('changed-hex-desc').textContent = "Quẻ không có hào động, sự việc diễn tiến ổn định theo đúng tính chất của Quẻ Chủ.";
             }
 
-            // Vẽ đồ hình Quẻ Biến (Dương = Đỏ, Âm = Đen)
             let changedDiagHTML = '';
             for (let i = 5; i >= 0; i--) {
                 const isYangChanged = changedBits[i] === "1";
                 const wasChanged = tossedLines[i].isChanging;
+                const cng = changedNapGiap[i];
                 const yaoHTML = isYangChanged
                     ? `<div class="yao-yang w-full"></div>`
                     : `<div class="flex justify-between w-full">
@@ -1113,9 +1336,11 @@
                        </div>`;
 
                 changedDiagHTML += `
-                    <div class="flex items-center justify-between text-xs py-1.5 px-2 rounded-lg ${wasChanged ? 'bg-jade/10 border border-jade/30' : ''}">
-                        <span class="w-12 text-inkLight font-medium shrink-0">Hào ${i + 1}</span>
-                        <div class="flex-grow mx-3 flex items-center">${yaoHTML}</div>
+                    <div class="flex items-center justify-between gap-1.5 text-xs py-1.5 px-2 rounded-lg min-w-[380px] ${wasChanged ? 'bg-jade/10 border border-jade/30' : 'bg-paper/60'}">
+                        <span class="w-11 text-inkLight font-medium shrink-0">Hào ${i + 1}</span>
+                        <span class="w-16 font-bold text-ink shrink-0">${cng.lucThan}</span>
+                        <span class="w-16 text-inkLight shrink-0">${cng.branch} <span class="text-[10px]">(${cng.element})</span></span>
+                        <div class="flex-grow mx-2 flex items-center">${yaoHTML}</div>
                         <span class="w-24 text-right font-medium shrink-0 ${wasChanged ? 'text-jade font-bold' : 'text-inkLight'}">
                             ${wasChanged ? (isYangChanged ? '← Biến Dương' : '← Biến Âm') : (isYangChanged ? 'Dương' : 'Âm')}
                         </span>
@@ -1124,26 +1349,45 @@
             }
             document.getElementById('changed-hex-diagram').innerHTML = changedDiagHTML;
 
-            // Phân tích Hào Động
+            // Phân tích Hào Động & Phục Tàng
             const analysisBox = document.getElementById('changing-lines-analysis');
+            let analysisHTML = '';
+
             if (!hasChanges) {
-                analysisBox.innerHTML = `<p class="text-inkLight">Quẻ gieo được là <strong>Quẻ Tĩnh (6 hào đều tĩnh)</strong>. Khi luận đoán, tập trung hoàn toàn vào Quái từ và ý nghĩa tổng thể của quẻ <strong>${primaryHex.name}</strong>.</p>`;
+                analysisHTML += `<p class="text-inkLight">Quẻ gieo được là <strong>Quẻ Tĩnh (6 hào đều tĩnh)</strong>. Khi luận đoán, xét Quái từ của <strong>${primaryHex.name}</strong> kết hợp Nhật Nguyệt Kiến và Dụng Thần.</p>`;
             } else {
-                let listHTML = `<p class="mb-2">Quẻ có <strong>${changingList.length} hào động</strong>. Trong Kinh Dịch, hào động là điểm bùng phát sự thay đổi của sự việc:</p><ul class="space-y-2">`;
+                analysisHTML += `<p class="mb-2">Quẻ có <strong>${changingList.length} hào động</strong>:</p><ul class="space-y-2">`;
                 changingList.forEach(item => {
-                    listHTML += `
+                    const ngLine = mainNapGiap[item.hao - 1];
+                    const cngLine = changedNapGiap[item.hao - 1];
+                    analysisHTML += `
                         <li class="p-3 rounded-xl bg-paper border border-bronze/25">
-                            <div class="font-semibold text-cinnabar">• Hào ${item.hao} động (${item.type}) — Lâm ${item.lucThu}</div>
+                            <div class="font-semibold text-cinnabar">• Hào ${item.hao} động (${item.type}) — ${ngLine.lucThan} • ${ngLine.branch} (${ngLine.element}) • Lâm ${item.lucThu} → Biến thành ${cngLine.lucThan} ${cngLine.branch} (${cngLine.element})</div>
                             <div class="text-xs text-inkLight mt-1">${YAO_POSITION_MEANING[item.hao - 1]}</div>
                         </li>
                     `;
                 });
-                listHTML += `</ul>`;
-                analysisBox.innerHTML = listHTML;
+                analysisHTML += `</ul>`;
             }
 
-            // Tạo văn bản Copy có sơ đồ ký tự gạch & ghi chú màu
-            buildCopyableText(timeObj, cc, lucThuArr, primaryHex, primaryUpper, primaryLower, changedHex, changedUpper, changedLower, changingList, changedBits);
+            if (phucTang.items.length > 0) {
+                analysisHTML += `<div class="mt-3 p-3 rounded-xl bg-amber-50/70 border border-bronze/30">
+                    <div class="font-semibold text-bronze mb-1">Phục Tàng (Lục Thân khuyết trên quẻ chính, ẩn dưới quẻ gốc ${palaceInfo.palace.pureName}):</div>
+                    <ul class="list-disc list-inside text-xs text-ink space-y-1">`;
+                phucTang.items.forEach(pt => {
+                    analysisHTML += `<li><strong>${pt.missingRelative}</strong> nạp <strong>${pt.phucBranch} (${pt.phucElement})</strong>, phục ẩn dưới <strong>Hào ${pt.underHao}</strong> (Phi thần: ${pt.phiRelative} ${pt.phiBranch} ${pt.phiElement}).</li>`;
+                });
+                analysisHTML += `</ul></div>`;
+            }
+
+            analysisBox.innerHTML = analysisHTML;
+
+            // Tạo nội dung Copy Text đầy đủ
+            buildCopyableText({
+                timeObj, cc, lucThuArr, palaceInfo, mainNapGiap, changedNapGiap,
+                phucTang, primaryHex, primaryUpper, primaryLower,
+                changedHex, changedUpper, changedLower, changingList, changedBits
+            });
 
             const resultSec = document.getElementById('result-section');
             resultSec.classList.remove('hidden');
@@ -1152,42 +1396,68 @@
             }, 150);
         }
 
-        // Xây dựng nội dung Copy với ký tự gạch mô phỏng quẻ & ghi chú màu sắc
-        function buildCopyableText(timeObj, cc, lucThuArr, primaryHex, primaryUpper, primaryLower, changedHex, changedUpper, changedLower, changingList, changedBits) {
+        function buildCopyableText(data) {
+            const {
+                timeObj, cc, lucThuArr, palaceInfo, mainNapGiap, changedNapGiap,
+                phucTang, primaryHex, primaryUpper, primaryLower,
+                changedHex, changedUpper, changedLower, changingList, changedBits
+            } = data;
+
             const rawQuestion = document.getElementById('question-input').value.trim();
             const questionText = rawQuestion || "(Người hỏi tĩnh tâm khởi niệm, không nhập chữ cụ thể)";
 
             const pad = (n) => String(n).padStart(2, '0');
-            const solarStr = `${pad(timeObj.getHours())}:${pad(timeObj.getMinutes())}:${pad(timeObj.getSeconds())} - ${pad(timeObj.getDate())}/${pad(timeObj.getMonth() + 1)}/${timeObj.getFullYear()}`;
+            const exactTimeStr = `${pad(timeObj.getHours())}:${pad(timeObj.getMinutes())}:${pad(timeObj.getSeconds())}`;
+            const solarDateStr = `${pad(timeObj.getDate())}/${pad(timeObj.getMonth() + 1)}/${timeObj.getFullYear()}`;
             const leapText = cc.lunar.leap ? " (Nhuận)" : "";
-            const lunarStr = `${pad(cc.lunar.day)}/${pad(cc.lunar.month)}${leapText}/${cc.lunar.year} (${cc.yearCanChi}) - Tháng ${cc.monthCanChi}, Ngày ${cc.dayCanChi} - Giờ ${cc.hourCanChi} (Tiết ${cc.tietKhi})`;
+            const lunarDateStr = `${pad(cc.lunar.day)}/${pad(cc.lunar.month)}${leapText}/${cc.lunar.year}`;
 
-            // Sơ đồ Quẻ Chủ từ trên xuống (Hào 6 -> Hào 1)
+            // Sơ đồ Quẻ Chủ từ Hào 6 (trên cùng) xuống Hào 1 (dưới cùng)
             let primaryAsciiLines = "";
             for (let i = 5; i >= 0; i--) {
                 const line = tossedLines[i];
+                const ng = mainNapGiap[i];
+                const haoNum = i + 1;
                 const barSymbol = line.isYang ? "-------" : "---   ---";
                 const colorNote = line.isYang ? "[Màu Đỏ - Dương]" : "[Màu Đen - Âm]";
                 const stateNote = line.isChanging
                     ? (line.isYang ? "ĐỘNG (O - Lão Dương 9 → Biến Âm)" : "ĐỘNG (X - Lão Âm 6 → Biến Dương)")
                     : (line.isYang ? "Tĩnh (Thiếu Dương 7)" : "Tĩnh (Thiếu Âm 8)");
+
+                const marks = [];
+                if (palaceInfo.the === haoNum) marks.push("THẾ");
+                if (palaceInfo.ung === haoNum) marks.push("ỨNG");
+                if (cc.tuanKhong.includes(ng.branch)) marks.push("Tuần Không");
+                const markStr = marks.length > 0 ? ` (${marks.join(", ")})` : "";
+
                 const lucThuPadded = lucThuArr[i].padEnd(10, " ");
-                primaryAsciiLines += `  Hào ${i + 1} (${lucThuPadded}): ${barSymbol}  ${colorNote} | ${stateNote}\n`;
+                const lucThanPadded = ng.lucThan.padEnd(8, " ");
+                const branchPadded = `${ng.branch} (${ng.element})`.padEnd(10, " ");
+
+                primaryAsciiLines += `  Hào ${haoNum}${markStr} | ${lucThuPadded} | ${lucThanPadded} | ${branchPadded}: ${barSymbol}  ${colorNote} | ${stateNote}\n`;
             }
 
-            // Sơ đồ Quẻ Biến từ trên xuống (Hào 6 -> Hào 1)
+            // Phục Tàng text
+            const phucTangText = phucTang.items.length > 0
+                ? phucTang.items.map(pt => `${pt.missingRelative} (${pt.phucBranch} ${pt.phucElement}) phục dưới Hào ${pt.underHao} [Phi: ${pt.phiRelative} ${pt.phiBranch} ${pt.phiElement}]`).join("; ")
+                : "Không khuyết (đủ Lục Thân trên quẻ chủ)";
+
+            // Quẻ Biến text
             let changedAsciiSection = "";
             if (changingList.length > 0) {
                 let changedAsciiLines = "";
                 for (let i = 5; i >= 0; i--) {
                     const isYangChanged = changedBits[i] === "1";
                     const wasChanged = tossedLines[i].isChanging;
+                    const cng = changedNapGiap[i];
                     const barSymbol = isYangChanged ? "-------" : "---   ---";
                     const colorNote = isYangChanged ? "[Màu Đỏ - Dương]" : "[Màu Đen - Âm]";
                     const changeTag = wasChanged ? " ← (Do hào động biến thành)" : "";
-                    changedAsciiLines += `  Hào ${i + 1}: ${barSymbol}  ${colorNote}${changeTag}\n`;
+                    const lucThanPadded = cng.lucThan.padEnd(8, " ");
+                    const branchPadded = `${cng.branch} (${cng.element})`.padEnd(10, " ");
+                    changedAsciiLines += `  Hào ${i + 1} | ${lucThanPadded} | ${branchPadded}: ${barSymbol}  ${colorNote}${changeTag}\n`;
                 }
-                changedAsciiSection = 
+                changedAsciiSection =
 `- QUẺ BIẾN: Quẻ ${changedHex.num} - ${changedHex.name} (Thượng ${changedUpper.name}/${changedUpper.nature} - Hạ ${changedLower.name}/${changedLower.nature})
 - Sơ đồ Quẻ Biến (từ Hào 6 trên cùng xuống Hào 1 dưới cùng):
 ${changedAsciiLines.trimEnd()}`;
@@ -1196,14 +1466,22 @@ ${changedAsciiLines.trimEnd()}`;
             }
 
             const changingSummary = changingList.length > 0
-                ? changingList.map(c => `Hào ${c.hao} (${c.type} - Lâm ${c.lucThu})`).join(", ")
+                ? changingList.map(c => {
+                    const ngLine = mainNapGiap[c.hao - 1];
+                    return `Hào ${c.hao} (${ngLine.lucThan} ${ngLine.branch} ${ngLine.element} - ${c.type} - Lâm ${c.lucThu})`;
+                }).join("; ")
                 : "Không có hào động (Quẻ tĩnh)";
 
-            generatedCopyText = 
-`=== DỮ LIỆU GIEO QUẺ KINH DỊCH ===
+            generatedCopyText =
+`=== DỮ LIỆU GIEO QUẺ LỤC HÀO NẠP GIÁP ===
 - Câu hỏi: ${questionText}
-- Thời gian gieo: ${solarStr}
-- Lịch Âm & Can Chi: ${lunarStr}
+- THỜI ĐIỂM KHỞI QUẺ (NHẬT NGUYỆT KIẾN):
+  + Giờ phút giây khóa thực tế lúc gieo: ${exactTimeStr} (Dương lịch: ${solarDateStr})
+  + Âm lịch: ${lunarDateStr} • Năm ${cc.yearCanChi} • Nguyệt kiến (Tháng): ${cc.monthCanChi} • Nhật thần (Ngày): ${cc.dayCanChi} • Giờ: ${cc.hourCanChi} • Tiết khí: ${cc.tietKhi}
+  + Tuần Không (Không Vong): ${cc.tuanKhong[0]} - ${cc.tuanKhong[1]}
+
+- CUNG & THẾ/ỨNG: Cung ${palaceInfo.palace.name} (Ngũ hành: ${palaceInfo.palace.element} - ${palaceInfo.rankLabel}) • Thế: Hào ${palaceInfo.the} • Ứng: Hào ${palaceInfo.ung}
+- PHỤC TÀNG: ${phucTangText}
 
 - QUẺ CHỦ: Quẻ ${primaryHex.num} - ${primaryHex.name} (Thượng ${primaryUpper.name}/${primaryUpper.nature} - Hạ ${primaryLower.name}/${primaryLower.nature})
 - Sơ đồ Quẻ Chủ (từ Hào 6 trên cùng xuống Hào 1 dưới cùng):
@@ -1212,8 +1490,8 @@ ${primaryAsciiLines.trimEnd()}
 - Hào động: ${changingSummary}
 
 ${changedAsciiSection}
-==================================
-Nhờ bạn luận giải chi tiết quẻ Kinh Dịch này giúp mình theo câu hỏi trên!`;
+==========================================
+Nhờ bạn luận giải chi tiết quẻ Lục Hào này giúp mình theo câu hỏi trên!`;
 
             document.getElementById('copy-preview-box').textContent = generatedCopyText;
         }
@@ -1230,7 +1508,7 @@ Nhờ bạn luận giải chi tiết quẻ Kinh Dịch này giúp mình theo câ
 
             try {
                 document.execCommand('copy');
-                showToast("Đã sao chép quẻ kèm sơ đồ gạch & màu sắc! Hãy dán vào khung chat.");
+                showToast("Đã sao chép đầy đủ bảng Lục Hào, thời điểm khởi quẻ & sơ đồ gạch!");
             } catch (err) {
                 showToast("Không thể tự động sao chép, vui lòng bôi đen khung xem trước để copy.");
             } finally {
@@ -1238,26 +1516,24 @@ Nhờ bạn luận giải chi tiết quẻ Kinh Dịch này giúp mình theo câ
             }
         }
 
-        // Làm mới phiên gieo quẻ + Xoay tròn icon mũi tên 2 vòng
         function resetDivination() {
             if (isAnimating) return;
 
-            // Kích hoạt hiệu ứng xoay 2 vòng cho icon mũi tên
             const resetIcon = document.getElementById('reset-icon');
             if (resetIcon) {
                 resetIcon.classList.remove('animate-spin-reset');
-                void resetIcon.offsetWidth; // Force reflow để animation chạy lại mỗi lần bấm
+                void resetIcon.offsetWidth;
                 resetIcon.classList.add('animate-spin-reset');
             }
 
             tossedLines = [];
-            divinationTimestamp = null;
+            lockedTimestamp = null;
             generatedCopyText = "";
 
             document.getElementById('result-section').classList.add('hidden');
-            document.getElementById('current-toss-info').innerHTML = 
+            document.getElementById('current-toss-info').innerHTML =
                 `<span class="text-sm font-medium text-inkLight">Tĩnh tâm nghĩ về câu hỏi, sau đó bấm nút bên dưới để gieo Hào 1</span>`;
-            
+
             renderCoins([3, 3, 3], false);
             renderLiveLines();
             showToast("Đã làm mới bàn gieo quẻ! Bạn có thể bắt đầu gieo lại.");
