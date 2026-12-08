@@ -123,6 +123,13 @@
           <span class="text-[#d4c3aa]">|</span>
           <span id="live-xunkong" class="font-semibold text-[#b8860b]">Tuần Không: --</span>
         </div>
+        <div id="online-badge" class="bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt (hỗ trợ gắn API/Firebase để đếm toàn hệ thống)">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+          </span>
+          <span class="font-medium">Đang truy cập: <strong id="online-count" class="tabular-nums">1</strong></span>
+        </div>
         <!-- Desktop Mode Toggle -->
         <div class="hidden md:flex items-center bg-[#f3eadb] p-1 rounded-lg border border-[#e5dac7] text-xs font-medium">
           <button type="button" data-mode="beginner" class="mode-btn px-3 py-1 rounded-md transition mode-pill-active">Người mới</button>
@@ -1036,10 +1043,74 @@
       if (e.target.id === 'term-modal') document.getElementById('term-modal').classList.add('hidden');
     });
 
+    // =========================================================
+    // 6. ONLINE PRESENCE COUNTER
+    // =========================================================
+    // Nếu triển khai đa người dùng trên GitHub Pages, gắn URL JSON API (trả về { count: number }) vào đây:
+    const ONLINE_COUNTER_API = '';
+
+    function initOnlinePresence() {
+      const countEl = document.getElementById('online-count');
+      const tabId = 'tab_' + Math.random().toString(36).slice(2, 10);
+      const STORAGE_KEY = 'kdq_active_tabs_v1';
+      const TTL_MS = 15000;
+
+      async function refreshCount() {
+        if (ONLINE_COUNTER_API) {
+          try {
+            const res = await fetch(ONLINE_COUNTER_API);
+            if (res.ok) {
+              const data = await res.json();
+              if (typeof data.count === 'number') {
+                countEl.textContent = String(Math.max(1, data.count));
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+        try {
+          const now = Date.now();
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const map = raw ? JSON.parse(raw) : {};
+          map[tabId] = now;
+          Object.keys(map).forEach(k => {
+            if (now - map[k] > TTL_MS) delete map[k];
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+          countEl.textContent = String(Math.max(1, Object.keys(map).length));
+        } catch (e) {
+          countEl.textContent = '1';
+        }
+      }
+
+      try {
+        if ('BroadcastChannel' in window) {
+          const bc = new BroadcastChannel('kdq_presence');
+          bc.onmessage = () => refreshCount();
+          bc.postMessage({ type: 'join', tabId });
+        }
+      } catch (e) {}
+
+      window.addEventListener('beforeunload', () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const map = JSON.parse(raw);
+            delete map[tabId];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+          }
+        } catch (e) {}
+      });
+
+      refreshCount();
+      setInterval(refreshCount, 5000);
+    }
+
     updateHeaderClock();
     setInterval(updateHeaderClock, 1000);
     renderCoins(state.lastCoins, false);
     renderLiveDiagram();
+    initOnlinePresence();
   </script>
 </body>
 </html>
