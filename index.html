@@ -103,7 +103,7 @@
             <p class="text-[11px] sm:text-xs text-[#6b5e52] truncate">Gieo Quẻ Lục Hào Nạp Giáp &amp; Lịch Vạn Niên</p>
           </div>
         </div>
-        <!-- Mob Mode Toggle -->
+        <!-- Mobile Mode Toggle -->
         <div class="flex shrink-0 items-center bg-[#f3eadb] p-0.5 sm:p-1 rounded-lg border border-[#e5dac7] text-[11px] sm:text-xs font-medium md:hidden">
           <button type="button" data-mode="beginner" class="mode-btn px-2 sm:px-2.5 py-1 rounded-md transition mode-pill-active">Người mới</button>
           <button type="button" data-mode="pro" class="mode-btn px-2 sm:px-2.5 py-1 rounded-md transition text-[#6b5e52]">Chuyên sâu</button>
@@ -123,14 +123,14 @@
           <span class="text-[#d4c3aa]">|</span>
           <span id="live-xunkong" class="font-semibold text-[#b8860b]">Tuần Không: --</span>
         </div>
-        <div id="online-badge" class="bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex items-center gap-1.5 text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt (hỗ trợ gắn API/Firebase để đếm toàn hệ thống)">
+        <div id="online-badge" class="bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex items-center gap-1.5 text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
           </span>
-          <span class="font-medium">Đang truy cập: <strong id="online-count" class="tabular-nums">1</strong></span>
+          <span class="font-medium">Đang mở: <strong id="online-count" class="tabular-nums">1</strong></span>
         </div>
-        <!-- Dek Mode Toggle -->
+        <!-- Desktop Mode Toggle -->
         <div class="hidden md:flex items-center bg-[#f3eadb] p-1 rounded-lg border border-[#e5dac7] text-xs font-medium">
           <button type="button" data-mode="beginner" class="mode-btn px-3 py-1 rounded-md transition mode-pill-active">Người mới</button>
           <button type="button" data-mode="pro" class="mode-btn px-3 py-1 rounded-md transition text-[#6b5e52]">Chuyên sâu</button>
@@ -154,7 +154,7 @@
           </h2>
         </div>
 
-        <!-- Question Input (Expandable on mob brow) -->
+        <!-- Question Input -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <label for="question-input" class="block text-xs font-medium text-[#6b5e52]">
@@ -169,7 +169,7 @@
             </button>
           </div>
 
-          <!-- Compact Mob Trigger / Preview Bar -->
+          <!-- Compact Mobile Trigger / Preview Bar -->
           <button
             id="question-mobile-trigger"
             type="button"
@@ -203,12 +203,12 @@
             </div>
           </div>
 
-          <!-- Action Row Below Question Box: Left = Đặt câu hỏi mới | Right = Gieo mới -->
+          <!-- Action Row Below Question Box -->
           <div class="flex items-center justify-between gap-2.5 pt-0.5">
             <button
               id="btn-new-question"
               type="button"
-              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#a62b21]/40 bg-[#a62b21]/8 hover:bg-[#a62b21]/15 text-[#a62b21] active:scale-[0.99] transition"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#a62b21]/40 bg-[#a62b21]/10 hover:bg-[#a62b21]/15 text-[#a62b21] active:scale-[0.99] transition"
             >
               <span>+ Đặt câu hỏi mới</span>
             </button>
@@ -242,9 +242,7 @@
             <span id="cast-progress" class="font-semibold text-[#2c5e4f]">Đã gieo: 0 / 6 hào</span>
           </div>
 
-          <div id="coins-row" class="flex items-center justify-center gap-4 sm:gap-7 py-1.5 sm:py-2">
-            <!-- Coins rendered by JS -->
-          </div>
+          <div id="coins-row" class="flex items-center justify-center gap-4 sm:gap-7 py-1.5 sm:py-2"></div>
 
           <div id="last-toss-status" class="text-center text-xs sm:text-sm font-medium text-[#6b5e52] min-h-[20px]">
             Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.
@@ -273,9 +271,7 @@
             </span>
             <span class="text-[11px] text-[#6b5e52]">Từ Hào 6 ↓ Hào 1</span>
           </div>
-          <div id="live-diagram" class="mt-3.5 sm:mt-4 space-y-2 sm:space-y-2.5">
-            <!-- 6 rows rendered from 6 down to 1 -->
-          </div>
+          <div id="live-diagram" class="mt-3.5 sm:mt-4 space-y-2 sm:space-y-2.5"></div>
         </div>
 
         <div class="border-t border-[#e5dac7] pt-3 grid grid-cols-2 gap-2 text-[11px] text-[#6b5e52]">
@@ -293,7 +289,7 @@
       </aside>
     </div>
 
-    <!-- Results Section (Visible when 6 lines cast) -->
+    <!-- Results Section -->
     <section id="results-section" class="hidden space-y-4 sm:space-y-5">
       <!-- 3 Summary Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
@@ -327,7 +323,6 @@
 
       <!-- Main Comparison: Que Chu & Que Bien -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-        <!-- Que Chu -->
         <div class="card p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5dac7] pb-3">
             <div>
@@ -337,9 +332,7 @@
             <span id="main-hex-trigrams" class="text-xs text-[#6b5e52] bg-[#faf3e6] px-2.5 py-1 rounded-lg border border-[#e5dac7]">--</span>
           </div>
 
-          <div id="main-hex-table" class="overflow-x-auto">
-            <!-- Filled dynamically -->
-          </div>
+          <div id="main-hex-table" class="overflow-x-auto"></div>
 
           <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3.5 space-y-1.5">
             <div class="text-xs font-semibold text-[#a62b21]">Hình tượng &amp; Ý nghĩa Quẻ Chủ</div>
@@ -347,7 +340,6 @@
           </div>
         </div>
 
-        <!-- Que Bien -->
         <div class="card p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5dac7] pb-3">
             <div>
@@ -357,9 +349,7 @@
             <span id="changed-hex-trigrams" class="text-xs text-[#6b5e52] bg-[#faf3e6] px-2.5 py-1 rounded-lg border border-[#e5dac7]">--</span>
           </div>
 
-          <div id="changed-hex-table" class="overflow-x-auto">
-            <!-- Filled dynamically -->
-          </div>
+          <div id="changed-hex-table" class="overflow-x-auto"></div>
 
           <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3.5 space-y-1.5">
             <div class="text-xs font-semibold text-[#2c5e4f]">Ý nghĩa Quẻ Biến</div>
@@ -378,9 +368,7 @@
             <button type="button" class="tooltip-pill px-2.5 py-1 rounded-full bg-[#faf3e6] border border-[#e5dac7] hover:border-[#a62b21]" data-term="lucthu">Lục Thú là gì?</button>
           </div>
         </div>
-        <div id="quick-notes" class="text-xs sm:text-sm text-[#231f20] space-y-2 leading-relaxed">
-          <!-- Dynamic quick takeaways -->
-        </div>
+        <div id="quick-notes" class="text-xs sm:text-sm text-[#231f20] space-y-2 leading-relaxed"></div>
       </div>
 
       <!-- AI Export Card -->
@@ -421,9 +409,6 @@
   </div>
 
   <script>
-    // =========================================================
-    // 1. CLASSICAL DATA: STEMS, BRANCHES, TRIGRAMS, 64 HEXAGRAMS
-    // =========================================================
     const STEMS = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
     const BRANCHES = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
     const BRANCH_ELEM = {
@@ -480,7 +465,7 @@
       const youHun = flipBit(l5, 3);
       const guiHun = (youHun & 0b111000) | pTri;
 
-      const entries = [
+      [
         { code: pure,   rank: 'Bát Thuần', shi: 6, ying: 3 },
         { code: l1,     rank: 'Nhất Thế',  shi: 1, ying: 4 },
         { code: l2,     rank: 'Nhị Thế',   shi: 2, ying: 5 },
@@ -489,8 +474,7 @@
         { code: l5,     rank: 'Ngũ Thế',   shi: 5, ying: 2 },
         { code: youHun, rank: 'Du Hồn',    shi: 4, ying: 1 },
         { code: guiHun, rank: 'Quy Hồn',   shi: 3, ying: 6 }
-      ];
-      entries.forEach(e => {
+      ].forEach(e => {
         HEX_PALACE_MAP[e.code] = { palaceTri: pTri, palaceName: pName, palaceElem: pElem, rank: e.rank, shi: e.shi, ying: e.ying };
       });
     });
@@ -573,9 +557,6 @@
       HEX_DATA[H(u, l)] = { name, desc };
     });
 
-    // =========================================================
-    // 2. CALENDAR & GAN-ZHI ENGINE
-    // =========================================================
     function toJDN(y, m, d) {
       const a = Math.floor((14 - m) / 12);
       const y1 = y + 4800 - a;
@@ -667,9 +648,6 @@
       };
     }
 
-    // =========================================================
-    // 3. STATE & GLOSSARY
-    // =========================================================
     const GLOSSARY = {
       cung: {
         title: 'Cung & Ngũ Hành Bản Mệnh',
@@ -706,9 +684,6 @@
       latestExportText: ''
     };
 
-    // =========================================================
-    // 4. MOB EXPANDABLE QUESTION BOX HANDLERS
-    // =========================================================
     const questionInput = document.getElementById('question-input');
     const questionEditorWrap = document.getElementById('question-editor-wrap');
     const questionMobileTrigger = document.getElementById('question-mobile-trigger');
@@ -753,26 +728,17 @@
       }
     }
 
-    questionMobileTrigger.addEventListener('click', () => {
-      setMobileQuestionExpanded(true, true);
-    });
-
+    questionMobileTrigger.addEventListener('click', () => setMobileQuestionExpanded(true, true));
     document.getElementById('btn-toggle-question-expand').addEventListener('click', () => {
       setMobileQuestionExpanded(!state.questionExpandedMobile, !state.questionExpandedMobile);
     });
-
-    document.getElementById('btn-collapse-question').addEventListener('click', () => {
-      setMobileQuestionExpanded(false, false);
-    });
+    document.getElementById('btn-collapse-question').addEventListener('click', () => setMobileQuestionExpanded(false, false));
 
     questionInput.addEventListener('input', () => {
       syncQuestionUI();
       if (state.lines.length === 6) renderResults(false);
     });
 
-    // =========================================================
-    // 5. RENDERING & INTERACTION
-    // =========================================================
     function updateHeaderClock() {
       const info = getCalendarInfo(new Date());
       document.getElementById('live-clock').textContent = info.clock;
@@ -984,10 +950,10 @@
 
       const q = questionInput.value.trim() || '(Chưa nhập câu hỏi cụ thể)';
       const linesExport = [...mainHex.lines].reverse().map(l => {
-        const ch = changedHex ? changedHex.lines[l.idx - 1] : null;
+        const ch = (changedHex && changedHex.lines) ? changedHex.lines[l.idx - 1] : null;
         const pos = l.isShi ? ' [THẾ]' : l.isYing ? ' [ỨNG]' : '';
         const xk = l.isXK ? ' [Tuần Không]' : '';
-        const mov = l.moving ? ` -> Biến: ${ch.kin} ${ch.branch} (${ch.elem})` : '';
+        const mov = (l.moving && ch) ? ` -> Biến: ${ch.kin} ${ch.branch} (${ch.elem})` : '';
         return `Hào ${l.idx}: ${l.beast} | ${l.kin} ${l.branch} (${l.elem})${pos}${xk} | ${l.yang ? 'Dương' : 'Âm'}${l.moving ? (l.val === 9 ? ' (Động O)' : ' (Động X)') : ''}${mov}`;
       }).join('\n');
 
@@ -1052,7 +1018,8 @@
       notes.push(`<p>• <strong>Bản thân (Hào Thế ${shiLine.idx}):</strong> ${shiLine.kin} ${shiLine.branch} (${shiLine.elem})${shiLine.isXK ? ' — đang gặp <em>Tuần Không</em> (cần chờ qua tuần hoặc có lực xung mới phát huy)' : ''}.</p>`);
       notes.push(`<p>• <strong>Đối phương / Mục tiêu (Hào Ứng ${yingLine.idx}):</strong> ${yingLine.kin} ${yingLine.branch} (${yingLine.elem})${yingLine.isXK ? ' — đang gặp <em>Tuần Không</em>' : ''}.</p>`);
       if (movingList.length) {
-        notes.push(`<p>• <strong>Điểm chuyển biến (${movingList.length} hào động):</strong> ${movingList.map(m => `Hào ${m.idx} (${m.kin} ${m.branch})`).join(', ')} — đây là trọng tâm báo hiệu sự thay đổi từ <em>${mainHex.info.name}</em> sang <em>${changedHex.info.name}</em>.</p>`);
+        const biName = changedHex ? changedHex.info.name : mainHex.info.name;
+        notes.push(`<p>• <strong>Điểm chuyển biến (${movingList.length} hào động):</strong> ${movingList.map(m => `Hào ${m.idx} (${m.kin} ${m.branch})`).join(', ')} — trọng tâm báo hiệu chuyển dịch từ <em>${mainHex.info.name}</em> sang <em>${biName}</em>.</p>`);
       } else {
         notes.push(`<p>• <strong>Trạng thái quẻ:</strong> Quẻ Tĩnh (không có hào động), cục diện tương đối ổn định, ít biến cố bất ngờ.</p>`);
       }
@@ -1095,10 +1062,13 @@
         ta.style.position = 'fixed';
         ta.style.top = '0';
         ta.style.left = '0';
-        ta.style.width = '2px';
-        ta.style.height = '2px';
-        ta.style.opacity = '0';
-        ta.style.pointerEvents = 'none';
+        ta.style.width = '1px';
+        ta.style.height = '1px';
+        ta.style.padding = '0';
+        ta.style.border = 'none';
+        ta.style.outline = 'none';
+        ta.style.background = 'transparent';
+        ta.style.fontSize = '16px';
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
@@ -1111,45 +1081,54 @@
       }
     }
 
+    function revealPreviewForManualCopy(previewEl, text) {
+      previewEl.value = text;
+      previewEl.classList.remove('hidden');
+      document.getElementById('btn-toggle-preview').textContent = 'Ẩn văn bản';
+      try {
+        previewEl.focus({ preventScroll: true });
+      } catch (e) {
+        previewEl.focus();
+      }
+      previewEl.select();
+      previewEl.setSelectionRange(0, text.length);
+      showToast('Đã mở sẵn khung — chạm giữ và chọn Sao chép');
+    }
+
     function copyExportText() {
+      if (state.lines.length < 6) {
+        showToast('Hãy gieo đủ 6 hào trước khi copy');
+        return;
+      }
       const previewEl = document.getElementById('ai-export-preview');
-      const text = (previewEl.value || state.latestExportText || buildExportPayload() || '').trim();
+      const text = (buildExportPayload() || state.latestExportText || previewEl.value || '').trim();
       if (!text) {
         showToast('Chưa có dữ liệu quẻ để sao chép');
         return;
       }
+      state.latestExportText = text;
+      previewEl.value = text;
 
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+      // 1. Thử đồng bộ trước để tương thích tốt với Safari/Chrome mobile & WebView
+      if (execCopyFallback(text)) {
+        showToast('Đã sao chép kết quả cho AI!');
+        return;
+      }
+
+      // 2. Thử Async Clipboard API nếu trình duyệt hỗ trợ
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         navigator.clipboard.writeText(text).then(() => {
-          showToast('Đã sao chép dữ liệu quẻ cho AI!');
+          showToast('Đã sao chép kết quả cho AI!');
         }).catch(() => {
-          if (execCopyFallback(text)) {
-            showToast('Đã sao chép dữ liệu quẻ cho AI!');
-          } else {
-            previewEl.classList.remove('hidden');
-            previewEl.focus();
-            previewEl.select();
-            previewEl.setSelectionRange(0, text.length);
-            showToast('Đã mở khung — hãy giữ và chọn Sao chép');
-          }
+          revealPreviewForManualCopy(previewEl, text);
         });
         return;
       }
 
-      if (execCopyFallback(text)) {
-        showToast('Đã sao chép dữ liệu quẻ cho AI!');
-      } else {
-        previewEl.classList.remove('hidden');
-        previewEl.focus();
-        previewEl.select();
-        previewEl.setSelectionRange(0, text.length);
-        showToast('Đã mở khung — hãy giữ và chọn Sao chép');
-      }
+      // 3. Mở sẵn khung văn bản & bôi đen để copy thủ công dễ dàng
+      revealPreviewForManualCopy(previewEl, text);
     }
 
-    // =========================================================
-    // 6. EVENT BINDINGS
-    // =========================================================
     document.getElementById('btn-cast-one').addEventListener('click', (e) => {
       if (state.lines.length >= 6) return;
       if (state.questionExpandedMobile) setMobileQuestionExpanded(false, false);
@@ -1224,7 +1203,7 @@
 
     document.getElementById('btn-toggle-preview').addEventListener('click', () => {
       const pre = document.getElementById('ai-export-preview');
-      if (!pre.value && state.lines.length === 6) {
+      if (state.lines.length === 6) {
         pre.value = buildExportPayload();
       }
       const isHidden = pre.classList.contains('hidden');
@@ -1250,9 +1229,6 @@
       if (e.target.id === 'term-modal') document.getElementById('term-modal').classList.add('hidden');
     });
 
-    // =========================================================
-    // 7. ONLINE PRESENCE COUNTER
-    // =========================================================
     const ONLINE_COUNTER_API = '';
 
     function initOnlinePresence() {
