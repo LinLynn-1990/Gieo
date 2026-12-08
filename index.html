@@ -90,40 +90,40 @@
 <body class="min-h-screen antialiased pb-12">
   <!-- Header & Real-time Calendar -->
   <header class="border-b border-[#e5dac7] bg-[#fffdf8]/95 sticky top-0 z-30 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-full bg-[#a62b21] text-[#fffdf8] flex items-center justify-center font-serif-title font-bold text-lg shadow-sm">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-[#a62b21] text-[#fffdf8] flex items-center justify-center font-serif-title font-bold text-base sm:text-lg shadow-sm">
             易
           </div>
-          <div>
-            <h1 class="font-serif-title font-bold text-lg md:text-xl tracking-wide text-[#a62b21] leading-tight">
+          <div class="min-w-0">
+            <h1 class="font-serif-title font-bold text-base sm:text-lg md:text-xl tracking-wide text-[#a62b21] leading-tight truncate">
               KINH DỊCH QUÁN
             </h1>
-            <p class="text-xs text-[#6b5e52]">Gieo Quẻ Lục Hào Nạp Giáp &amp; Lịch Vạn Niên</p>
+            <p class="text-[11px] sm:text-xs text-[#6b5e52] truncate">Gieo Quẻ Lục Hào Nạp Giáp &amp; Lịch Vạn Niên</p>
           </div>
         </div>
-        <!-- Mode Toggle -->
-        <div class="flex items-center bg-[#f3eadb] p-1 rounded-lg border border-[#e5dac7] text-xs font-medium md:hidden">
-          <button type="button" data-mode="beginner" class="mode-btn px-2.5 py-1 rounded-md transition mode-pill-active">Người mới</button>
-          <button type="button" data-mode="pro" class="mode-btn px-2.5 py-1 rounded-md transition text-[#6b5e52]">Chuyên sâu</button>
+        <!-- Mobile Mode Toggle -->
+        <div class="flex shrink-0 items-center bg-[#f3eadb] p-0.5 sm:p-1 rounded-lg border border-[#e5dac7] text-[11px] sm:text-xs font-medium md:hidden">
+          <button type="button" data-mode="beginner" class="mode-btn px-2 sm:px-2.5 py-1 rounded-md transition mode-pill-active">Người mới</button>
+          <button type="button" data-mode="pro" class="mode-btn px-2 sm:px-2.5 py-1 rounded-md transition text-[#6b5e52]">Chuyên sâu</button>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2.5 py-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
+        <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
           <span id="live-clock" class="font-semibold text-[#a62b21] tabular-nums">--:--:--</span>
           <span id="live-solar" class="text-[#231f20]">--/--/----</span>
           <span id="live-lunar" class="text-[#6b5e52]">Âm lịch: --</span>
         </div>
-        <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2.5 py-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span id="live-ganzhi" class="font-medium text-[#2c5e4f]">--</span>
           <span class="text-[#d4c3aa]">|</span>
           <span id="live-jieqi" class="text-[#6b5e52]">Tiết: --</span>
           <span class="text-[#d4c3aa]">|</span>
           <span id="live-xunkong" class="font-semibold text-[#b8860b]">Tuần Không: --</span>
         </div>
-        <div id="online-badge" class="bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt (hỗ trợ gắn API/Firebase để đếm toàn hệ thống)">
+        <div id="online-badge" class="bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex items-center gap-1.5 text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt (hỗ trợ gắn API/Firebase để đếm toàn hệ thống)">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
@@ -140,54 +140,109 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6">
     <!-- Top Casting Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
       <!-- Left: Question & Coin Casting -->
-      <section class="lg:col-span-7 card p-5 space-y-5">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#a62b21] bg-[#a62b21]/10 px-2.5 py-0.5 rounded-full">
-              Bước 1 · Khởi Tâm &amp; Gieo Xu
-            </span>
-            <h2 class="font-serif-title text-lg font-bold mt-1.5">Tâm thành thì linh, vô sự bất chiếm</h2>
-          </div>
-          <button id="btn-reset" type="button" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border border-[#d9c8ae] bg-[#faf3e6] hover:bg-[#f0e5d1] text-[#231f20] transition">
-            Gieo mới
-          </button>
+      <section class="lg:col-span-7 card p-4 sm:p-5 space-y-4 sm:space-y-5">
+        <div>
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#a62b21] bg-[#a62b21]/10 px-2.5 py-0.5 rounded-full">
+            Bước 1 · Khởi Tâm &amp; Gieo Xu
+          </span>
+          <h2 class="font-serif-title text-lg sm:text-xl font-bold mt-1.5 leading-snug">
+            Tâm thành thì linh,<span class="hidden sm:inline"> </span><span class="block sm:inline text-[#a62b21] sm:text-[#231f20]">vô sự bất chiếm</span>
+          </h2>
         </div>
 
-        <div>
-          <label for="question-input" class="block text-xs font-medium text-[#6b5e52] mb-1.5">
-            Điều bạn đang trăn trở (nên nêu rõ việc, đối tượng hoặc mốc thời gian):
-          </label>
-          <input
-            id="question-input"
-            type="text"
-            placeholder="Ví dụ: Tháng này tôi có nên chuyển sang công việc mới không?"
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#d9c8ae] bg-white focus:outline-none focus:ring-2 focus:ring-[#a62b21]/30 focus:border-[#a62b21]"
-          />
-          <div class="flex flex-wrap gap-1.5 mt-2">
-            <button type="button" class="sample-q text-[11px] px-2.5 py-1 rounded-full bg-[#faf3e6] border border-[#e5dac7] text-[#6b5e52] hover:border-[#a62b21] hover:text-[#a62b21] transition">
+        <!-- Question Input (Expandable on mobile browser) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="question-input" class="block text-xs font-medium text-[#6b5e52]">
+              Điều bạn đang trăn trở (việc, đối tượng, mốc thời gian):
+            </label>
+            <button
+              id="btn-toggle-question-expand"
+              type="button"
+              class="sm:hidden shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-[#d9c8ae] bg-[#faf3e6] text-[#a62b21] active:scale-[0.98] transition"
+            >
+              <span id="question-expand-label">Mở rộng</span>
+            </button>
+          </div>
+
+          <!-- Compact Mobile Trigger / Preview Bar (visible on mobile when collapsed) -->
+          <button
+            id="question-mobile-trigger"
+            type="button"
+            class="sm:hidden w-full text-left px-3.5 py-2.5 rounded-xl border border-[#d9c8ae] bg-white hover:border-[#a62b21] transition flex items-start justify-between gap-2.5 shadow-xs"
+          >
+            <span id="question-mobile-preview" class="text-sm text-[#9a8b7a] line-clamp-2 leading-snug break-words">
+              Chạm để nhập hoặc đọc lại câu hỏi của bạn...
+            </span>
+            <span class="shrink-0 text-[11px] font-semibold text-[#a62b21] bg-[#a62b21]/10 px-2 py-0.5 rounded-md mt-0.5">
+              Soạn
+            </span>
+          </button>
+
+          <!-- Full Textarea (Always visible on desktop; expands cleanly on mobile) -->
+          <div id="question-editor-wrap" class="hidden sm:block space-y-2">
+            <textarea
+              id="question-input"
+              rows="2"
+              placeholder="Ví dụ: Tháng này tôi có nên chuyển sang công việc mới không?"
+              class="w-full px-3.5 py-2.5 text-base sm:text-sm leading-relaxed rounded-xl border border-[#d9c8ae] bg-white focus:outline-none focus:ring-2 focus:ring-[#a62b21]/30 focus:border-[#a62b21] resize-y min-h-[96px] sm:min-h-[56px]"
+            ></textarea>
+            <div class="flex items-center justify-between sm:hidden text-[11px] text-[#6b5e52]">
+              <span id="question-char-count">0 ký tự</span>
+              <button
+                id="btn-collapse-question"
+                type="button"
+                class="font-semibold text-[#2c5e4f] px-2.5 py-1 rounded-lg bg-[#eef6f2] border border-[#cde0d6]"
+              >
+                Xong · Thu gọn
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Row Below Question Box: Left = Đặt câu hỏi mới | Right = Gieo mới -->
+          <div class="flex items-center justify-between gap-2.5 pt-0.5">
+            <button
+              id="btn-new-question"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#a62b21]/40 bg-[#a62b21]/8 hover:bg-[#a62b21]/15 text-[#a62b21] active:scale-[0.99] transition"
+            >
+              <span>+ Đặt câu hỏi mới</span>
+            </button>
+            <button
+              id="btn-reset"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#d9c8ae] bg-[#faf3e6] hover:bg-[#f0e5d1] text-[#231f20] active:scale-[0.99] transition"
+            >
+              <span>↻ Gieo mới</span>
+            </button>
+          </div>
+
+          <!-- Sample Questions -->
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            <button type="button" class="sample-q text-left text-[11px] px-2.5 py-1 rounded-full bg-[#faf3e6] border border-[#e5dac7] text-[#6b5e52] hover:border-[#a62b21] hover:text-[#a62b21] transition">
               Công việc sắp tới có thuận lợi không?
             </button>
-            <button type="button" class="sample-q text-[11px] px-2.5 py-1 rounded-full bg-[#faf3e6] border border-[#e5dac7] text-[#6b5e52] hover:border-[#a62b21] hover:text-[#a62b21] transition">
+            <button type="button" class="sample-q text-left text-[11px] px-2.5 py-1 rounded-full bg-[#faf3e6] border border-[#e5dac7] text-[#6b5e52] hover:border-[#a62b21] hover:text-[#a62b21] transition">
               Khoản tiền / hợp đồng này có chốt được trong tháng?
             </button>
-            <button type="button" class="sample-q text-[11px] px-2.5 py-1 rounded-full bg-[#faf3e6] border border-[#e5dac7] text-[#6b5e52] hover:border-[#a62b21] hover:text-[#a62b21] transition">
+            <button type="button" class="sample-q text-left text-[11px] px-2.5 py-1 rounded-full bg-[#faf3e6] border border-[#e5dac7] text-[#6b5e52] hover:border-[#a62b21] hover:text-[#a62b21] transition">
               Tình cảm hiện tại của hai người tiến triển ra sao?
             </button>
           </div>
         </div>
 
         <!-- 3 Coins Visual -->
-        <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-4 space-y-4">
+        <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3.5 sm:p-4 space-y-3.5 sm:space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6b5e52]">
             <span>Quy ước: <strong class="text-[#a62b21]">Ngửa (Chữ) = 3</strong> · <strong class="text-[#231f20]">Sấp (Hoa văn) = 2</strong></span>
             <span id="cast-progress" class="font-semibold text-[#2c5e4f]">Đã gieo: 0 / 6 hào</span>
           </div>
 
-          <div id="coins-row" class="flex items-center justify-center gap-4 sm:gap-7 py-2">
+          <div id="coins-row" class="flex items-center justify-center gap-4 sm:gap-7 py-1.5 sm:py-2">
             <!-- Coins rendered by JS -->
           </div>
 
@@ -196,10 +251,10 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <button id="btn-cast-one" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#a62b21] hover:bg-[#7f1d15] text-white font-semibold text-sm shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed">
+            <button id="btn-cast-one" type="button" class="w-full py-3 sm:py-2.5 px-4 rounded-xl bg-[#a62b21] hover:bg-[#7f1d15] text-white font-semibold text-sm shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed">
               Gieo Hào 1 (Lần 1/6)
             </button>
-            <button id="btn-cast-all" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#2c5e4f] hover:bg-[#21473c] text-white font-semibold text-sm shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed">
+            <button id="btn-cast-all" type="button" class="w-full py-3 sm:py-2.5 px-4 rounded-xl bg-[#2c5e4f] hover:bg-[#21473c] text-white font-semibold text-sm shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed">
               Gieo nhanh 6 hào
             </button>
           </div>
@@ -210,7 +265,7 @@
       </section>
 
       <!-- Right: Live Hexagram Diagram -->
-      <aside class="lg:col-span-5 card p-5 flex flex-col justify-between space-y-4">
+      <aside class="lg:col-span-5 card p-4 sm:p-5 flex flex-col justify-between space-y-4">
         <div>
           <div class="flex items-center justify-between">
             <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#2c5e4f] bg-[#2c5e4f]/10 px-2.5 py-0.5 rounded-full">
@@ -218,7 +273,7 @@
             </span>
             <span class="text-[11px] text-[#6b5e52]">Từ Hào 6 ↓ Hào 1</span>
           </div>
-          <div id="live-diagram" class="mt-4 space-y-2.5">
+          <div id="live-diagram" class="mt-3.5 sm:mt-4 space-y-2 sm:space-y-2.5">
             <!-- 6 rows rendered from 6 down to 1 -->
           </div>
         </div>
@@ -239,9 +294,9 @@
     </div>
 
     <!-- Results Section (Visible when 6 lines cast) -->
-    <section id="results-section" class="hidden space-y-5">
+    <section id="results-section" class="hidden space-y-4 sm:space-y-5">
       <!-- 3 Summary Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
         <div class="card p-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-[#6b5e52] uppercase">Cung &amp; Ngũ Hành</span>
@@ -271,13 +326,13 @@
       </div>
 
       <!-- Main Comparison: Que Chu & Que Bien -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
         <!-- Que Chu -->
-        <div class="card p-5 space-y-4">
+        <div class="card p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5dac7] pb-3">
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a62b21]">Quẻ Chủ (Hiện Tại)</span>
-              <h3 id="main-hex-name" class="font-serif-title text-xl font-bold mt-0.5">--</h3>
+              <h3 id="main-hex-name" class="font-serif-title text-lg sm:text-xl font-bold mt-0.5">--</h3>
             </div>
             <span id="main-hex-trigrams" class="text-xs text-[#6b5e52] bg-[#faf3e6] px-2.5 py-1 rounded-lg border border-[#e5dac7]">--</span>
           </div>
@@ -293,11 +348,11 @@
         </div>
 
         <!-- Que Bien -->
-        <div class="card p-5 space-y-4">
+        <div class="card p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5dac7] pb-3">
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-wider text-[#2c5e4f]">Quẻ Biến (Xu Hướng / Kết Quả)</span>
-              <h3 id="changed-hex-name" class="font-serif-title text-xl font-bold mt-0.5">--</h3>
+              <h3 id="changed-hex-name" class="font-serif-title text-lg sm:text-xl font-bold mt-0.5">--</h3>
             </div>
             <span id="changed-hex-trigrams" class="text-xs text-[#6b5e52] bg-[#faf3e6] px-2.5 py-1 rounded-lg border border-[#e5dac7]">--</span>
           </div>
@@ -314,7 +369,7 @@
       </div>
 
       <!-- Beginner Interpretation Summary -->
-      <div class="card p-5 space-y-3">
+      <div class="card p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-serif-title text-base font-bold text-[#231f20]">Gợi Ý Đọc Quẻ Nhanh</h3>
           <div class="flex flex-wrap gap-1.5 text-[11px]">
@@ -323,23 +378,23 @@
             <button type="button" class="tooltip-pill px-2.5 py-1 rounded-full bg-[#faf3e6] border border-[#e5dac7] hover:border-[#a62b21]" data-term="lucthu">Lục Thú là gì?</button>
           </div>
         </div>
-        <div id="quick-notes" class="text-sm text-[#231f20] space-y-2 leading-relaxed">
+        <div id="quick-notes" class="text-xs sm:text-sm text-[#231f20] space-y-2 leading-relaxed">
           <!-- Dynamic quick takeaways -->
         </div>
       </div>
 
       <!-- AI Export Card (Collapsed by default so tables stay prominent) -->
-      <div class="card p-5 space-y-3">
+      <div class="card p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="font-serif-title text-base font-bold text-[#231f20]">Xuất Dữ Liệu Để Nhờ AI Luận Giải</h3>
             <p class="text-xs text-[#6b5e52] mt-0.5">Sao chép toàn bộ thông số Lục Hào + Quái từ chuẩn để dán cho AI phân tích chi tiết theo câu hỏi của bạn.</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button id="btn-toggle-preview" type="button" class="px-3 py-2 rounded-xl text-xs font-medium border border-[#d9c8ae] bg-[#faf3e6] hover:bg-[#f0e5d1] transition">
+            <button id="btn-toggle-preview" type="button" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs font-medium border border-[#d9c8ae] bg-[#faf3e6] hover:bg-[#f0e5d1] transition">
               Xem trước văn bản
             </button>
-            <button id="btn-copy-ai" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#a62b21] hover:bg-[#7f1d15] text-white shadow-sm transition">
+            <button id="btn-copy-ai" type="button" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-semibold bg-[#a62b21] hover:bg-[#7f1d15] text-white shadow-sm transition">
               Copy kết quả cho AI
             </button>
           </div>
@@ -349,7 +404,7 @@
     </section>
   </main>
 
-  <!-- In-page Tooltip Modal -->
+  <!-- In-page Pop-up Modal -->
   <div id="term-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
     <div class="card max-w-md w-full p-5 space-y-3 bg-[#fffdf8]">
       <div class="flex items-center justify-between">
@@ -361,7 +416,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#231f20] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg">
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#231f20] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
     Đã sao chép kết quả!
   </div>
 
@@ -613,7 +668,7 @@
     }
 
     // =========================================================
-    // 3. STATE & TOOLTIPS
+    // 3. STATE & GLOSSARY
     // =========================================================
     const GLOSSARY = {
       cung: {
@@ -646,11 +701,76 @@
       lines: [],
       castTime: null,
       mode: 'beginner',
-      lastCoins: [3, 3, 2]
+      lastCoins: [3, 3, 2],
+      questionExpandedMobile: false
     };
 
     // =========================================================
-    // 4. RENDERING & INTERACTION
+    // 4. MOBILE EXPANDABLE QUESTION BOX HANDLERS
+    // =========================================================
+    const questionInput = document.getElementById('question-input');
+    const questionEditorWrap = document.getElementById('question-editor-wrap');
+    const questionMobileTrigger = document.getElementById('question-mobile-trigger');
+    const questionMobilePreview = document.getElementById('question-mobile-preview');
+    const questionExpandLabel = document.getElementById('question-expand-label');
+    const questionCharCount = document.getElementById('question-char-count');
+
+    function syncQuestionUI() {
+      const val = questionInput.value.trim();
+      questionCharCount.textContent = `${questionInput.value.length} ký tự`;
+
+      if (val) {
+        questionMobilePreview.textContent = val;
+        questionMobilePreview.classList.remove('text-[#9a8b7a]');
+        questionMobilePreview.classList.add('text-[#231f20]', 'font-medium');
+      } else {
+        questionMobilePreview.textContent = 'Chạm để nhập hoặc đọc lại câu hỏi của bạn...';
+        questionMobilePreview.classList.add('text-[#9a8b7a]');
+        questionMobilePreview.classList.remove('text-[#231f20]', 'font-medium');
+      }
+
+      if (state.questionExpandedMobile) {
+        questionMobileTrigger.classList.add('hidden');
+        questionEditorWrap.classList.remove('hidden');
+        questionExpandLabel.textContent = 'Thu gọn';
+      } else {
+        questionMobileTrigger.classList.remove('hidden');
+        questionEditorWrap.classList.add('hidden');
+        questionExpandLabel.textContent = val ? 'Đọc / Sửa' : 'Mở rộng';
+      }
+    }
+
+    function setMobileQuestionExpanded(expanded, shouldFocus = false) {
+      state.questionExpandedMobile = expanded;
+      syncQuestionUI();
+      if (expanded && shouldFocus) {
+        setTimeout(() => {
+          questionInput.focus();
+          const len = questionInput.value.length;
+          questionInput.setSelectionRange(len, len);
+        }, 30);
+      }
+    }
+
+    questionMobileTrigger.addEventListener('click', () => {
+      setMobileQuestionExpanded(true, true);
+    });
+
+    document.getElementById('btn-toggle-question-expand').addEventListener('click', () => {
+      setMobileQuestionExpanded(!state.questionExpandedMobile, !state.questionExpandedMobile);
+    });
+
+    document.getElementById('btn-collapse-question').addEventListener('click', () => {
+      setMobileQuestionExpanded(false, false);
+    });
+
+    questionInput.addEventListener('input', () => {
+      syncQuestionUI();
+      if (state.lines.length === 6) renderResults();
+    });
+
+    // =========================================================
+    // 5. RENDERING & INTERACTION
     // =========================================================
     function updateHeaderClock() {
       const info = getCalendarInfo(new Date());
@@ -852,7 +972,7 @@
       `;
     }
 
-    function renderResults() {
+    function renderResults(shouldScroll = true) {
       if (state.lines.length < 6) {
         document.getElementById('results-section').classList.add('hidden');
         return;
@@ -905,7 +1025,7 @@
       }
       document.getElementById('quick-notes').innerHTML = notes.join('');
 
-      const q = document.getElementById('question-input').value.trim() || '(Chưa nhập câu hỏi cụ thể)';
+      const q = questionInput.value.trim() || '(Chưa nhập câu hỏi cụ thể)';
       const linesExport = [...mainHex.lines].reverse().map(l => {
         const ch = changedHex ? changedHex.lines[l.idx - 1] : null;
         const pos = l.isShi ? ' [THẾ]' : l.isYing ? ' [ỨNG]' : '';
@@ -930,7 +1050,18 @@
 
       const resSec = document.getElementById('results-section');
       resSec.classList.remove('hidden');
-      resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (shouldScroll) {
+        resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function resetBoardOnly() {
+      state.lines = [];
+      state.castTime = null;
+      renderCoins([3, 3, 2], false);
+      document.getElementById('last-toss-status').textContent = 'Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.';
+      renderLiveDiagram();
+      renderResults(false);
     }
 
     function showToast(msg) {
@@ -942,10 +1073,11 @@
     }
 
     // =========================================================
-    // 5. EVENT BINDINGS
+    // 6. EVENT BINDINGS
     // =========================================================
     document.getElementById('btn-cast-one').addEventListener('click', (e) => {
       if (state.lines.length >= 6) return;
+      if (state.questionExpandedMobile) setMobileQuestionExpanded(false, false);
       if (state.lines.length === 0) state.castTime = new Date();
       const coins = tossThreeCoins(e);
       const sum = coins.reduce((a, b) => a + b, 0);
@@ -955,11 +1087,12 @@
       const lbl = lineLabel(sum);
       document.getElementById('last-toss-status').innerHTML = `Hào ${state.lines.length}: Tổng <strong>${sum}</strong> điểm — <span class="${lbl.yang ? 'text-[#a62b21]' : 'text-[#231f20]'}">${lbl.text}</span>`;
       renderLiveDiagram();
-      if (state.lines.length === 6) renderResults();
+      if (state.lines.length === 6) renderResults(true);
     });
 
     document.getElementById('btn-cast-all').addEventListener('click', (e) => {
       if (state.lines.length >= 6) return;
+      if (state.questionExpandedMobile) setMobileQuestionExpanded(false, false);
       if (state.lines.length === 0) state.castTime = new Date();
       let lastCoins = state.lastCoins;
       while (state.lines.length < 6) {
@@ -970,21 +1103,33 @@
       renderCoins(lastCoins, true);
       document.getElementById('last-toss-status').textContent = 'Đã gieo xong cả 6 hào. Xem chi tiết quẻ ở bên dưới.';
       renderLiveDiagram();
-      renderResults();
+      renderResults(true);
     });
 
+    // Left button: Đặt câu hỏi mới (clears question, resets board, expands & focuses input)
+    document.getElementById('btn-new-question').addEventListener('click', () => {
+      questionInput.value = '';
+      resetBoardOnly();
+      if (window.innerWidth < 640) {
+        setMobileQuestionExpanded(true, true);
+      } else {
+        syncQuestionUI();
+        questionInput.focus();
+      }
+      showToast('Đã sẵn sàng cho câu hỏi mới');
+    });
+
+    // Right button: Gieo mới (resets coin board while keeping current question)
     document.getElementById('btn-reset').addEventListener('click', () => {
-      state.lines = [];
-      state.castTime = null;
-      renderCoins([3, 3, 2], false);
-      document.getElementById('last-toss-status').textContent = 'Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.';
-      renderLiveDiagram();
-      renderResults();
+      resetBoardOnly();
+      showToast('Đã làm mới bàn gieo xu');
     });
 
     document.querySelectorAll('.sample-q').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.getElementById('question-input').value = btn.textContent.trim();
+        questionInput.value = btn.textContent.trim();
+        syncQuestionUI();
+        if (state.lines.length === 6) renderResults(false);
       });
     });
 
@@ -1000,7 +1145,7 @@
             b.classList.add('text-[#6b5e52]');
           }
         });
-        if (state.lines.length === 6) renderResults();
+        if (state.lines.length === 6) renderResults(false);
       });
     });
 
@@ -1044,9 +1189,8 @@
     });
 
     // =========================================================
-    // 6. ONLINE PRESENCE COUNTER
+    // 7. ONLINE PRESENCE COUNTER
     // =========================================================
-    // Nếu triển khai đa người dùng trên GitHub Pages, gắn URL JSON API (trả về { count: number }) vào đây:
     const ONLINE_COUNTER_API = '';
 
     function initOnlinePresence() {
@@ -1108,6 +1252,7 @@
 
     updateHeaderClock();
     setInterval(updateHeaderClock, 1000);
+    syncQuestionUI();
     renderCoins(state.lastCoins, false);
     renderLiveDiagram();
     initOnlinePresence();
