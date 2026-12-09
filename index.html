@@ -869,9 +869,22 @@
             </div>
 
             <div class="btv-form-group">
-              <label class="btv-label" for="inpLocalOffset">Giờ địa phương (phút)</label>
-              <input type="number" id="inpLocalOffset" class="btv-control" value="0" min="-180" max="180" step="1" placeholder="VD: -15 hoặc +10" />
-              <span class="text-[11px] text-[#78716c]">Chỉnh lệch phút theo kinh độ</span>
+              <label class="btv-label" for="inpRegionOffset">Giờ địa phương (theo miền / lệch phút)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
+                <select id="inpRegionOffset" class="btv-control sm:col-span-8" aria-label="Chọn miền lệch phút">
+                  <option value="0">Giờ chuẩn VN (105°E · 0 phút)</option>
+                  <option value="3">Miền Bắc · Hà Nội (+3 phút)</option>
+                  <option value="13">Miền Trung · Đà Nẵng / Huế (+13 phút)</option>
+                  <option value="14">Tây Nguyên · Đà Lạt / BMT (+14 phút)</option>
+                  <option value="17">Cực Đông · Nha Trang (+17 phút)</option>
+                  <option value="7">Miền Nam · TP.HCM (+7 phút)</option>
+                  <option value="2">Miền Tây · Cần Thơ (+2 phút)</option>
+                  <option value="-8">Cực Tây · Điện Biên (-8 phút)</option>
+                  <option value="custom">Tùy chỉnh số phút...</option>
+                </select>
+                <input type="number" id="inpLocalOffset" class="btv-control sm:col-span-4" value="0" min="-180" max="180" step="1" placeholder="Phút" aria-label="Số phút lệch" />
+              </div>
+              <span class="text-[11px] text-[#78716c]">Chọn miền hoặc nhập trực tiếp số phút lệch theo kinh độ</span>
             </div>
 
             <div class="btv-form-group">
@@ -2457,6 +2470,25 @@
           invalidateBtvResults();
         });
 
+        const inpRegionOffset = document.getElementById("inpRegionOffset");
+        const inpLocalOffset = document.getElementById("inpLocalOffset");
+        const presetOffsets = ["0", "3", "13", "14", "17", "7", "2", "-8"];
+
+        inpRegionOffset.addEventListener("change", () => {
+          if (inpRegionOffset.value !== "custom") {
+            inpLocalOffset.value = inpRegionOffset.value;
+          } else {
+            inpLocalOffset.focus();
+          }
+          invalidateBtvResults();
+        });
+
+        inpLocalOffset.addEventListener("input", () => {
+          const val = String(parseInt(inpLocalOffset.value, 10));
+          inpRegionOffset.value = presetOffsets.includes(val) ? val : "custom";
+          invalidateBtvResults();
+        });
+
         ["inpName", "inpDay", "inpMonth", "inpYear", "inpHour", "inpMinute", "inpLocalOffset", "inpViewYear", "inpLeap"].forEach(id => {
           document.getElementById(id).addEventListener("change", () => {
             invalidateBtvResults();
@@ -2872,12 +2904,17 @@
         const changedVals = appState.lines.map(v => v === 9 ? 8 : v === 6 ? 7 : v);
         const changedHex = hasMoving ? buildHexagramDetails(changedVals, cal, mainHex.pal) : null;
 
+        const yaoGlyph = (isYang) => (isYang ? "━━━━━━━" : "━━   ━━");
         const linesExport = [...mainHex.lines].reverse().map(l => {
           const ch = (changedHex && changedHex.lines) ? changedHex.lines[l.idx - 1] : null;
+          const mainGlyph = yaoGlyph(l.yang);
+          const movMark = l.moving ? (l.val === 9 ? " O" : " X") : "  ";
           const pos = l.isShi ? " [THẾ]" : l.isYing ? " [ỨNG]" : "";
           const xk = l.isXK ? " [Tuần Không]" : "";
-          const mov = (l.moving && ch) ? ` -> Biến: ${ch.kin} ${ch.branch} (${ch.elem})` : "";
-          return `Hào ${l.idx}: ${l.beast} | ${l.kin} ${l.branch} (${l.elem})${pos}${xk} | ${l.yang ? "Dương" : "Âm"}${l.moving ? (l.val === 9 ? " (Động O)" : " (Động X)") : ""}${mov}`;
+          const basePart = `Hào ${l.idx}: ${mainGlyph}${movMark} | ${l.beast} | ${l.kin} ${l.branch} (${l.elem})${pos}${xk}`;
+          if (!changedHex || !ch) return basePart;
+          const chGlyph = yaoGlyph(ch.yang);
+          return `${basePart}  ──▶  ${chGlyph} | ${ch.kin} ${ch.branch} (${ch.elem})`;
         }).join("\n");
 
         return [
@@ -2936,10 +2973,7 @@
 
       function formatTuViText(tv) {
         if (!tv) return "";
-        const orderedPalaces = [];
-        for (let step = 0; step < 12; step++) {
-          orderedPalaces.push(tv.palaces[(tv.menhChi + step) % 12]);
-        }
+        const orderedPalaces = [...tv.palaces].sort((a, b) => a.daiVan - b.daiVan);
 
         const palacesStr = orderedPalaces.map((p, idx) => {
           const majors = p.majors.length
@@ -2961,7 +2995,7 @@
         }).join("\n\n");
 
         return [
-          "=== LÁ SỐ TỬ VI ĐẨU SỐ (XẾP THEO TRÌNH TỰ VÒNG CUNG TỪ MỆNH) ===",
+          "=== LÁ SỐ TỬ VI ĐẨU SỐ (XẾP THEO THỨ TỰ ĐẠI VẬN TỪ CUNG MỆNH) ===",
           `• Đương số: ${tv.name} | Giới tính: ${tv.genderText} | Năm Âm lịch: ${tv.lunarYearName}`,
           `• Dương lịch: ${tv.adjSolar.day}/${tv.adjSolar.month}/${tv.adjSolar.year} | Âm lịch: ${tv.lunar.day}/${tv.lunar.month}${tv.lunar.leap ? " (Nhuận)" : ""}/${tv.lunar.year}`,
           `• Giờ sinh tính toán: ${String(tv.adjHour).padStart(2, "0")}:${String(tv.adjMinute).padStart(2, "0")} (lệch địa phương ${tv.offsetMin >= 0 ? "+" : ""}${tv.offsetMin} phút)`,
