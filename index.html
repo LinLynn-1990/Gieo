@@ -148,6 +148,24 @@
       border-left-color: var(--crimson);
     }
 
+    @keyframes aiAttentionPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(166, 43, 33, 0);
+        transform: scale(1);
+      }
+      20%, 60% {
+        box-shadow: 0 0 0 6px rgba(166, 43, 33, 0.35);
+        transform: scale(1.03);
+      }
+      40%, 80% {
+        box-shadow: 0 0 0 2px rgba(44, 94, 79, 0.25);
+        transform: scale(1);
+      }
+    }
+    .ai-attention-blink {
+      animation: aiAttentionPulse 1.8s ease-in-out 2;
+    }
+
     /* Main App Navigation Tabs */
     .main-tab-btn {
       transition: all 0.18s ease;
@@ -873,29 +891,35 @@
             </button>
           </div>
 
-          <!-- API Key Config -->
-          <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="kd-gemini-key" class="text-xs font-semibold text-[#6b5e52]">
-                Gemini API Key (lưu cục bộ trên trình duyệt của bạn):
-              </label>
-              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#a62b21] hover:underline">
-                Lấy Key miễn phí tại Google AI Studio ↗
-              </a>
+          <!-- Collapsible API Key Config (collapsed by default to save space) -->
+          <details id="kd-key-details" class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl px-3 py-2">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer list-none text-xs font-medium text-[#6b5e52] select-none">
+              <span>⚙️ Cài đặt Gemini API Key <span id="kd-key-badge" class="ml-1 text-[11px] text-[#a62b21] font-semibold">(Chưa lưu)</span></span>
+              <span class="text-[11px] text-[#6b5e52] underline">Mở / Đóng</span>
+            </summary>
+            <div class="pt-2.5 mt-2 border-t border-[#e5dac7] space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="kd-gemini-key" class="text-[11px] text-[#6b5e52]">
+                  Key lưu cục bộ trên trình duyệt của bạn, không gửi ra ngoài ngoài Google API:
+                </label>
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#a62b21] hover:underline">
+                  Lấy Key miễn phí tại Google AI Studio ↗
+                </a>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <input id="kd-gemini-key" type="password" autocomplete="off" placeholder="Dán Gemini API Key (AIza...) vào đây" class="flex-1 min-w-[180px] px-3 py-2 text-xs rounded-lg border border-[#d9c8ae] bg-white focus:outline-none focus:border-[#a62b21]" />
+                <button id="btn-toggle-key-vis" type="button" class="px-2.5 py-2 text-xs rounded-lg border border-[#d9c8ae] bg-white hover:bg-[#f0e5d1] text-[#6b5e52] cursor-pointer">
+                  Hiện
+                </button>
+                <button id="btn-save-key" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg bg-[#a62b21] hover:bg-[#7f1d15] text-white cursor-pointer">
+                  Lưu Key
+                </button>
+                <button id="btn-clear-key" type="button" class="px-2.5 py-2 text-xs rounded-lg border border-[#d9c8ae] bg-[#faf3e6] hover:bg-[#f0e5d1] text-[#6b5e52] cursor-pointer">
+                  Xóa
+                </button>
+              </div>
             </div>
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-              <input id="kd-gemini-key" type="password" autocomplete="off" placeholder="Dán Gemini API Key (AIza...) vào đây" class="flex-1 min-w-[180px] px-3 py-2 text-xs rounded-lg border border-[#d9c8ae] bg-white focus:outline-none focus:border-[#a62b21]" />
-              <button id="btn-toggle-key-vis" type="button" class="px-2.5 py-2 text-xs rounded-lg border border-[#d9c8ae] bg-white hover:bg-[#f0e5d1] text-[#6b5e52] cursor-pointer">
-                Hiện
-              </button>
-              <button id="btn-save-key" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg bg-[#a62b21] hover:bg-[#7f1d15] text-white cursor-pointer">
-                Lưu Key
-              </button>
-              <button id="btn-clear-key" type="button" class="px-2.5 py-2 text-xs rounded-lg border border-[#d9c8ae] bg-[#faf3e6] hover:bg-[#f0e5d1] text-[#6b5e52] cursor-pointer">
-                Xóa
-              </button>
-            </div>
-          </div>
+          </details>
 
           <!-- AI Output Container -->
           <div id="kd-ai-status" class="hidden text-xs font-medium text-[#2c5e4f] bg-[#eef6f2] border border-[#cde0d6] rounded-xl px-3.5 py-2.5"></div>
@@ -3455,10 +3479,22 @@
         const statusEl = document.getElementById("kd-ai-status");
         const outputEl = document.getElementById("kd-ai-output");
 
+        const keyDetails = document.getElementById("kd-key-details");
+        const keyBadge = document.getElementById("kd-key-badge");
+
+        function updateKeyBadge() {
+          const has = Boolean(keyInput.value.trim());
+          keyBadge.textContent = has ? "(Đã lưu)" : "(Chưa lưu)";
+          keyBadge.className = has
+            ? "ml-1 text-[11px] text-[#2c5e4f] font-semibold"
+            : "ml-1 text-[11px] text-[#a62b21] font-semibold";
+        }
+
         try {
           const saved = localStorage.getItem(KD_KEY_STORAGE);
           if (saved) keyInput.value = saved;
         } catch (e) {}
+        updateKeyBadge();
 
         btnVis.addEventListener("click", () => {
           const isPwd = keyInput.type === "password";
@@ -3475,11 +3511,14 @@
           } catch (e) {
             showToast("Không thể lưu vào bộ nhớ trình duyệt, nhưng bạn vẫn có thể dùng ngay.");
           }
+          updateKeyBadge();
+          keyDetails.open = false;
         });
 
         btnClear.addEventListener("click", () => {
           keyInput.value = "";
           try { localStorage.removeItem(KD_KEY_STORAGE); } catch (e) {}
+          updateKeyBadge();
           showToast("Đã xóa API Key.");
         });
 
@@ -3754,8 +3793,9 @@
           }
           const apiKey = keyInput.value.trim();
           if (!apiKey) {
-            showToast("Vui lòng dán Gemini API Key của bạn vào ô phía trên.");
-            keyInput.focus();
+            keyDetails.open = true;
+            showToast("Vui lòng dán Gemini API Key của bạn vào khung cài đặt.");
+            setTimeout(() => keyInput.focus(), 50);
             return;
           }
 
@@ -3831,8 +3871,25 @@
       document.getElementById("btn-scroll-top").addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+      function triggerAiButtonAttention() {
+        const aiBtn = document.getElementById("btn-kd-ai-run");
+        if (!aiBtn) return;
+        aiBtn.classList.remove("ai-attention-blink");
+        void aiBtn.offsetWidth;
+        aiBtn.classList.add("ai-attention-blink");
+      }
+
       document.getElementById("btn-scroll-bottom").addEventListener("click", () => {
         window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+        if (appState.activeTab === "kd" && appState.lines.length === 6) {
+          const aiCard = document.getElementById("kd-ai-card");
+          if (aiCard) {
+            setTimeout(() => {
+              aiCard.scrollIntoView({ behavior: "smooth", block: "center" });
+              setTimeout(triggerAiButtonAttention, 350);
+            }, 480);
+          }
+        }
       });
 
       initBtvFormControls();
