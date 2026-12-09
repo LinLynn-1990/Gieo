@@ -3,7 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Kinh Dịch · Bát Tự · Tử Vi Quán</title>
+  <title>Kinh Dịch Quán · Bát Tự · Tử Vi — Gieo Quẻ Lục Hào &amp; Lập Lá Số</title>
+  <meta name="description" content="Kinh Dịch Quán · Bát Tự · Tử Vi: Công cụ gieo quẻ Kinh Dịch Lục Hào Nạp Giáp, lập lá số Bát Tự Tứ Trụ, Tử Vi Đẩu Số chuẩn tiết khí và trích xuất dữ liệu luận giải AI." />
+  <meta name="keywords" content="Kinh Dịch Quán, Kinh Dịch Quán Bát Tự Tử Vi, gieo quẻ Kinh Dịch, Lục Hào Nạp Giáp, lập lá số Bát Tự, lá số Tử Vi" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://linlynn-1990.github.io/Gieo/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kinh Dịch Quán · Bát Tự · Tử Vi" />
+  <meta property="og:description" content="Gieo quẻ Kinh Dịch Lục Hào Nạp Giáp, lập lá số Bát Tự và Tử Vi Đẩu Số chuẩn Lịch Vạn Niên." />
+  <meta property="og:url" content="https://linlynn-1990.github.io/Gieo/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kinh Dịch Quán · Bát Tự · Tử Vi",
+    "alternateName": ["Kinh Dịch Quán", "Kinh Dịch Quán Bát Tự Tử Vi"],
+    "url": "https://linlynn-1990.github.io/Gieo/",
+    "applicationCategory": "LifestyleApplication",
+    "inLanguage": "vi"
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -522,8 +541,9 @@
 </head>
 <body class="min-h-screen antialiased pb-14">
   <!-- Header & Real-time Astronomical Calendar -->
-  <header class="border-b border-[#e5dac7] bg-[#fffdf8]/95 md:sticky md:top-0 z-20 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+  <header class="border-b border-[#e5dac7] bg-[#fffdf8]/95 z-20">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col gap-2">
+      <!-- Row 1: Title (left) + Online Counter & Mode Toggle (right) -->
       <div class="flex items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-[#a62b21] text-[#fffdf8] flex items-center justify-center font-serif-title font-bold text-base sm:text-lg shadow-sm">
@@ -531,42 +551,51 @@
           </div>
           <div class="min-w-0">
             <h1 class="font-serif-title font-bold text-base sm:text-lg md:text-xl tracking-wide text-[#a62b21] leading-tight truncate">
-              KINH DỊCH · BÁT TỰ · TỬ VI
+              KINH DỊCH QUÁN · BÁT TỰ · TỬ VI
             </h1>
             <p class="text-[11px] sm:text-xs text-[#6b5e52] truncate">Gieo Quẻ Lục Hào · Tứ Trụ · Tử Vi &amp; Trích Xuất AI</p>
           </div>
         </div>
-        <!-- Mobile Mode Toggle (Kinh Dịch) -->
-        <div class="flex shrink-0 items-center bg-[#f3eadb] p-0.5 sm:p-1 rounded-lg border border-[#e5dac7] text-[11px] sm:text-xs font-medium md:hidden">
-          <button type="button" data-mode="beginner" class="mode-btn px-2 sm:px-2.5 py-1 rounded-md transition mode-pill-active">Người mới</button>
-          <button type="button" data-mode="pro" class="mode-btn px-2 sm:px-2.5 py-1 rounded-md transition text-[#6b5e52]">Chuyên sâu</button>
+
+        <div class="flex shrink-0 items-center gap-2">
+          <!-- Desktop Online Counter -->
+          <div class="hidden md:flex bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2.5 py-1.5 items-center gap-1.5 text-xs text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+            </span>
+            <span class="font-medium">Đang mở: <strong class="online-count-val tabular-nums">1</strong></span>
+          </div>
+
+          <!-- Mode Toggle (Kinh Dịch) - Same row with Title on both Mobile & Desktop -->
+          <div class="flex items-center bg-[#f3eadb] p-0.5 sm:p-1 rounded-lg border border-[#e5dac7] text-[11px] sm:text-xs font-medium">
+            <button type="button" data-mode="beginner" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition mode-pill-active">Người mới</button>
+            <button type="button" data-mode="pro" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition text-[#6b5e52]">Chuyên sâu</button>
+          </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
-        <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+      <!-- Row 2: Live Calendar & Astronomical Info under Title -->
+      <div class="flex flex-wrap items-center justify-between md:justify-start gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
+        <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span id="live-clock" class="font-semibold text-[#a62b21] tabular-nums">--:--:--</span>
           <span id="live-solar" class="text-[#231f20]">--/--/----</span>
           <span id="live-lunar" class="text-[#6b5e52]">Âm lịch: --</span>
         </div>
-        <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+        <!-- Mobile / Narrow Online Counter (same row as real-time clock, below Người mới / Chuyên sâu) -->
+        <div class="md:hidden shrink-0 bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 py-1 flex items-center gap-1.5 text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+          </span>
+          <span class="font-medium">Đang mở: <strong class="online-count-val tabular-nums">1</strong></span>
+        </div>
+        <div class="w-full md:w-auto bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span id="live-ganzhi" class="font-medium text-[#2c5e4f]">--</span>
           <span class="text-[#d4c3aa]">|</span>
           <span id="live-jieqi" class="text-[#6b5e52]">Tiết: --</span>
           <span class="text-[#d4c3aa]">|</span>
           <span id="live-xunkong" class="font-semibold text-[#b8860b]">Tuần Không: --</span>
-        </div>
-        <div id="online-badge" class="bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex items-center gap-1.5 text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-          </span>
-          <span class="font-medium">Đang mở: <strong id="online-count" class="tabular-nums">1</strong></span>
-        </div>
-        <!-- Desktop Mode Toggle (Kinh Dịch) -->
-        <div class="hidden md:flex items-center bg-[#f3eadb] p-1 rounded-lg border border-[#e5dac7] text-xs font-medium">
-          <button type="button" data-mode="beginner" class="mode-btn px-3 py-1 rounded-md transition mode-pill-active">Người mới</button>
-          <button type="button" data-mode="pro" class="mode-btn px-3 py-1 rounded-md transition text-[#6b5e52]">Chuyên sâu</button>
         </div>
       </div>
     </div>
@@ -574,7 +603,7 @@
 
   <main class="max-w-6xl mx-auto px-3.5 sm:px-4 mt-4 sm:mt-5 space-y-5">
     <!-- Top Section Tabs (Sticky on mobile when scrolling) -->
-    <nav class="sticky top-1.5 z-30 md:static card p-1.5 flex items-center gap-1.5 sm:gap-2 bg-[#fffdf8]/95 backdrop-blur shadow-md md:shadow-none" aria-label="Chuyển đổi bộ môn">
+    <nav class="sticky top-1.5 z-30 card p-1.5 flex items-center gap-1.5 sm:gap-2 bg-[#fffdf8]/95 backdrop-blur shadow-md" aria-label="Chuyển đổi bộ môn">
       <button type="button" id="tab-btn-kd" class="main-tab-btn main-tab-active flex-1 py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
         <span>☯</span>
         <span class="sm:hidden">Kinh Dịch · Lục Hào</span>
@@ -808,6 +837,54 @@
           </div>
           <div id="quick-notes" class="text-xs sm:text-sm text-[#231f20] space-y-2 leading-relaxed"></div>
         </div>
+
+        <!-- AI Neutral Interpretation (Kinh Dịch Only) -->
+        <div id="kd-ai-card" class="card p-4 sm:p-5 space-y-3 border-[#d6cbb5]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e5dac7] pb-2.5">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#a62b21] bg-[#a62b21]/10 px-2 py-0.5 rounded-full">
+                Gemini API · Phiên Sạch Không Lưu Ký Ức
+              </span>
+              <h3 class="font-serif-title text-base font-bold text-[#231f20] mt-1">
+                AI Luận Quẻ Kinh Dịch (Trung Lập)
+              </h3>
+              <p class="text-xs text-[#6b5e52]">
+                Luận khách quan theo đúng nguyên lý Lục Hào (1 lượt miễn phí cho mỗi quẻ vừa gieo).
+              </p>
+            </div>
+            <button id="btn-kd-ai-run" type="button" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#2c5e4f] hover:bg-[#21473c] active:scale-[0.99] text-white shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+              ✨ AI Luận Quẻ Này
+            </button>
+          </div>
+
+          <!-- API Key Config -->
+          <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="kd-gemini-key" class="text-xs font-semibold text-[#6b5e52]">
+                Gemini API Key (lưu cục bộ trên trình duyệt của bạn):
+              </label>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#a62b21] hover:underline">
+                Lấy Key miễn phí tại Google AI Studio ↗
+              </a>
+            </div>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+              <input id="kd-gemini-key" type="password" autocomplete="off" placeholder="Dán Gemini API Key (AIza...) vào đây" class="flex-1 min-w-[180px] px-3 py-2 text-xs rounded-lg border border-[#d9c8ae] bg-white focus:outline-none focus:border-[#a62b21]" />
+              <button id="btn-toggle-key-vis" type="button" class="px-2.5 py-2 text-xs rounded-lg border border-[#d9c8ae] bg-white hover:bg-[#f0e5d1] text-[#6b5e52] cursor-pointer">
+                Hiện
+              </button>
+              <button id="btn-save-key" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg bg-[#a62b21] hover:bg-[#7f1d15] text-white cursor-pointer">
+                Lưu Key
+              </button>
+              <button id="btn-clear-key" type="button" class="px-2.5 py-2 text-xs rounded-lg border border-[#d9c8ae] bg-[#faf3e6] hover:bg-[#f0e5d1] text-[#6b5e52] cursor-pointer">
+                Xóa
+              </button>
+            </div>
+          </div>
+
+          <!-- AI Output Container -->
+          <div id="kd-ai-status" class="hidden text-xs font-medium text-[#2c5e4f] bg-[#eef6f2] border border-[#cde0d6] rounded-xl px-3.5 py-2.5"></div>
+          <div id="kd-ai-output" class="hidden bg-[#fffdf8] border border-[#e5dac7] rounded-xl p-4 text-xs sm:text-sm text-[#231f20] leading-relaxed space-y-2"></div>
+        </div>
       </section>
     </div>
 
@@ -1030,6 +1107,16 @@
       </div>
       <p id="modal-body" class="text-sm text-[#231f20] leading-relaxed">--</p>
     </div>
+  </div>
+
+  <!-- Floating Quick Scroll Controls (Top / Bottom) -->
+  <div class="fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col gap-2" aria-label="Cuộn nhanh">
+    <button id="btn-scroll-top" type="button" title="Lên đầu trang" aria-label="Lên đầu trang" class="w-10 h-10 rounded-full bg-[#fffdf8]/95 border border-[#d9c8ae] text-[#a62b21] shadow-md hover:bg-[#a62b21] hover:text-white active:scale-95 transition flex items-center justify-center font-bold text-base cursor-pointer">
+      ↑
+    </button>
+    <button id="btn-scroll-bottom" type="button" title="Xuống cuối trang" aria-label="Xuống cuối trang" class="w-10 h-10 rounded-full bg-[#fffdf8]/95 border border-[#d9c8ae] text-[#2c5e4f] shadow-md hover:bg-[#2c5e4f] hover:text-white active:scale-95 transition flex items-center justify-center font-bold text-base cursor-pointer">
+      ↓
+    </button>
   </div>
 
   <!-- Toast -->
@@ -1969,6 +2056,7 @@
         kdMode: "beginner",
         lastCoins: [3, 3, 2],
         questionExpandedMobile: false,
+        kdAiInterpreted: false,
         // Bát Tự & Tử Vi
         gender: 1,
         calType: "solar",
@@ -2331,9 +2419,26 @@
         }
       }
 
+      function resetKdAiState() {
+        appState.kdAiInterpreted = false;
+        const btn = document.getElementById("btn-kd-ai-run");
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "✨ AI Luận Quẻ Này";
+        }
+        const st = document.getElementById("kd-ai-status");
+        const out = document.getElementById("kd-ai-output");
+        if (st) st.classList.add("hidden");
+        if (out) {
+          out.classList.add("hidden");
+          out.innerHTML = "";
+        }
+      }
+
       function resetBoardOnly() {
         appState.lines = [];
         appState.castTime = null;
+        resetKdAiState();
         renderCoins([3, 3, 2], false);
         document.getElementById("last-toss-status").textContent = "Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.";
         renderLiveDiagram();
@@ -3229,7 +3334,8 @@
          8. ONLINE PRESENCE & INITIALIZATION
          ======================================================================== */
       function initOnlinePresence() {
-        const countEl = document.getElementById("online-count");
+        const countEls = document.querySelectorAll(".online-count-val");
+        const setCountText = (val) => countEls.forEach(el => { el.textContent = val; });
         const tabId = "tab_" + Math.random().toString(36).slice(2, 10);
         const STORAGE_KEY = "kdq_active_tabs_v1";
         const TTL_MS = 15000;
@@ -3244,9 +3350,9 @@
               if (now - map[k] > TTL_MS) delete map[k];
             });
             localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-            countEl.textContent = String(Math.max(1, Object.keys(map).length));
+            setCountText(String(Math.max(1, Object.keys(map).length)));
           } catch (e) {
-            countEl.textContent = "1";
+            setCountText("1");
           }
         }
 
@@ -3279,7 +3385,146 @@
         }
       });
 
+      /* ========================================================================
+         8B. KINH DỊCH NEUTRAL AI INTERPRETATION & QUICK SCROLL
+         ======================================================================== */
+      const KD_KEY_STORAGE = "kdq_gemini_api_key_v1";
+
+      function initKdAiControls() {
+        const keyInput = document.getElementById("kd-gemini-key");
+        const btnVis = document.getElementById("btn-toggle-key-vis");
+        const btnSave = document.getElementById("btn-save-key");
+        const btnClear = document.getElementById("btn-clear-key");
+        const btnRun = document.getElementById("btn-kd-ai-run");
+        const statusEl = document.getElementById("kd-ai-status");
+        const outputEl = document.getElementById("kd-ai-output");
+
+        try {
+          const saved = localStorage.getItem(KD_KEY_STORAGE);
+          if (saved) keyInput.value = saved;
+        } catch (e) {}
+
+        btnVis.addEventListener("click", () => {
+          const isPwd = keyInput.type === "password";
+          keyInput.type = isPwd ? "text" : "password";
+          btnVis.textContent = isPwd ? "Ẩn" : "Hiện";
+        });
+
+        btnSave.addEventListener("click", () => {
+          const val = keyInput.value.trim();
+          if (!val) { showToast("Vui lòng dán Gemini API Key trước khi lưu."); return; }
+          try {
+            localStorage.setItem(KD_KEY_STORAGE, val);
+            showToast("Đã lưu API Key cục bộ trên trình duyệt.");
+          } catch (e) {
+            showToast("Không thể lưu vào bộ nhớ trình duyệt, nhưng bạn vẫn có thể dùng ngay.");
+          }
+        });
+
+        btnClear.addEventListener("click", () => {
+          keyInput.value = "";
+          try { localStorage.removeItem(KD_KEY_STORAGE); } catch (e) {}
+          showToast("Đã xóa API Key.");
+        });
+
+        function formatAiMarkdown(raw) {
+          const escaped = raw
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          return escaped
+            .replace(/^### (.+)$/gm, '<h4 class="font-serif-title font-bold text-sm sm:text-base text-[#a62b21] pt-2">$1</h4>')
+            .replace(/^## (.+)$/gm, '<h4 class="font-serif-title font-bold text-sm sm:text-base text-[#a62b21] pt-2">$1</h4>')
+            .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[#231f20]">$1</strong>')
+            .replace(/^[-*] (.+)$/gm, '<div class="pl-3">• $1</div>')
+            .replace(/\n{2,}/g, '<div class="h-2"></div>')
+            .replace(/\n/g, "<br>");
+        }
+
+        btnRun.addEventListener("click", async () => {
+          if (appState.lines.length < 6) {
+            showToast("Hãy gieo đủ 6 hào trước khi nhờ AI luận quẻ.");
+            return;
+          }
+          if (appState.kdAiInterpreted) {
+            showToast("Quẻ này đã được luận xong. Bấm Gieo mới nếu muốn luận quẻ khác.");
+            return;
+          }
+          const apiKey = keyInput.value.trim();
+          if (!apiKey) {
+            showToast("Vui lòng dán Gemini API Key của bạn vào ô phía trên.");
+            keyInput.focus();
+            return;
+          }
+
+          try { localStorage.setItem(KD_KEY_STORAGE, apiKey); } catch (e) {}
+
+          const q = questionInput.value.trim() || "(Chưa nhập câu hỏi cụ thể)";
+          const kdText = formatKinhDichText();
+          const systemPrompt = [
+            "Bạn là chuyên gia Kinh Dịch Lục Hào Nạp Giáp.",
+            "Nhiệm vụ: Luận giải quẻ hoàn toàn TRUNG LẬP, KHÁCH QUAN, không chiều lòng hay nịnh người hỏi, không suy diễn thông tin ngoài dữ liệu quẻ.",
+            "Quy trình luận rõ ràng:",
+            "1. Xác định Dụng Thần theo câu hỏi (nếu câu hỏi chung chung thì xét Thế/Ứng và hào động).",
+            "2. Đánh giá vượng/suy của Dụng Thần và Hào Thế theo Nhật Kiến, Nguyệt Kiến, Tuần Không, Phục Tàng.",
+            "3. Phân tích tác động của Hào Động và Quẻ Biến.",
+            "4. Kết luận thẳng thắn (Cát / Hung / Bình / Chờ thời) và gợi ý hành động thực tế, ngắn gọn bằng tiếng Việt."
+          ].join("\n");
+
+          const userPrompt = `CÂU HỎI: ${q}\n\n${kdText}`;
+
+          btnRun.disabled = true;
+          btnRun.textContent = "Đang luận quẻ...";
+          statusEl.className = "text-xs font-medium text-[#2c5e4f] bg-[#eef6f2] border border-[#cde0d6] rounded-xl px-3.5 py-2.5";
+          statusEl.textContent = "Đang gửi dữ liệu quẻ (phiên sạch, không lưu ký ức) tới Gemini API...";
+          statusEl.classList.remove("hidden");
+
+          try {
+            const resp = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemPrompt }] },
+                  contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                  generationConfig: { temperature: 0.4 }
+                })
+              }
+            );
+            const data = await resp.json();
+            if (!resp.ok) {
+              const errMsg = (data && data.error && data.error.message) ? data.error.message : `Lỗi HTTP ${resp.status}`;
+              throw new Error(errMsg);
+            }
+            const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+            if (!text.trim()) {
+              throw new Error("API không trả về nội dung luận giải.");
+            }
+            appState.kdAiInterpreted = true;
+            btnRun.textContent = "Đã luận quẻ này (Bấm Gieo mới để luận tiếp)";
+            statusEl.textContent = "Hoàn tất luận giải trung lập.";
+            outputEl.innerHTML = formatAiMarkdown(text);
+            outputEl.classList.remove("hidden");
+            outputEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (err) {
+            btnRun.disabled = false;
+            btnRun.textContent = "✨ AI Luận Quẻ Này";
+            statusEl.className = "text-xs font-medium text-[#a62b21] bg-[#fef2f2] border border-[#fecaca] rounded-xl px-3.5 py-2.5";
+            statusEl.textContent = `Không thể gọi Gemini API: ${err.message}`;
+          }
+        });
+      }
+
+      document.getElementById("btn-scroll-top").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("btn-scroll-bottom").addEventListener("click", () => {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+      });
+
       initBtvFormControls();
+      initKdAiControls();
       updateHeaderClock();
       setInterval(updateHeaderClock, 1000);
       syncQuestionUI();
