@@ -132,6 +132,22 @@
       color: #fff;
     }
 
+    /* TTS Read Aloud Highlight */
+    .tts-seg {
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .tts-seg:hover {
+      background-color: #faf3e6;
+    }
+    .tts-seg.tts-active {
+      background-color: #fef3c7;
+      border-left-color: var(--crimson);
+    }
+
     /* Main App Navigation Tabs */
     .main-tab-btn {
       transition: all 0.18s ease;
@@ -883,7 +899,44 @@
 
           <!-- AI Output Container -->
           <div id="kd-ai-status" class="hidden text-xs font-medium text-[#2c5e4f] bg-[#eef6f2] border border-[#cde0d6] rounded-xl px-3.5 py-2.5"></div>
-          <div id="kd-ai-output" class="hidden bg-[#fffdf8] border border-[#e5dac7] rounded-xl p-4 text-xs sm:text-sm text-[#231f20] leading-relaxed space-y-2"></div>
+
+          <!-- Read Aloud TTS Bar -->
+          <div id="kd-tts-bar" class="hidden bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-tts-play" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#a62b21] hover:bg-[#7f1d15] text-white shadow-xs transition cursor-pointer flex items-center gap-1">
+                  <span>🔊</span><span>Đọc bài</span>
+                </button>
+                <button id="btn-tts-stop" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#d9c8ae] bg-white hover:bg-[#f0e5d1] text-[#231f20] transition cursor-pointer disabled:opacity-45" disabled>
+                  ⏹ Dừng
+                </button>
+                <button id="btn-tts-prev" type="button" title="Đoạn trước" class="px-2 py-1.5 rounded-lg text-xs font-semibold border border-[#d9c8ae] bg-white hover:bg-[#f0e5d1] text-[#231f20] transition cursor-pointer">
+                  ⏮
+                </button>
+                <button id="btn-tts-next" type="button" title="Đoạn sau" class="px-2 py-1.5 rounded-lg text-xs font-semibold border border-[#d9c8ae] bg-white hover:bg-[#f0e5d1] text-[#231f20] transition cursor-pointer">
+                  ⏭
+                </button>
+                <span id="tts-progress" class="text-[11px] font-semibold text-[#6b5e52] ml-1 tabular-nums">0 / 0</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="tts-rate" aria-label="Tốc độ đọc" class="px-2 py-1 text-xs rounded-lg border border-[#d9c8ae] bg-white text-[#231f20] focus:outline-none focus:border-[#a62b21]">
+                  <option value="0.85">0.85x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.15">1.15x</option>
+                  <option value="1.3">1.3x</option>
+                  <option value="1.5">1.5x</option>
+                </select>
+                <select id="tts-voice" aria-label="Giọng đọc" class="max-w-[190px] sm:max-w-[230px] px-2 py-1 text-xs rounded-lg border border-[#d9c8ae] bg-white text-[#231f20] focus:outline-none focus:border-[#a62b21] truncate"></select>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-[#6b5e52]">
+              <span>💡 Mẹo: Chạm trực tiếp vào bất kỳ đoạn nào bên dưới để đọc ngay từ đoạn đó.</span>
+              <span id="tts-voice-hint" class="hidden text-[#a62b21] font-medium"></span>
+            </div>
+          </div>
+
+          <div id="kd-ai-output" class="hidden bg-[#fffdf8] border border-[#e5dac7] rounded-xl p-3.5 sm:p-4 text-xs sm:text-sm text-[#231f20] leading-relaxed space-y-1.5"></div>
         </div>
       </section>
     </div>
@@ -2421,14 +2474,17 @@
 
       function resetKdAiState() {
         appState.kdAiInterpreted = false;
+        if (typeof window._stopKdTts === "function") window._stopKdTts();
         const btn = document.getElementById("btn-kd-ai-run");
         if (btn) {
           btn.disabled = false;
           btn.textContent = "✨ AI Luận Quẻ Này";
         }
         const st = document.getElementById("kd-ai-status");
+        const bar = document.getElementById("kd-tts-bar");
         const out = document.getElementById("kd-ai-output");
         if (st) st.classList.add("hidden");
+        if (bar) bar.classList.add("hidden");
         if (out) {
           out.classList.add("hidden");
           out.innerHTML = "";
@@ -3427,18 +3483,264 @@
           showToast("Đã xóa API Key.");
         });
 
-        function formatAiMarkdown(raw) {
-          const escaped = raw
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-          return escaped
-            .replace(/^### (.+)$/gm, '<h4 class="font-serif-title font-bold text-sm sm:text-base text-[#a62b21] pt-2">$1</h4>')
-            .replace(/^## (.+)$/gm, '<h4 class="font-serif-title font-bold text-sm sm:text-base text-[#a62b21] pt-2">$1</h4>')
-            .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[#231f20]">$1</strong>')
-            .replace(/^[-*] (.+)$/gm, '<div class="pl-3">• $1</div>')
-            .replace(/\n{2,}/g, '<div class="h-2"></div>')
-            .replace(/\n/g, "<br>");
+        const ttsBar = document.getElementById("kd-tts-bar");
+        const btnTtsPlay = document.getElementById("btn-tts-play");
+        const btnTtsStop = document.getElementById("btn-tts-stop");
+        const btnTtsPrev = document.getElementById("btn-tts-prev");
+        const btnTtsNext = document.getElementById("btn-tts-next");
+        const ttsRateEl = document.getElementById("tts-rate");
+        const ttsVoiceEl = document.getElementById("tts-voice");
+        const ttsProgressEl = document.getElementById("tts-progress");
+        const ttsVoiceHintEl = document.getElementById("tts-voice-hint");
+
+        const ttsState = {
+          segments: [],
+          currentIdx: -1,
+          playing: false,
+          paused: false,
+          sessionId: 0,
+          voices: []
+        };
+
+        function populateVoices() {
+          if (!("speechSynthesis" in window)) {
+            ttsVoiceEl.innerHTML = '<option value="">Trình duyệt không hỗ trợ đọc</option>';
+            btnTtsPlay.disabled = true;
+            return;
+          }
+          const all = window.speechSynthesis.getVoices() || [];
+          if (all.length === 0) return;
+
+          const viVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("vi"));
+          const sortedVi = [...viVoices].sort((a, b) => {
+            const aG = /google/i.test(a.name) ? 0 : 1;
+            const bG = /google/i.test(b.name) ? 0 : 1;
+            return aG - bG;
+          });
+
+          const list = sortedVi.length > 0 ? sortedVi : all.slice(0, 15);
+          ttsState.voices = list;
+
+          const prevSelected = ttsVoiceEl.value;
+          ttsVoiceEl.innerHTML = list.map((v, i) => {
+            const label = `${v.name} (${v.lang})`;
+            return `<option value="${i}">${label}</option>`;
+          }).join("");
+
+          if (prevSelected && list[Number(prevSelected)]) {
+            ttsVoiceEl.value = prevSelected;
+          } else {
+            ttsVoiceEl.value = "0";
+          }
+
+          if (sortedVi.length === 0) {
+            ttsVoiceHintEl.textContent = "Máy/trình duyệt này chưa có giọng Tiếng Việt (Chrome/Edge hỗ trợ sẵn giọng Việt tốt nhất).";
+            ttsVoiceHintEl.classList.remove("hidden");
+          } else {
+            ttsVoiceHintEl.classList.add("hidden");
+          }
+        }
+
+        if ("speechSynthesis" in window) {
+          populateVoices();
+          window.speechSynthesis.onvoiceschanged = populateVoices;
+        } else {
+          populateVoices();
+        }
+
+        function updateTtsButtons() {
+          const total = ttsState.segments.length;
+          const cur = ttsState.currentIdx >= 0 ? ttsState.currentIdx + 1 : 0;
+          ttsProgressEl.textContent = `${cur} / ${total}`;
+
+          if (ttsState.playing && !ttsState.paused) {
+            btnTtsPlay.innerHTML = "<span>⏸</span><span>Tạm dừng</span>";
+            btnTtsStop.disabled = false;
+          } else if (ttsState.playing && ttsState.paused) {
+            btnTtsPlay.innerHTML = "<span>▶</span><span>Tiếp tục</span>";
+            btnTtsStop.disabled = false;
+          } else {
+            btnTtsPlay.innerHTML = "<span>🔊</span><span>Đọc bài</span>";
+            btnTtsStop.disabled = true;
+          }
+        }
+
+        function highlightSegment(idx) {
+          outputEl.querySelectorAll(".tts-seg").forEach(el => el.classList.remove("tts-active"));
+          if (idx >= 0 && ttsState.segments[idx]) {
+            const el = ttsState.segments[idx].el;
+            el.classList.add("tts-active");
+            el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+
+        function stopTts() {
+          ttsState.sessionId++;
+          ttsState.playing = false;
+          ttsState.paused = false;
+          ttsState.currentIdx = -1;
+          if ("speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          highlightSegment(-1);
+          updateTtsButtons();
+        }
+        window._stopKdTts = stopTts;
+
+        function speakSegment(idx) {
+          if (!("speechSynthesis" in window)) {
+            showToast("Trình duyệt của bạn không hỗ trợ đọc văn bản.");
+            return;
+          }
+          if (idx < 0 || idx >= ttsState.segments.length) {
+            stopTts();
+            return;
+          }
+          ttsState.sessionId++;
+          const mySession = ttsState.sessionId;
+          ttsState.currentIdx = idx;
+          ttsState.playing = true;
+          ttsState.paused = false;
+
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          highlightSegment(idx);
+          updateTtsButtons();
+
+          const seg = ttsState.segments[idx];
+          const utter = new SpeechSynthesisUtterance(seg.speakText);
+          const vIdx = parseInt(ttsVoiceEl.value, 10);
+          if (!isNaN(vIdx) && ttsState.voices[vIdx]) {
+            utter.voice = ttsState.voices[vIdx];
+            utter.lang = ttsState.voices[vIdx].lang || "vi-VN";
+          } else {
+            utter.lang = "vi-VN";
+          }
+          utter.rate = parseFloat(ttsRateEl.value) || 1.0;
+
+          utter.onend = () => {
+            if (ttsState.sessionId !== mySession) return;
+            if (idx + 1 < ttsState.segments.length) {
+              speakSegment(idx + 1);
+            } else {
+              stopTts();
+            }
+          };
+          utter.onerror = () => {
+            if (ttsState.sessionId !== mySession) return;
+            stopTts();
+          };
+
+          window.speechSynthesis.speak(utter);
+        }
+
+        btnTtsPlay.addEventListener("click", () => {
+          if (ttsState.segments.length === 0) return;
+          if (!ttsState.playing) {
+            speakSegment(ttsState.currentIdx >= 0 ? ttsState.currentIdx : 0);
+          } else if (!ttsState.paused) {
+            if ("speechSynthesis" in window) window.speechSynthesis.pause();
+            ttsState.paused = true;
+            updateTtsButtons();
+          } else {
+            if ("speechSynthesis" in window) window.speechSynthesis.resume();
+            ttsState.paused = false;
+            updateTtsButtons();
+          }
+        });
+
+        btnTtsStop.addEventListener("click", stopTts);
+
+        btnTtsPrev.addEventListener("click", () => {
+          if (ttsState.segments.length === 0) return;
+          const prev = Math.max(0, (ttsState.currentIdx > 0 ? ttsState.currentIdx - 1 : 0));
+          speakSegment(prev);
+        });
+
+        btnTtsNext.addEventListener("click", () => {
+          if (ttsState.segments.length === 0) return;
+          const next = ttsState.currentIdx + 1;
+          if (next < ttsState.segments.length) speakSegment(next);
+        });
+
+        ttsRateEl.addEventListener("change", () => {
+          if (ttsState.playing && !ttsState.paused && ttsState.currentIdx >= 0) {
+            speakSegment(ttsState.currentIdx);
+          }
+        });
+
+        ttsVoiceEl.addEventListener("change", () => {
+          if (ttsState.playing && !ttsState.paused && ttsState.currentIdx >= 0) {
+            speakSegment(ttsState.currentIdx);
+          }
+        });
+
+        window.addEventListener("beforeunload", () => {
+          if ("speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+        });
+
+        function renderAiInteractiveOutput(raw) {
+          stopTts();
+          ttsState.segments = [];
+          outputEl.innerHTML = "";
+
+          const lines = raw.split(/\r?\n/);
+          let segIndex = 0;
+
+          lines.forEach(line => {
+            const trimmed = line.trim();
+            if (!trimmed) return;
+            if (/^[-*_]{3,}$/.test(trimmed)) {
+              const hr = document.createElement("hr");
+              hr.className = "border-[#e5dac7] my-2";
+              outputEl.appendChild(hr);
+              return;
+            }
+
+            const isHeading = /^#{1,4}\s+/.test(trimmed);
+            const isBullet = /^[-*]\s+/.test(trimmed);
+            const cleanDisplay = trimmed
+              .replace(/^#{1,4}\s+/, "")
+              .replace(/^[-*]\s+/, "• ");
+
+            const escaped = cleanDisplay
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[#231f20]">$1</strong>');
+
+            const speakText = cleanDisplay
+              .replace(/\*\*(.+?)\*\*/g, "$1")
+              .replace(/^[•\-*]+\s*/, "")
+              .replace(/[`_#]/g, "")
+              .trim();
+
+            const div = document.createElement("div");
+            div.className = "tts-seg" +
+              (isHeading ? " font-serif-title font-bold text-sm sm:text-base text-[#a62b21] pt-2" : "") +
+              (isBullet ? " pl-3" : "");
+            div.dataset.ttsIdx = String(segIndex);
+            div.innerHTML = escaped;
+
+            if (speakText) {
+              const myIdx = segIndex;
+              div.addEventListener("click", () => {
+                speakSegment(myIdx);
+              });
+              ttsState.segments.push({ idx: myIdx, el: div, speakText });
+              segIndex++;
+            }
+
+            outputEl.appendChild(div);
+          });
+
+          if (ttsState.segments.length > 0) {
+            ttsBar.classList.remove("hidden");
+            updateTtsButtons();
+          } else {
+            ttsBar.classList.add("hidden");
+          }
         }
 
         btnRun.addEventListener("click", async () => {
@@ -3514,7 +3816,7 @@
             appState.kdAiInterpreted = true;
             btnRun.textContent = "Đã luận quẻ này (Bấm Gieo mới để luận tiếp)";
             statusEl.textContent = "Hoàn tất luận giải trung lập.";
-            outputEl.innerHTML = formatAiMarkdown(text);
+            renderAiInteractiveOutput(text);
             outputEl.classList.remove("hidden");
             outputEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
           } catch (err) {
