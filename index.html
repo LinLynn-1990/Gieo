@@ -3479,27 +3479,37 @@
           statusEl.textContent = "Đang gửi dữ liệu quẻ (phiên sạch, không lưu ký ức) tới Gemini API...";
           statusEl.classList.remove("hidden");
 
+          const modelCandidates = ["gemini-3.5-flash-lite", "gemini-2.5-flash"];
           try {
-            const resp = await fetch(
-              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  systemInstruction: { parts: [{ text: systemPrompt }] },
-                  contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-                  generationConfig: { temperature: 0.4 }
-                })
+            let text = "";
+            let lastErr = null;
+            for (const modelName of modelCandidates) {
+              const resp = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`,
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                    generationConfig: { temperature: 0.4 }
+                  })
+                }
+              );
+              const data = await resp.json();
+              if (!resp.ok) {
+                const errMsg = (data && data.error && data.error.message) ? data.error.message : `Lỗi HTTP ${resp.status}`;
+                lastErr = new Error(errMsg);
+                if (resp.status === 404 || errMsg.toLowerCase().includes("no longer available") || errMsg.toLowerCase().includes("not found")) {
+                  continue;
+                }
+                throw lastErr;
               }
-            );
-            const data = await resp.json();
-            if (!resp.ok) {
-              const errMsg = (data && data.error && data.error.message) ? data.error.message : `Lỗi HTTP ${resp.status}`;
-              throw new Error(errMsg);
+              text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+              if (text.trim()) break;
             }
-            const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
             if (!text.trim()) {
-              throw new Error("API không trả về nội dung luận giải.");
+              throw lastErr || new Error("API không trả về nội dung luận giải.");
             }
             appState.kdAiInterpreted = true;
             btnRun.textContent = "Đã luận quẻ này (Bấm Gieo mới để luận tiếp)";
