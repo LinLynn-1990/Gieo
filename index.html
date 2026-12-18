@@ -2629,6 +2629,9 @@
         const inpHour = document.getElementById("inpHour");
         const inpMinute = document.getElementById("inpMinute");
 
+        inpDay.add(new Option("-- Ngày --", ""));
+        inpMonth.add(new Option("-- Tháng --", ""));
+        inpYear.add(new Option("-- Năm --", ""));
         for (let d = 1; d <= 31; d++) inpDay.add(new Option("Ngày " + d, d));
         for (let m = 1; m <= 12; m++) inpMonth.add(new Option("Tháng " + m, m));
         for (let y = 1900; y <= 2100; y++) inpYear.add(new Option("Năm " + y, y));
@@ -2638,11 +2641,11 @@
         }
         for (let min = 0; min <= 59; min++) inpMinute.add(new Option(`${String(min).padStart(2, "0")} phút`, min));
 
-        inpDay.value = 15;
-        inpMonth.value = 8;
-        inpYear.value = 1995;
-        inpHour.value = 10;
-        inpMinute.value = 30;
+        inpDay.value = "";
+        inpMonth.value = "";
+        inpYear.value = "";
+        inpHour.value = "-1";
+        inpMinute.value = 0;
 
         document.getElementById("genderGroup").addEventListener("click", e => {
           const pill = e.target.closest(".btv-pill");
@@ -2708,9 +2711,15 @@
 
       function readInputParams() {
         const name = document.getElementById("inpName").value.trim();
-        const day = parseInt(document.getElementById("inpDay").value, 10);
-        const month = parseInt(document.getElementById("inpMonth").value, 10);
-        const year = parseInt(document.getElementById("inpYear").value, 10);
+        const dayVal = document.getElementById("inpDay").value;
+        const monthVal = document.getElementById("inpMonth").value;
+        const yearVal = document.getElementById("inpYear").value;
+        if (!dayVal || !monthVal || !yearVal) {
+          return { error: "Vui lòng chọn đầy đủ Ngày / Tháng / Năm sinh ở tab Bát Tự & Tử Vi." };
+        }
+        const day = parseInt(dayVal, 10);
+        const month = parseInt(monthVal, 10);
+        const year = parseInt(yearVal, 10);
         const hour = parseInt(document.getElementById("inpHour").value, 10);
         const minute = parseInt(document.getElementById("inpMinute").value, 10);
         const offsetMin = parseInt(document.getElementById("inpLocalOffset").value, 10) || 0;
@@ -3204,7 +3213,7 @@
         const count = [wantKd, wantBazi, wantTuvi].filter(Boolean).length;
         if (count === 1) {
           if (wantKd) {
-            return "YÊU CẦU LUẬN GIẢI:\nHãy giúp tôi luận giải quẻ Lục Hào trên sát với câu hỏi, chỉ rõ Dụng Thần, vượng suy theo Nhật/Nguyệt kiến, tác động của hào động/Tuần Không và đưa ra lời khuyên thực tế.";
+            return "YÊU CẦU LUẬN GIẢI:\nHãy giúp tôi luận giải quẻ Lục Hào trên sát với câu hỏi, chỉ rõ Dụng Thần, vượng suy theo Nhật/Nguyệt kiến, tác động của hào động/Tuần Không và đưa ra lời khuyên thực tế. Lưu ý: Chỉ luận thuần túy theo dữ kiện quẻ Lục Hào và thời điểm khởi quẻ ở trên, không yêu cầu hay suy diễn ngày giờ sinh của người hỏi.";
           }
           if (wantBazi) {
             return "YÊU CẦU LUẬN GIẢI:\nHãy phân tích lá số Bát Tự trên sát với câu hỏi (nếu có): đánh giá thân vượng/nhược, xác định Dụng thần - Hỷ thần - Kỵ thần, cách cục chính và phân tích Đại vận hiện tại cùng năm xem hạn.";
@@ -3232,10 +3241,19 @@
           stKd.className = "text-[11px] text-[#6b5e52] mt-0.5";
         }
 
+        const hasBirthDate = Boolean(
+          document.getElementById("inpDay").value &&
+          document.getElementById("inpMonth").value &&
+          document.getElementById("inpYear").value
+        );
+
         const stBazi = document.getElementById("status-export-bazi");
         if (appState.baziResult) {
           stBazi.textContent = `Đã lập (${appState.baziResult.name}) · Sẵn sàng`;
           stBazi.className = "text-[11px] text-[#2c5e4f] font-semibold mt-0.5";
+        } else if (!hasBirthDate) {
+          stBazi.textContent = "Chưa nhập ngày sinh";
+          stBazi.className = "text-[11px] text-[#6b5e52] mt-0.5";
         } else {
           stBazi.textContent = "Tự động tính từ thông tin sinh";
           stBazi.className = "text-[11px] text-[#6b5e52] mt-0.5";
@@ -3246,6 +3264,9 @@
         if (appState.tuviResult) {
           stTuvi.textContent = `Đã lập (${appState.tuviResult.cucName}) · Sẵn sàng`;
           stTuvi.className = "text-[11px] text-[#2c5e4f] font-semibold mt-0.5";
+        } else if (!hasBirthDate) {
+          stTuvi.textContent = "Chưa nhập ngày & giờ sinh";
+          stTuvi.className = "text-[11px] text-[#6b5e52] mt-0.5";
         } else if (hourVal === -1) {
           stTuvi.textContent = "Đang thiếu Giờ sinh";
           stTuvi.className = "text-[11px] text-[#a62b21] font-medium mt-0.5";
@@ -3905,6 +3926,7 @@
       syncQuestionUI();
       renderCoins(appState.lastCoins, false);
       renderLiveDiagram();
+      updateExportStatuses();
       initOnlinePresence();
     })();
   </script>
