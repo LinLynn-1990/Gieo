@@ -9,14 +9,14 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Kinh Dịch Quán · Bát Tự · Tử Vi — Gieo Quẻ Lục Hào &amp; Lập Lá Số</title>
-  <meta name="description" content="Kinh Dịch Quán · Bát Tự · Tử Vi: Công cụ gieo quẻ Kinh Dịch Lục Hào Nạp Giáp, lập lá số Bát Tự Tứ Trụ, Tử Vi Đẩu Số chuẩn tiết khí và trích xuất dữ liệu luận giải AI." />
-  <meta name="keywords" content="Kinh Dịch Quán, Kinh Dịch Quán Bát Tự Tử Vi, gieo quẻ Kinh Dịch, Lục Hào Nạp Giáp, lập lá số Bát Tự, lá số Tử Vi" />
+  <title>Kinh Dịch Quán · Bát Tự · Tử Vi — Gieo Quẻ Đa Pháp &amp; Lập Lá Số</title>
+  <meta name="description" content="Kinh Dịch Quán · Bát Tự · Tử Vi: Công cụ gieo quẻ Kinh Dịch (Lục Hào, Mai Hoa, Chu Dịch, Dịch Lâm), lập lá số Bát Tự Tứ Trụ, Tử Vi Đẩu Số chuẩn tiết khí và trích xuất dữ liệu luận giải AI." />
+  <meta name="keywords" content="Kinh Dịch Quán, Kinh Dịch Quán Bát Tự Tử Vi, gieo quẻ Kinh Dịch, Lục Hào Nạp Giáp, Mai Hoa Dịch Số, Chu Dịch, Dịch Lâm, lập lá số Bát Tự, lá số Tử Vi" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://linlynn-1990.github.io/Gieo/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Kinh Dịch Quán · Bát Tự · Tử Vi" />
-  <meta property="og:description" content="Gieo quẻ Kinh Dịch Lục Hào Nạp Giáp, lập lá số Bát Tự và Tử Vi Đẩu Số chuẩn Lịch Vạn Niên." />
+  <meta property="og:description" content="Gieo quẻ Kinh Dịch 4 phương pháp, lập lá số Bát Tự và Tử Vi Đẩu Số chuẩn Lịch Vạn Niên." />
   <meta property="og:url" content="https://linlynn-1990.github.io/Gieo/" />
   <script type="application/ld+json">
   {
@@ -52,11 +52,17 @@
       --border: #e5dac7;
       --border-strong: #b45309;
 
-      --el-moc: #15803d;
-      --el-hoa: #b91c1c;
-      --el-tho: #a16207;
-      --el-kim: #475569;
-      --el-thuy: #1d4ed8;
+      /* Five Elements Yin / Yang Colors */
+      --el-moc-yang: #14532d;
+      --el-moc-yin: #15803d;
+      --el-hoa-yang: #991b1b;
+      --el-hoa-yin: #dc2626;
+      --el-tho-yang: #78350f;
+      --el-tho-yin: #b45309;
+      --el-kim-yang: #1e293b;
+      --el-kim-yin: #475569;
+      --el-thuy-yang: #1e3a8a;
+      --el-thuy-yin: #1d4ed8;
     }
 
     * {
@@ -83,6 +89,18 @@
       border-radius: 14px;
       box-shadow: 0 2px 10px rgba(35, 31, 32, 0.04);
     }
+
+    /* Element + Polarity Classes */
+    .el-moc-yang { color: var(--el-moc-yang); }
+    .el-moc-yin  { color: var(--el-moc-yin); }
+    .el-hoa-yang { color: var(--el-hoa-yang); }
+    .el-hoa-yin  { color: var(--el-hoa-yin); }
+    .el-tho-yang { color: var(--el-tho-yang); }
+    .el-tho-yin  { color: var(--el-tho-yin); }
+    .el-kim-yang { color: var(--el-kim-yang); }
+    .el-kim-yin  { color: var(--el-kim-yin); }
+    .el-thuy-yang { color: var(--el-thuy-yang); }
+    .el-thuy-yin  { color: var(--el-thuy-yin); }
 
     /* Kinh Dich Styles */
     .coin-spin {
@@ -285,7 +303,7 @@
     }
     #btv-app .bazi-grid {
       display: grid;
-      grid-template-columns: 64px repeat(4, 1fr);
+      grid-template-columns: 60px repeat(4, 1fr);
       width: 100%;
     }
     #btv-app .bz-cell {
@@ -304,14 +322,14 @@
     }
     #btv-app .bz-row-head {
       background: #f5eedf;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--muted);
     }
     #btv-app .bz-col-head {
       background: var(--crimson);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 8px 2px;
     }
@@ -320,31 +338,26 @@
     }
     #btv-app .bz-stem, #btv-app .bz-branch {
       font-family: 'Noto Serif', Georgia, serif;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.2;
     }
     #btv-app .bz-god {
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 0.69rem;
+      font-weight: 700;
       color: var(--muted);
       margin-bottom: 2px;
     }
     #btv-app .bz-hidden-item {
       font-size: 0.72rem;
-      line-height: 1.35;
+      line-height: 1.38;
       width: 100%;
+      white-space: nowrap;
     }
     #btv-app .bz-sub {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--ink);
     }
-
-    .el-moc { color: var(--el-moc); }
-    .el-hoa { color: var(--el-hoa); }
-    .el-tho { color: var(--el-tho); }
-    .el-kim { color: var(--el-kim); }
-    .el-thuy { color: var(--el-thuy); }
 
     #btv-app .luck-scroll {
       display: flex;
@@ -354,7 +367,7 @@
       -webkit-overflow-scrolling: touch;
     }
     #btv-app .luck-pillar {
-      flex: 0 0 78px;
+      flex: 0 0 80px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -366,7 +379,7 @@
       background: var(--crimson-soft);
     }
     #btv-app .luck-age {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       color: var(--muted);
       border-bottom: 1px dashed var(--border);
@@ -374,32 +387,36 @@
       margin-bottom: 4px;
     }
 
-    /* Tu Vi Board */
+    /* Tu Vi Sub-Mode Switch (Distinct Warm Teal/Amber Style from Main Crimson Tabs) */
     #btv-app .tv-mode-switch {
       display: flex;
-      background: #f3eadb;
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      background: #e6f0ec;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid #bfd7ce;
       width: 100%;
+      gap: 4px;
     }
     #btv-app .tv-mode-btn {
       flex: 1;
       padding: 7px 6px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
-      color: var(--muted);
-      border-radius: 7px;
+      color: #2c5e4f;
+      border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s;
     }
     #btv-app .tv-mode-btn.active {
-      background: var(--crimson);
+      background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
       color: #fff;
+      border-color: #92400e;
+      box-shadow: 0 1px 4px rgba(180, 83, 9, 0.28);
     }
 
+    /* Tu Vi Board */
     #btv-app .tuvi-board-wrapper {
       position: relative;
       width: 100%;
@@ -411,7 +428,7 @@
     #btv-app .tuvi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(4, minmax(126px, auto));
+      grid-template-rows: repeat(4, minmax(154px, auto));
       width: 100%;
       position: relative;
       z-index: 1;
@@ -423,7 +440,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 5;
+      z-index: 6;
     }
     #btv-app .palace-cell {
       border: 0.5px solid #d6cbb5;
@@ -433,25 +450,25 @@
       justify-content: space-between;
       cursor: pointer;
       position: relative;
-      background: rgba(252, 250, 242, 0.92);
+      background: rgba(252, 250, 242, 0.94);
       transition: background-color 0.15s, box-shadow 0.15s;
-      min-height: 126px;
+      min-height: 154px;
       overflow: hidden;
     }
     #btv-app .palace-cell.hl-self {
-      background: rgba(166, 43, 33, 0.13);
+      background: rgba(166, 43, 33, 0.11);
       box-shadow: inset 0 0 0 2px var(--crimson);
     }
     #btv-app .palace-cell.hl-trine {
-      background: rgba(180, 83, 9, 0.12);
+      background: rgba(180, 83, 9, 0.1);
       box-shadow: inset 0 0 0 1.5px var(--bronze);
     }
     #btv-app .palace-cell.hl-opp {
-      background: rgba(30, 64, 175, 0.11);
+      background: rgba(30, 64, 175, 0.09);
       box-shadow: inset 0 0 0 1.5px var(--indigo);
     }
     #btv-app .palace-cell.hl-phi-target {
-      background: rgba(180, 83, 9, 0.14);
+      background: rgba(217, 119, 6, 0.11);
       box-shadow: inset 0 0 0 1.5px #d97706;
     }
 
@@ -459,19 +476,21 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       line-height: 1.15;
       border-bottom: 1px dotted #e2d8c3;
       padding-bottom: 2px;
       margin-bottom: 2px;
+      gap: 2px;
     }
-    #btv-app .palace-chi { font-weight: 700; color: var(--muted); }
+    #btv-app .palace-chi { font-weight: 700; color: var(--muted); white-space: nowrap; }
     #btv-app .palace-name {
       font-weight: 800;
       color: var(--crimson);
       text-transform: uppercase;
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       text-align: center;
+      line-height: 1.15;
     }
     #btv-app .palace-name.is-menh {
       background: var(--crimson);
@@ -479,51 +498,104 @@
       padding: 0 3px;
       border-radius: 3px;
     }
-    #btv-app .palace-dv { font-weight: 700; color: var(--bronze); }
-    #btv-app .palace-majors { text-align: center; margin: 2px 0; }
-    #btv-app .major-star { display: block; font-size: 0.74rem; font-weight: 800; line-height: 1.2; }
-    #btv-app .star-status { font-size: 0.6rem; font-weight: 600; opacity: 0.85; }
-    #btv-app .palace-minors {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1px 3px;
-      font-size: 0.61rem;
-      line-height: 1.18;
-      margin-bottom: 2px;
+    #btv-app .palace-dv { font-weight: 700; color: var(--bronze); white-space: nowrap; }
+    #btv-app .palace-majors {
+      text-align: center;
+      margin: 2px 0 3px;
+      border-bottom: 1px dashed #ebe2cf;
+      padding-bottom: 2px;
     }
-    #btv-app .minor-good { color: #166534; font-weight: 600; }
-    #btv-app .minor-bad { color: #991b1b; font-weight: 600; }
-    #btv-app .minor-neutral { color: #44403c; }
+    #btv-app .major-star {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    #btv-app .star-status { font-size: 0.59rem; font-weight: 600; opacity: 0.85; }
 
-    #btv-app .hoa-badge {
-      display: inline-block;
-      padding: 0 2px;
-      border-radius: 2px;
-      font-size: 0.58rem;
-      font-weight: 700;
+    /* Compact Circular Tu Hoa Tag next to Star */
+    .hoa-circle-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      font-size: 0.55rem;
+      font-weight: 800;
       color: #fff;
+      line-height: 1;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
     .hoa-loc { background: #15803d; }
     .hoa-quyen { background: #b45309; }
     .hoa-khoa { background: #1d4ed8; }
     .hoa-ky { background: #991b1b; }
 
+    /* 2-Column Minor Stars Layout */
+    #btv-app .palace-minors-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      font-size: 0.6rem;
+      line-height: 1.24;
+      margin-bottom: 3px;
+      flex: 1;
+      align-items: start;
+    }
+    #btv-app .minor-col-good {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-right: 2px;
+      border-right: 1px dotted #e5dac7;
+    }
+    #btv-app .minor-col-bad {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-left: 1px;
+    }
+    #btv-app .minor-item {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    #btv-app .minor-hoa-highlight {
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .minor-hoa-loc   { background: rgba(21, 128, 61, 0.14); }
+    .minor-hoa-quyen { background: rgba(180, 83, 9, 0.14); }
+    .minor-hoa-khoa  { background: rgba(29, 78, 216, 0.14); }
+    .minor-hoa-ky    { background: rgba(153, 27, 27, 0.14); }
+
     #btv-app .palace-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.6rem;
+      font-size: 0.59rem;
       color: var(--muted);
       border-top: 1px dotted #e2d8c3;
       padding-top: 2px;
+      gap: 2px;
     }
     #btv-app .tuan-triet-tag {
       background: #1c1917;
       color: #fef3c7;
-      font-size: 0.56rem;
+      font-size: 0.55rem;
       font-weight: 700;
       padding: 0 3px;
       border-radius: 2px;
+      white-space: nowrap;
     }
 
     #btv-app .thien-ban {
@@ -547,7 +619,7 @@
       margin: 0 0 4px;
     }
     #btv-app .tb-info {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       line-height: 1.38;
       color: var(--ink);
     }
@@ -556,7 +628,7 @@
       padding: 3px 6px;
       background: var(--crimson-soft);
       border-radius: 4px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       color: var(--crimson-dark);
     }
@@ -570,12 +642,18 @@
       vertical-align: middle;
     }
 
+    .phi-arrow-hit {
+      cursor: pointer;
+      pointer-events: stroke;
+    }
+
     @media (max-width: 480px) {
-      #btv-app .palace-cell { min-height: 114px; padding: 3px 2px; }
-      #btv-app .major-star { font-size: 0.68rem; }
-      #btv-app .palace-minors { font-size: 0.56rem; }
-      #btv-app .tb-info { font-size: 0.64rem; }
+      #btv-app .palace-cell { min-height: 148px; padding: 3px 2px; }
+      #btv-app .major-star { font-size: 0.66rem; }
+      #btv-app .palace-minors-cols { font-size: 0.54rem; gap: 2px; }
+      #btv-app .tb-info { font-size: 0.63rem; }
       #btv-app .btv-form-grid { grid-template-columns: 1fr; }
+      .hoa-circle-tag { width: 12px; height: 12px; font-size: 0.5rem; }
     }
   </style>
 </head>
@@ -583,7 +661,6 @@
   <!-- Header & Real-time Astronomical Calendar -->
   <header class="border-b border-[#e5dac7] bg-[#fffdf8]/95 z-20">
     <div class="max-w-6xl mx-auto px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col gap-2">
-      <!-- Row 1: Title (left) + Online Counter & Mode Toggle (right) -->
       <div class="flex items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-[#a62b21] text-[#fffdf8] flex items-center justify-center font-serif-title font-bold text-base sm:text-lg shadow-sm">
@@ -593,12 +670,11 @@
             <h1 class="font-serif-title font-bold text-base sm:text-lg md:text-xl tracking-wide text-[#a62b21] leading-tight truncate">
               KINH DỊCH QUÁN · BÁT TỰ · TỬ VI
             </h1>
-            <p class="text-[11px] sm:text-xs text-[#6b5e52] truncate">Gieo Quẻ Lục Hào · Tứ Trụ · Tử Vi &amp; Trích Xuất AI</p>
+            <p class="text-[11px] sm:text-xs text-[#6b5e52] truncate">Gieo Quẻ Đa Pháp · Tứ Trụ · Tử Vi &amp; Trích Xuất AI</p>
           </div>
         </div>
 
         <div class="flex shrink-0 items-center gap-2">
-          <!-- Desktop Online Counter -->
           <div class="hidden md:flex bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2.5 py-1.5 items-center gap-1.5 text-xs text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt">
             <span class="relative flex h-2 w-2">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
@@ -607,22 +683,19 @@
             <span class="font-medium">Đang mở: <strong class="online-count-val tabular-nums">1</strong></span>
           </div>
 
-          <!-- Mode Toggle (Kinh Dịch) - Same row with Title on both Mobile & Desktop -->
-          <div class="flex items-center bg-[#f3eadb] p-0.5 sm:p-1 rounded-lg border border-[#e5dac7] text-[11px] sm:text-xs font-medium">
+          <div id="kd-depth-toggle" class="flex items-center bg-[#f3eadb] p-0.5 sm:p-1 rounded-lg border border-[#e5dac7] text-[11px] sm:text-xs font-medium">
             <button type="button" data-mode="beginner" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition mode-pill-active">Người mới</button>
             <button type="button" data-mode="pro" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition text-[#6b5e52]">Chuyên sâu</button>
           </div>
         </div>
       </div>
 
-      <!-- Row 2: Live Calendar & Astronomical Info under Title -->
       <div class="flex flex-wrap items-center justify-between md:justify-start gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
         <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span id="live-clock" class="font-semibold text-[#a62b21] tabular-nums">--:--:--</span>
           <span id="live-solar" class="text-[#231f20]">--/--/----</span>
           <span id="live-lunar" class="text-[#6b5e52]">Âm lịch: --</span>
         </div>
-        <!-- Mobile / Narrow Online Counter (same row as real-time clock, below Người mới / Chuyên sâu) -->
         <div class="md:hidden shrink-0 bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 py-1 flex items-center gap-1.5 text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
@@ -642,13 +715,55 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-3.5 sm:px-4 mt-4 sm:mt-5 space-y-5">
-    <!-- Top Section Tabs (Sticky on mobile when scrolling) -->
+    <!-- Top Section Tabs with Kinh Dịch 4-Method Dropdown -->
     <nav class="sticky top-1.5 z-30 card p-1.5 flex items-center gap-1.5 sm:gap-2 bg-[#fffdf8]/95 backdrop-blur shadow-md" aria-label="Chuyển đổi bộ môn">
-      <button type="button" id="tab-btn-kd" class="main-tab-btn main-tab-active flex-1 py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
-        <span>☯</span>
-        <span class="sm:hidden">Kinh Dịch · Lục Hào</span>
-        <span class="hidden sm:inline">Kinh Dịch (Gieo Quẻ Lục Hào)</span>
-      </button>
+      <!-- Kinh Dịch Dropdown Button -->
+      <div class="relative flex-1" id="kd-method-dropdown-wrap">
+        <button type="button" id="tab-btn-kd" class="main-tab-btn main-tab-active w-full py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>☯</span>
+          <span id="kd-tab-label" class="truncate">Kinh Dịch · Lục Hào</span>
+          <svg id="kd-tab-chevron" class="w-3.5 h-3.5 shrink-0 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+
+        <!-- Dropdown Menu (4 Methods) -->
+        <div id="kd-method-menu" class="hidden absolute left-0 right-0 mt-1.5 bg-[#fffdf8] border border-[#d9c8ae] rounded-xl shadow-xl p-1.5 z-40 space-y-1">
+          <button type="button" data-kd-method="luchao" class="kd-method-opt w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-start justify-between gap-2 bg-[#a62b21]/10 text-[#a62b21] font-bold">
+            <div>
+              <div>1. Lục Hào Nạp Giáp</div>
+              <div class="text-[10px] font-normal text-[#6b5e52]">Gieo 3 đồng xu 6 lần · Ngũ hành, Lục Thân, Nhật/Nguyệt kiến</div>
+            </div>
+            <span class="kd-opt-check text-xs">✓</span>
+          </button>
+
+          <button type="button" data-kd-method="maihoa" class="kd-method-opt w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-start justify-between gap-2 hover:bg-[#faf3e6] text-[#231f20] font-semibold">
+            <div>
+              <div>2. Mai Hoa Dịch Số</div>
+              <div class="text-[10px] font-normal text-[#6b5e52]">Lập theo giờ khởi tâm hoặc số ngẫu nhiên · Thể / Dụng sinh khắc</div>
+            </div>
+            <span class="kd-opt-check text-xs hidden">✓</span>
+          </button>
+
+          <button type="button" data-kd-method="chudich" class="kd-method-opt w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-start justify-between gap-2 hover:bg-[#faf3e6] text-[#231f20] font-semibold">
+            <div>
+              <div>3. Chu Dịch Cổ Pháp</div>
+              <div class="text-[10px] font-normal text-[#6b5e52]">Đoán theo Thoán Từ, Hào Từ &amp; hình tượng Bát Quái nguyên bản</div>
+            </div>
+            <span class="kd-opt-check text-xs hidden">✓</span>
+          </button>
+
+          <button type="button" data-kd-method="tieuthi" class="kd-method-opt w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-start justify-between gap-2 hover:bg-[#faf3e6] text-[#231f20] font-semibold">
+            <div>
+              <div>4. Tiêu Thị Dịch Lâm &amp; Thời Không</div>
+              <div class="text-[10px] font-normal text-[#6b5e52]">Cặp Quẻ Chủ → Quẻ Biến phối Tiết khí &amp; Thời thần</div>
+            </div>
+            <span class="kd-opt-check text-xs hidden">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bát Tự & Tử Vi Tab -->
       <button type="button" id="tab-btn-btv" class="main-tab-btn flex-1 py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold text-[#6b5e52] hover:bg-[#faf3e6] flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
         <span>📜</span>
         <span class="sm:hidden">Bát Tự &amp; Tử Vi</span>
@@ -657,22 +772,38 @@
     </nav>
 
     <!-- =======================================================================
-         PANEL 1: KINH DỊCH QUÁN
+         PANEL 1: KINH DỊCH QUÁN (4 METHODS)
          ======================================================================= -->
     <div id="panel-kd" class="space-y-5">
+      <!-- Method Guide Banner (Updates dynamically per selected Kinh Dịch method) -->
+      <details id="kd-method-guide-box" open class="card p-3.5 sm:p-4 bg-[#fffdf8] border-[#e5dac7]">
+        <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#2c5e4f]/10 text-[#2c5e4f] shrink-0">
+              Hướng dẫn &amp; Cơ chế
+            </span>
+            <h2 id="kd-guide-title" class="font-serif-title font-bold text-sm sm:text-base text-[#231f20] truncate">
+              Lục Hào Nạp Giáp
+            </h2>
+          </div>
+          <span class="text-[11px] font-semibold text-[#6b5e52] shrink-0 underline">Thu gọn / Mở</span>
+        </summary>
+        <div id="kd-guide-content" class="mt-2.5 pt-2.5 border-t border-[#efe6d5] grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs leading-relaxed text-[#231f20]"></div>
+      </details>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-        <!-- Left: Question & Coin Casting -->
+        <!-- Left: Question & Method Casting Controls -->
         <section class="lg:col-span-7 card p-4 sm:p-5 space-y-4 sm:space-y-5">
           <div>
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#a62b21] bg-[#a62b21]/10 px-2.5 py-0.5 rounded-full">
-              Bước 1 · Khởi Tâm &amp; Gieo Xu
+            <span id="kd-step1-badge" class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#a62b21] bg-[#a62b21]/10 px-2.5 py-0.5 rounded-full">
+              Bước 1 · Khởi Tâm &amp; Lập Quẻ
             </span>
             <h2 class="font-serif-title text-lg sm:text-xl font-bold mt-1.5 leading-snug">
               Tâm thành thì linh,<span class="hidden sm:inline"> </span><span class="block sm:inline text-[#a62b21] sm:text-[#231f20]">vô sự bất chiếm</span>
             </h2>
           </div>
 
-          <!-- Question Input -->
+          <!-- Shared Question Input -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <label for="question-input" class="block text-xs font-medium text-[#6b5e52]">
@@ -732,7 +863,7 @@
                 type="button"
                 class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#d9c8ae] bg-[#faf3e6] hover:bg-[#f0e5d1] text-[#231f20] active:scale-[0.99] transition"
               >
-                <span>↻ Gieo mới</span>
+                <span>↻ Lập quẻ mới</span>
               </button>
             </div>
 
@@ -749,8 +880,8 @@
             </div>
           </div>
 
-          <!-- 3 Coins Visual -->
-          <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3.5 sm:p-4 space-y-3.5 sm:space-y-4">
+          <!-- CONTROL SET A: Coin Casting (Used for Lục Hào, Chu Dịch Cổ Pháp, Tiêu Thị Dịch Lâm) -->
+          <div id="kd-coin-controls" class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3.5 sm:p-4 space-y-3.5 sm:space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6b5e52]">
               <span>Quy ước: <strong class="text-[#a62b21]">Ngửa (Chữ) = 3</strong> · <strong class="text-[#231f20]">Sấp (Hoa văn) = 2</strong></span>
               <span id="cast-progress" class="font-semibold text-[#2c5e4f]">Đã gieo: 0 / 6 hào</span>
@@ -763,16 +894,55 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <button id="btn-cast-one" type="button" class="w-full py-3 sm:py-2.5 px-4 rounded-xl bg-[#a62b21] hover:bg-[#7f1d15] text-white font-semibold text-sm shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed">
+              <button id="btn-cast-one" type="button" class="w-full py-3 sm:py-2.5 px-4 rounded-xl bg-[#a62b21] hover:bg-[#7f1d15] text-white font-semibold text-sm shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer">
                 Gieo Hào 1 (Lần 1/6)
               </button>
-              <button id="btn-cast-all" type="button" class="w-full py-3 sm:py-2.5 px-4 rounded-xl bg-[#2c5e4f] hover:bg-[#21473c] text-white font-semibold text-sm shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed">
+              <button id="btn-cast-all" type="button" class="w-full py-3 sm:py-2.5 px-4 rounded-xl bg-[#2c5e4f] hover:bg-[#21473c] text-white font-semibold text-sm shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer">
                 Gieo nhanh 6 hào
               </button>
             </div>
             <p class="text-[11px] text-[#6b5e52] text-center">
               Lưu ý thứ tự: Quẻ Dịch lập <strong>từ dưới lên trên</strong> (Hào 1 ở đáy, Hào 6 ở đỉnh).
             </p>
+          </div>
+
+          <!-- CONTROL SET B: Mai Hoa Dịch Số Controls -->
+          <div id="kd-maihoa-controls" class="hidden bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3.5 sm:p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[#a62b21]">Chọn cách khởi quẻ Mai Hoa:</span>
+              <div class="flex bg-[#f0e5d1] p-0.5 rounded-lg border border-[#d9c8ae]">
+                <button type="button" data-mh-sub="time" class="mh-sub-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#a62b21] text-white cursor-pointer">Theo Giờ Khởi Tâm</button>
+                <button type="button" data-mh-sub="num" class="mh-sub-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#6b5e52] cursor-pointer">Theo 2 Số Ngẫu Nhiên</button>
+              </div>
+            </div>
+
+            <div id="mh-time-panel" class="space-y-2.5">
+              <p class="text-xs text-[#6b5e52] leading-relaxed">
+                Lấy công thức chuẩn Thiệu Khang Tiết: <strong>Thượng quái</strong> = (Chi Năm + Tháng Âm + Ngày Âm) ÷ 8; <strong>Hạ quái</strong> = (Tổng trên + Chi Giờ) ÷ 8; <strong>Hào động</strong> = Tổng dưới ÷ 6.
+              </p>
+              <button id="btn-mh-cast-time" type="button" class="w-full py-3 px-4 rounded-xl bg-[#a62b21] hover:bg-[#7f1d15] text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                🌸 Khởi Quẻ Mai Hoa Theo Giờ Hiện Tại
+              </button>
+            </div>
+
+            <div id="mh-num-panel" class="hidden space-y-2.5">
+              <p class="text-xs text-[#6b5e52] leading-relaxed">
+                Nghĩ đến điều đang hỏi và nhập 2 con số bất kỳ nảy ra trong đầu (ví dụ: biển số, số trang sách, số người nhìn thấy...):
+              </p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="mh-num1" class="block text-[11px] font-semibold text-[#6b5e52] mb-1">Số thứ nhất (Thượng quái)</label>
+                  <input id="mh-num1" type="number" min="1" max="99999" placeholder="VD: 18" class="w-full px-3 py-2 text-sm rounded-lg border border-[#d9c8ae] bg-white focus:outline-none focus:border-[#a62b21]" />
+                </div>
+                <div>
+                  <label for="mh-num2" class="block text-[11px] font-semibold text-[#6b5e52] mb-1">Số thứ hai (Hạ quái)</label>
+                  <input id="mh-num2" type="number" min="1" max="99999" placeholder="VD: 45" class="w-full px-3 py-2 text-sm rounded-lg border border-[#d9c8ae] bg-white focus:outline-none focus:border-[#a62b21]" />
+                </div>
+              </div>
+              <button id="btn-mh-cast-num" type="button" class="w-full py-3 px-4 rounded-xl bg-[#2c5e4f] hover:bg-[#21473c] text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                🌸 Lập Quẻ Mai Hoa Từ 2 Số Đã Nhập
+              </button>
+            </div>
           </div>
         </section>
 
@@ -808,7 +978,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
           <div class="card p-4">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-[#6b5e52] uppercase">Cung &amp; Ngũ Hành</span>
+              <span id="res-card1-title" class="text-xs font-semibold text-[#6b5e52] uppercase">Cung &amp; Ngũ Hành</span>
               <button type="button" class="tooltip-btn" data-term="cung" aria-label="Giải thích Cung">?</button>
             </div>
             <p id="res-palace" class="font-serif-title font-bold text-base text-[#a62b21] mt-1.5">--</p>
@@ -826,7 +996,7 @@
 
           <div class="card p-4">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-[#6b5e52] uppercase">Tuần Không &amp; Phục Tàng</span>
+              <span id="res-card3-title" class="text-xs font-semibold text-[#6b5e52] uppercase">Tuần Không &amp; Phục Tàng</span>
               <button type="button" class="tooltip-btn" data-term="tuankhong" aria-label="Giải thích Tuần Không và Phục Tàng">?</button>
             </div>
             <p id="res-xunkong" class="font-serif-title font-bold text-base text-[#b8860b] mt-1.5">--</p>
@@ -853,14 +1023,14 @@
           <div class="card p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5dac7] pb-3">
               <div>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#2c5e4f]">Quẻ Biến (Xu Hướng / Kết Quả)</span>
+                <span id="changed-hex-name-label" class="text-[11px] font-semibold uppercase tracking-wider text-[#2c5e4f]">Quẻ Biến (Xu Hướng / Kết Quả)</span>
                 <h3 id="changed-hex-name" class="font-serif-title text-lg sm:text-xl font-bold mt-0.5">--</h3>
               </div>
               <span id="changed-hex-trigrams" class="text-xs text-[#6b5e52] bg-[#faf3e6] px-2.5 py-1 rounded-lg border border-[#e5dac7]">--</span>
             </div>
             <div id="changed-hex-table" class="overflow-x-auto"></div>
             <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3.5 space-y-1.5">
-              <div class="text-xs font-semibold text-[#2c5e4f]">Ý nghĩa Quẻ Biến</div>
+              <div class="text-xs font-semibold text-[#2c5e4f]">Ý nghĩa Quẻ Biến / Chuyển Dịch</div>
               <p id="changed-hex-meaning" class="text-xs sm:text-sm text-[#231f20] leading-relaxed">--</p>
             </div>
           </div>
@@ -883,13 +1053,13 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e5dac7] pb-2.5">
             <div>
               <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#a62b21] bg-[#a62b21]/10 px-2 py-0.5 rounded-full">
-                Gemini API · Phiên Sạch Không Lưu Ký Ức
+                Gemini API · Phiên Sạch · Luận Ngũ Hành Sinh Khắc
               </span>
               <h3 class="font-serif-title text-base font-bold text-[#231f20] mt-1">
                 AI Luận Quẻ Kinh Dịch (Trung Lập)
               </h3>
-              <p class="text-xs text-[#6b5e52]">
-                Luận khách quan theo đúng nguyên lý Lục Hào (1 lượt miễn phí cho mỗi quẻ vừa gieo).
+              <p id="kd-ai-subtitle" class="text-xs text-[#6b5e52]">
+                Phân tích chuỗi tương sinh – tương khắc – hợp – xung – tuần không theo đúng bộ môn đang chọn.
               </p>
             </div>
             <button id="btn-kd-ai-run" type="button" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#2c5e4f] hover:bg-[#21473c] active:scale-[0.99] text-white shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
@@ -897,7 +1067,7 @@
             </button>
           </div>
 
-          <!-- Collapsible API Key Config (collapsed by default to save space) -->
+          <!-- Collapsible API Key Config -->
           <details id="kd-key-details" class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl px-3 py-2">
             <summary class="flex items-center justify-between gap-2 cursor-pointer list-none text-xs font-medium text-[#6b5e52] select-none">
               <span>⚙️ Cài đặt Gemini API Key <span id="kd-key-badge" class="ml-1 text-[11px] text-[#a62b21] font-semibold">(Chưa lưu)</span></span>
@@ -927,7 +1097,6 @@
             </div>
           </details>
 
-          <!-- AI Output Container -->
           <div id="kd-ai-status" class="hidden text-xs font-medium text-[#2c5e4f] bg-[#eef6f2] border border-[#cde0d6] rounded-xl px-3.5 py-2.5"></div>
 
           <!-- Read Aloud TTS Bar -->
@@ -1052,7 +1221,7 @@
             <div class="btv-form-group">
               <label class="btv-label" for="inpViewYear">Năm xem vận hạn</label>
               <input type="number" id="inpViewYear" class="btv-control" value="2026" min="1900" max="2100" />
-              <span class="text-[11px] text-[#78716c]">Tính Tiểu hạn &amp; Đại vận</span>
+              <span class="text-[11px] text-[#78716c]">Tính Tiểu hạn, Sao Lưu niên &amp; Đại vận</span>
             </div>
           </div>
 
@@ -1075,6 +1244,22 @@
 
           <div id="baziMeta" class="bg-[#efe8d5] border border-[#e5dac7] rounded-lg px-3 py-2 text-xs flex flex-wrap gap-x-4 gap-y-1"></div>
 
+          <!-- Legend for Shorthand Ten Gods & Five Elements Colors -->
+          <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-lg px-3 py-2 text-[11px] text-[#6b5e52] space-y-1">
+            <div>
+              <strong class="text-[#231f20]">Viết tắt Thập Thần:</strong>
+              <strong>TK</strong> Tỷ Kiên · <strong>KT</strong> Kiếp Tài · <strong>TT</strong> Thực Thần · <strong>TQ</strong> Thương Quan · <strong>T.Tài</strong> Thiên Tài · <strong>CT</strong> Chính Tài · <strong>TS</strong> Thất Sát · <strong>CQ</strong> Chính Quan · <strong>TÂ</strong> Thiên Ấn · <strong>CÂ</strong> Chính Ấn
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+              <strong class="text-[#231f20]">Màu Ngũ Hành (Đậm: Dương · Nhạt: Âm):</strong>
+              <span><strong class="el-moc-yang">Mộc</strong> (<span class="el-moc-yin">Âm</span>)</span>
+              <span><strong class="el-hoa-yang">Hỏa</strong> (<span class="el-hoa-yin">Âm</span>)</span>
+              <span><strong class="el-tho-yang">Thổ</strong> (<span class="el-tho-yin">Âm</span>)</span>
+              <span><strong class="el-kim-yang">Kim</strong> (<span class="el-kim-yin">Âm</span>)</span>
+              <span><strong class="el-thuy-yang">Thủy</strong> (<span class="el-thuy-yin">Âm</span>)</span>
+            </div>
+          </div>
+
           <div class="bazi-table-wrap">
             <div id="baziGrid" class="bazi-grid"></div>
           </div>
@@ -1092,26 +1277,47 @@
         <section id="tuviSection" class="card p-4 sm:p-5 btv-section-panel space-y-3">
           <div class="flex items-center justify-between border-b border-dashed border-[#e5dac7] pb-2">
             <h2 class="font-serif-title text-base sm:text-lg font-bold text-[#a62b21]">✦ Lá Số Tử Vi Đẩu Số</h2>
-            <span class="text-xs text-[#6b5e52]">Chạm vào cung để xem</span>
+            <span class="text-xs text-[#6b5e52]">Chạm cung hoặc mũi tên để soi</span>
           </div>
 
+          <!-- Distinct Sub-Mode Switcher (Amber/Teal vs Crimson Main Tabs) -->
           <div class="tv-mode-switch" id="tuviModeSwitch">
             <button type="button" class="tv-mode-btn active" data-mode="tamphuong">Tam Phương Tứ Chính</button>
             <button type="button" class="tv-mode-btn" data-mode="phitinh">Bản Đồ Phi Tinh (Tứ Hóa)</button>
           </div>
 
-          <div id="tuviLegend" class="flex flex-wrap gap-3 text-xs text-[#6b5e52]">
-            <span><i class="legend-dot" style="background:var(--crimson);"></i>Bản cung</span>
-            <span><i class="legend-dot" style="background:var(--bronze);"></i>Tam hợp</span>
-            <span><i class="legend-dot" style="background:var(--indigo);"></i>Xung chiếu</span>
-          </div>
+          <div id="tuviLegend" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6b5e52]"></div>
 
           <div class="tuvi-board-wrapper" id="tuviBoardWrapper">
             <svg class="tuvi-svg-overlay" id="tuviSvgOverlay"></svg>
             <div class="tuvi-grid" id="tuviGrid"></div>
           </div>
 
+          <!-- Compact Legend Below Board (Tu Hoa Circular Tags & Five Elements Colors) -->
+          <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-xl px-3 py-2.5 text-[11px] text-[#6b5e52] space-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <strong class="text-[#231f20]">Ký hiệu Tứ Hóa Năm Sinh:</strong>
+              <span class="inline-flex items-center gap-1"><span class="hoa-circle-tag hoa-loc">L</span> Hóa Lộc</span>
+              <span class="inline-flex items-center gap-1"><span class="hoa-circle-tag hoa-quyen">Q</span> Hóa Quyền</span>
+              <span class="inline-flex items-center gap-1"><span class="hoa-circle-tag hoa-khoa">K</span> Hóa Khoa</span>
+              <span class="inline-flex items-center gap-1"><span class="hoa-circle-tag hoa-ky">Kỵ</span> Hóa Kỵ</span>
+              <span class="text-[#78716c]">(Cột trái ô cung: Cát tinh · Cột phải: Sát &amp; Ám tinh)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+              <strong class="text-[#231f20]">Màu Ngũ Hành Sao (Đậm: Dương · Nhạt: Âm):</strong>
+              <span><strong class="el-moc-yang">Mộc</strong> (<span class="el-moc-yin">Âm</span>)</span>
+              <span><strong class="el-hoa-yang">Hỏa</strong> (<span class="el-hoa-yin">Âm</span>)</span>
+              <span><strong class="el-tho-yang">Thổ</strong> (<span class="el-tho-yin">Âm</span>)</span>
+              <span><strong class="el-kim-yang">Kim</strong> (<span class="el-kim-yin">Âm</span>)</span>
+              <span><strong class="el-thuy-yang">Thủy</strong> (<span class="el-thuy-yin">Âm</span>)</span>
+            </div>
+          </div>
+
+          <!-- Selected Palace Detail Card -->
           <div id="selectedPalaceCard" class="bg-[#f4ebd4] border-[1.5px] border-[#b45309] rounded-xl p-3.5"></div>
+
+          <!-- Detected Formations (Cách Cục & Cách Cục Bị Phá) -->
+          <div id="tuviFormationsCard" class="bg-[#fffdf8] border border-[#d6cbb5] rounded-xl p-3.5 sm:p-4 space-y-2.5"></div>
         </section>
       </div>
     </div>
@@ -1129,7 +1335,7 @@
             Xuất Nội Dung Tùy Chọn Để Nhờ AI Luận Giải
           </h3>
           <p class="text-xs text-[#6b5e52] mt-0.5">
-            Chọn một hoặc nhiều bộ môn bên dưới. Hệ thống tự đóng gói kèm câu hỏi và lệnh đối chiếu chéo để bạn dán thẳng vào AI.
+            Chỉ đóng gói đúng phương pháp Kinh Dịch bạn đang chọn (không chồng chéo dữ liệu) và các lá số đã lập.
           </p>
         </div>
       </div>
@@ -1139,7 +1345,7 @@
         <label class="flex items-start gap-2.5 p-3 rounded-xl border border-[#e5dac7] bg-[#faf6ee] hover:border-[#a62b21] cursor-pointer transition select-none">
           <input type="checkbox" id="chk-export-kd" checked class="mt-0.5 w-4 h-4 accent-[#a62b21]" />
           <div class="min-w-0">
-            <div class="text-xs font-bold text-[#231f20]">Kinh Dịch (Lục Hào)</div>
+            <div id="label-export-kd" class="text-xs font-bold text-[#231f20]">Kinh Dịch (Lục Hào)</div>
             <div id="status-export-kd" class="text-[11px] text-[#6b5e52] mt-0.5">Chưa gieo đủ 6 hào</div>
           </div>
         </label>
@@ -1148,7 +1354,7 @@
           <input type="checkbox" id="chk-export-bazi" class="mt-0.5 w-4 h-4 accent-[#b45309]" />
           <div class="min-w-0">
             <div class="text-xs font-bold text-[#231f20]">Bát Tự (Tứ Trụ)</div>
-            <div id="status-export-bazi" class="text-[11px] text-[#6b5e52] mt-0.5">Tự động tính từ thông tin sinh</div>
+            <div id="status-export-bazi" class="text-[11px] text-[#6b5e52] mt-0.5">Chưa nhập ngày sinh</div>
           </div>
         </label>
 
@@ -1156,7 +1362,7 @@
           <input type="checkbox" id="chk-export-tuvi" class="mt-0.5 w-4 h-4 accent-[#2c5e4f]" />
           <div class="min-w-0">
             <div class="text-xs font-bold text-[#231f20]">Tử Vi Đẩu Số</div>
-            <div id="status-export-tuvi" class="text-[11px] text-[#6b5e52] mt-0.5">Cần chọn giờ sinh</div>
+            <div id="status-export-tuvi" class="text-[11px] text-[#6b5e52] mt-0.5">Chưa nhập ngày &amp; giờ sinh</div>
           </div>
         </label>
       </div>
@@ -1218,14 +1424,19 @@
       const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
       const CAN_ELEMENT = ["Mộc", "Mộc", "Hỏa", "Hỏa", "Thổ", "Thổ", "Kim", "Kim", "Thủy", "Thủy"];
       const CHI_ELEMENT = ["Thủy", "Thổ", "Mộc", "Mộc", "Thổ", "Hỏa", "Hỏa", "Thổ", "Kim", "Kim", "Thổ", "Thủy"];
+      const CHI_POLARITY = [true, false, true, false, true, false, true, false, true, false, true, false]; // true=Yang, false=Yin
+
       const BRANCH_ELEM = {
         "Tý": "Thủy", "Sửu": "Thổ", "Dần": "Mộc", "Mão": "Mộc",
         "Thìn": "Thổ", "Tỵ": "Hỏa", "Ngọ": "Hỏa", "Mùi": "Thổ",
         "Thân": "Kim", "Dậu": "Kim", "Tuất": "Thổ", "Hợi": "Thủy"
       };
-      const EL_CLASS = {
-        "Mộc": "el-moc", "Hỏa": "el-hoa", "Thổ": "el-tho", "Kim": "el-kim", "Thủy": "el-thuy"
-      };
+
+      const EL_KEY = { "Mộc": "moc", "Hỏa": "hoa", "Thổ": "tho", "Kim": "kim", "Thủy": "thuy" };
+      function getElemPolClass(elem, isYang) {
+        const k = EL_KEY[elem] || "tho";
+        return `el-${k}-${isYang ? "yang" : "yin"}`;
+      }
 
       const TANG_CAN = [
         [9], [5, 9, 7], [0, 2, 4], [1], [4, 1, 9], [2, 6, 4],
@@ -1266,6 +1477,19 @@
         "Thiên Tài", "Chính Tài", "Thất Sát", "Chính Quan",
         "Thiên Ấn", "Chính Ấn"
       ];
+      const THAP_THAN_SHORT = {
+        "Tỷ Kiên": "TK",
+        "Kiếp Tài": "KT",
+        "Thực Thần": "TT",
+        "Thương Quan": "TQ",
+        "Thiên Tài": "T.Tài",
+        "Chính Tài": "CT",
+        "Thất Sát": "TS",
+        "Chính Quan": "CQ",
+        "Thiên Ấn": "TÂ",
+        "Chính Ấn": "CÂ",
+        "Nhật Chủ": "Nhật Chủ"
+      };
 
       function getThapThan(dayCan, targetCan) {
         const dayEl = Math.floor(dayCan / 2);
@@ -1474,7 +1698,6 @@
         return jd;
       }
 
-      // Unified astronomical calendar info for live clock & Kinh Dịch
       function getCalendarInfo(date) {
         const y = date.getFullYear();
         const m = date.getMonth() + 1;
@@ -1499,7 +1722,6 @@
         const monthBranchIdx = (2 + monthOffsetFromDan) % 12;
         const monthStemIdx = (((yearStemIdx % 5) * 2 + 2) + monthOffsetFromDan) % 10;
 
-        // 24 solar term name
         const term24Idx = Math.floor(sunLonNow / 15) % 24;
         const activeTerm24 = SOLAR_TERMS_24[term24Idx];
 
@@ -1520,24 +1742,48 @@
           clock: date.toLocaleTimeString("vi-VN", { hour12: false }),
           solar: `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`,
           lunar: lunarStr,
+          lunarObj: lunar,
           yearGZ: `${CAN[yearStemIdx]} ${CHI[yearBranchIdx]}`,
           monthGZ: `${CAN[monthStemIdx]} ${CHI[monthBranchIdx]}`,
           dayGZ: `${CAN[dayStemIdx]} ${CHI[dayBranchIdx]}`,
           hourGZ: `${CAN[hourStemIdx]} ${CHI[hourBranchIdx]}`,
+          yearBranchIdx,
           dayStemIdx,
           dayBranchIdx,
           monthBranchIdx,
+          hourBranchIdx,
           jieqi: activeTerm24 ? activeTerm24.name : "--",
           xunkong: [xk1, xk2]
         };
       }
 
       /* ========================================================================
-         2. KINH DỊCH (LỤC HÀO NẠP GIÁP) LOGIC
+         2. KINH DỊCH (4 PHƯƠNG PHÁP: LỤC HÀO, MAI HOA, CHU DỊCH, DỊCH LÂM)
          ======================================================================== */
       const SIX_BEASTS = ["Thanh Long", "Chu Tước", "Câu Trần", "Đằng Xà", "Bạch Hổ", "Huyền Vũ"];
       const ELEM_GEN = { "Mộc": "Hỏa", "Hỏa": "Thổ", "Thổ": "Kim", "Kim": "Thủy", "Thủy": "Mộc" };
       const ELEM_CTRL = { "Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim", "Kim": "Mộc" };
+      const CHI_CLASH = {
+        "Tý": "Ngọ", "Ngọ": "Tý", "Sửu": "Mùi", "Mùi": "Sửu",
+        "Dần": "Thân", "Thân": "Dần", "Mão": "Dậu", "Dậu": "Mão",
+        "Thìn": "Tuất", "Tuất": "Thìn", "Tỵ": "Hợi", "Hợi": "Tỵ"
+      };
+      const CHI_COMBINE = {
+        "Tý": "Sửu", "Sửu": "Tý", "Dần": "Hợi", "Hợi": "Dần",
+        "Mão": "Tuất", "Tuất": "Mão", "Thìn": "Dậu", "Dậu": "Thìn",
+        "Tỵ": "Thân", "Thân": "Tỵ", "Ngọ": "Mùi", "Mùi": "Ngọ"
+      };
+
+      function describeLineTransformation(origBranch, origElem, changedBranch, changedElem) {
+        if (origBranch === changedBranch) return "Bất biến";
+        if (CHI_CLASH[origBranch] === changedBranch) return `Hồi đầu Xung (${changedBranch} xung ${origBranch})`;
+        if (CHI_COMBINE[origBranch] === changedBranch) return `Hóa Hợp (${origBranch} hợp ${changedBranch})`;
+        if (ELEM_GEN[changedElem] === origElem) return `Hồi đầu Sinh (${changedElem} sinh ${origElem})`;
+        if (ELEM_CTRL[changedElem] === origElem) return `Hồi đầu Khắc (${changedElem} khắc ${origElem})`;
+        if (ELEM_GEN[origElem] === changedElem) return `Tiết khí (${origElem} sinh ${changedElem})`;
+        if (ELEM_CTRL[origElem] === changedElem) return `Khắc xuất (${origElem} khắc ${changedElem})`;
+        return `Tỷ hòa (${origElem} - ${changedElem})`;
+      }
 
       function getSixKin(palaceElem, lineElem) {
         if (palaceElem === lineElem) return "Huynh Đệ";
@@ -1557,15 +1803,16 @@
       }
 
       const TRIGRAMS = {
-        7: { name: "Càn", nature: "Trời", elem: "Kim", inner: ["Tý", "Dần", "Thìn"], outer: ["Ngọ", "Thân", "Tuất"] },
-        3: { name: "Đoài", nature: "Đầm", elem: "Kim", inner: ["Tỵ", "Mão", "Sửu"], outer: ["Hợi", "Dậu", "Mùi"] },
-        5: { name: "Ly", nature: "Lửa", elem: "Hỏa", inner: ["Mão", "Sửu", "Hợi"], outer: ["Dậu", "Mùi", "Tỵ"] },
-        1: { name: "Chấn", nature: "Sấm", elem: "Mộc", inner: ["Tý", "Dần", "Thìn"], outer: ["Ngọ", "Thân", "Tuất"] },
-        6: { name: "Tốn", nature: "Gió", elem: "Mộc", inner: ["Sửu", "Hợi", "Dậu"], outer: ["Mùi", "Tỵ", "Mão"] },
-        2: { name: "Khảm", nature: "Nước", elem: "Thủy", inner: ["Dần", "Thìn", "Ngọ"], outer: ["Thân", "Tuất", "Tý"] },
-        4: { name: "Cấn", nature: "Núi", elem: "Thổ", inner: ["Thìn", "Ngọ", "Thân"], outer: ["Tuất", "Tý", "Dần"] },
-        0: { name: "Khôn", nature: "Đất", elem: "Thổ", inner: ["Mùi", "Tỵ", "Mão"], outer: ["Sửu", "Hợi", "Dậu"] }
+        7: { name: "Càn", nature: "Trời", elem: "Kim", xianTian: 1, inner: ["Tý", "Dần", "Thìn"], outer: ["Ngọ", "Thân", "Tuất"] },
+        3: { name: "Đoài", nature: "Đầm", elem: "Kim", xianTian: 2, inner: ["Tỵ", "Mão", "Sửu"], outer: ["Hợi", "Dậu", "Mùi"] },
+        5: { name: "Ly", nature: "Lửa", elem: "Hỏa", xianTian: 3, inner: ["Mão", "Sửu", "Hợi"], outer: ["Dậu", "Mùi", "Tỵ"] },
+        1: { name: "Chấn", nature: "Sấm", elem: "Mộc", xianTian: 4, inner: ["Tý", "Dần", "Thìn"], outer: ["Ngọ", "Thân", "Tuất"] },
+        6: { name: "Tốn", nature: "Gió", elem: "Mộc", xianTian: 5, inner: ["Sửu", "Hợi", "Dậu"], outer: ["Mùi", "Tỵ", "Mão"] },
+        2: { name: "Khảm", nature: "Nước", elem: "Thủy", xianTian: 6, inner: ["Dần", "Thìn", "Ngọ"], outer: ["Thân", "Tuất", "Tý"] },
+        4: { name: "Cấn", nature: "Núi", elem: "Thổ", xianTian: 7, inner: ["Thìn", "Ngọ", "Thân"], outer: ["Tuất", "Tý", "Dần"] },
+        0: { name: "Khôn", nature: "Đất", elem: "Thổ", xianTian: 8, inner: ["Mùi", "Tỵ", "Mão"], outer: ["Sửu", "Hợi", "Dậu"] }
       };
+      const XIANTIAN_NUM_TO_TRI = { 1: 7, 2: 3, 3: 5, 4: 1, 5: 6, 6: 2, 7: 4, 8: 0 };
 
       const PALACE_ORDER = [7, 2, 4, 1, 6, 5, 0, 3];
       const HEX_PALACE_MAP = {};
@@ -1666,6 +1913,45 @@
         [1,3,"Lôi Trạch Quy Muội","Vội vàng kết hợp dễ gặp trắc trở. Cần cân nhắc kỹ hệ quả lâu dài trước khi quyết định."]
       ].forEach(([u, l, name, desc]) => { HEX_DATA[H(u, l)] = { name, desc }; });
 
+      const KD_METHOD_INFO = {
+        luchao: {
+          shortTitle: "Kinh Dịch · Lục Hào",
+          fullTitle: "Lục Hào Nạp Giáp",
+          exportLabel: "Kinh Dịch (Lục Hào)",
+          castMode: "coins",
+          mechanism: "Gieo 3 đồng xu 6 lần để dựng 6 hào từ dưới lên. Gắn Địa Chi, Ngũ Hành, Lục Thân, Lục Thú và xét sinh khắc – hợp – xung theo Nhật Kiến, Nguyệt Kiến, Tuần Không.",
+          strengths: "Rất chi tiết, rõ thời điểm ứng nghiệm (ứng kỳ) và vai trò từng bên; phù hợp hỏi việc cụ thể như tài lộc, hợp đồng, thi cử, tình cảm, tìm đồ, sức khỏe.",
+          howto: "Tĩnh tâm nghĩ về một câu hỏi duy nhất, bấm gieo từng hào (hoặc gieo nhanh 6 hào). Dữ liệu xuất AI tách biệt hoàn toàn với 3 phương pháp còn lại."
+        },
+        maihoa: {
+          shortTitle: "Kinh Dịch · Mai Hoa",
+          fullTitle: "Mai Hoa Dịch Số (Thiệu Khang Tiết)",
+          exportLabel: "Kinh Dịch (Mai Hoa Dịch Số)",
+          castMode: "maihoa",
+          mechanism: "Không cần tung xu; lấy số từ ngày giờ khởi tâm hoặc 2 con số ngẫu nhiên. Chia 8 lấy Thượng/Hạ quái, chia 6 lấy đúng 1 hào động; luận sinh khắc giữa Thể Quái (mình) và Dụng Quái (việc) qua Quẻ Hỗ và Quẻ Biến.",
+          strengths: "Cực kỳ nhanh gọn, ứng biến tức thì mọi lúc mọi nơi; mạnh về bắt mạch xu hướng tổng quan, cát hung nhanh và diễn tiến ban đầu – giữa – cuối.",
+          howto: "Chọn khởi quẻ theo giờ hiện tại (tức thời) hoặc nhập 2 con số bất kỳ đang nghĩ tới. Hệ thống tự xác định Thể/Dụng, Quẻ Hỗ và Quẻ Biến."
+        },
+        chudich: {
+          shortTitle: "Kinh Dịch · Chu Dịch",
+          fullTitle: "Chu Dịch Cổ Pháp (Thoán Từ & Hào Từ)",
+          exportLabel: "Kinh Dịch (Chu Dịch Cổ Pháp)",
+          castMode: "coins",
+          mechanism: "Lập quẻ 6 hào theo lối cổ, tập trung vào Quẻ Từ (Thoán Từ), Đại Tượng Truyện và Hào Từ của các hào động trong kinh văn Chu Dịch thay vì Nạp Giáp Lục Thân.",
+          strengths: "Mang chiều sâu triết lý, định hướng chiến lược và cách ứng xử; phù hợp khi đứng trước ngã rẽ lớn, lựa chọn đường đi hoặc cần lời khuyên tu thân.",
+          howto: "Gieo 6 hào để lấy Quẻ Chủ, Quẻ Biến và vị trí hào động (theo quy tắc Chu Hy khi có 0–6 hào động). Khi copy/luận AI, hệ thống yêu cầu AI trích đúng Thoán Từ & Hào Từ."
+        },
+        tieuthi: {
+          shortTitle: "Kinh Dịch · Dịch Lâm",
+          fullTitle: "Tiêu Thị Dịch Lâm & Thời Không",
+          exportLabel: "Kinh Dịch (Tiêu Thị Dịch Lâm)",
+          castMode: "coins",
+          mechanism: "Xét trực tiếp cặp chuyển hóa Quẻ Chủ → Quẻ Biến (trong 4.096 biến quẻ của Tiêu Diên Thọ) kết hợp vượng suy của Bát Quái theo Tiết Khí và Thời Thần lúc khởi quẻ.",
+          strengths: "Mạnh về hình tượng chuyển biến sự việc từ trạng thái hiện tại sang kết cục tương lai, hữu ích khi muốn tham khảo góc nhìn hình tượng cổ điển kết hợp thời vận.",
+          howto: "Gieo đủ 6 hào để xác lập cặp Quẻ Chủ → Quẻ Biến và tọa độ Tiết Khí hiện hành."
+        }
+      };
+
       const GLOSSARY = {
         cung: {
           title: "Cung & Ngũ Hành Bản Mệnh",
@@ -1694,7 +1980,7 @@
       };
 
       /* ========================================================================
-         3. BÁT TỰ & TỬ VI CALCULATION ENGINE
+         3. BÁT TỰ & TỬ VI CALCULATION ENGINE (FULL MINOR STARS + FORMATIONS)
          ======================================================================== */
       function calculateBazi(params) {
         const { name, gender, solarDate, hour, minute, offsetMin, viewYear } = params;
@@ -1911,6 +2197,276 @@
         "Phá Quân":   ["Miếu","Vượng","Hãm","Đắc","Vượng","Hãm","Miếu","Vượng","Hãm","Đắc","Vượng","Hãm"]
       };
 
+      // Star Five Element & Polarity Dictionary (Ngũ Hành & Âm Dương của từng sao)
+      const STAR_META = {
+        // 14 Chính Tinh
+        "Tử Vi": { elem: "Thổ", yang: true },
+        "Thiên Cơ": { elem: "Mộc", yang: false },
+        "Thái Dương": { elem: "Hỏa", yang: true },
+        "Vũ Khúc": { elem: "Kim", yang: false },
+        "Thiên Đồng": { elem: "Thủy", yang: true },
+        "Liêm Trinh": { elem: "Hỏa", yang: false },
+        "Thiên Phủ": { elem: "Thổ", yang: true },
+        "Thái Âm": { elem: "Thủy", yang: false },
+        "Tham Lang": { elem: "Mộc", yang: true },
+        "Cự Môn": { elem: "Thủy", yang: false },
+        "Thiên Tướng": { elem: "Thủy", yang: true },
+        "Thiên Lương": { elem: "Mộc", yang: true },
+        "Thất Sát": { elem: "Kim", yang: true },
+        "Phá Quân": { elem: "Thủy", yang: false },
+        // Lục Cát & Quý Tinh
+        "Tả Phù": { elem: "Thổ", yang: true },
+        "Hữu Bật": { elem: "Thủy", yang: false },
+        "Văn Xương": { elem: "Kim", yang: false },
+        "Văn Khúc": { elem: "Thủy", yang: false },
+        "Thiên Khôi": { elem: "Hỏa", yang: true },
+        "Thiên Việt": { elem: "Hỏa", yang: false },
+        "Lộc Tồn": { elem: "Thổ", yang: false },
+        "Thiên Mã": { elem: "Hỏa", yang: true },
+        "Ân Quang": { elem: "Hỏa", yang: true },
+        "Thiên Quý": { elem: "Thổ", yang: true },
+        "Thiên Quan": { elem: "Hỏa", yang: true },
+        "Thiên Phúc": { elem: "Thổ", yang: true },
+        "Thai Phụ": { elem: "Kim", yang: true },
+        "Phong Cáo": { elem: "Thổ", yang: false },
+        "Tam Thai": { elem: "Thổ", yang: true },
+        "Bát Tọa": { elem: "Mộc", yang: false },
+        "Long Trì": { elem: "Thủy", yang: true },
+        "Phượng Các": { elem: "Thổ", yang: false },
+        "Giải Thần": { elem: "Mộc", yang: true },
+        "Thiên Giải": { elem: "Hỏa", yang: true },
+        "Địa Giải": { elem: "Thổ", yang: false },
+        "Thiên Đức": { elem: "Hỏa", yang: true },
+        "Nguyệt Đức": { elem: "Hỏa", yang: false },
+        "Thiên Tài": { elem: "Mộc", yang: true },
+        "Thiên Thọ": { elem: "Thổ", yang: true },
+        "Đào Hoa": { elem: "Mộc", yang: false },
+        "Hồng Loan": { elem: "Thủy", yang: false },
+        "Thiên Hỷ": { elem: "Thủy", yang: true },
+        "Hoa Cái": { elem: "Kim", yang: true },
+        "Thiên Trù": { elem: "Thổ", yang: false },
+        "Thiên Y": { elem: "Thủy", yang: false },
+        // Vòng Bác Sĩ & Thái Tuế
+        "Bác Sĩ": { elem: "Thủy", yang: true },
+        "Lực Sĩ": { elem: "Hỏa", yang: true },
+        "Thanh Long": { elem: "Thủy", yang: true },
+        "Tiểu Hao": { elem: "Hỏa", yang: false },
+        "Tướng Quân": { elem: "Mộc", yang: true },
+        "Tấu Thư": { elem: "Kim", yang: false },
+        "Phi Liêm": { elem: "Hỏa", yang: true },
+        "Hỷ Thần": { elem: "Hỏa", yang: true },
+        "Bệnh Phù": { elem: "Thổ", yang: false },
+        "Đại Hao": { elem: "Hỏa", yang: true },
+        "Phục Binh": { elem: "Hỏa", yang: false },
+        "Quan Phủ": { elem: "Hỏa", yang: true },
+        "Thái Tuế": { elem: "Hỏa", yang: true },
+        "Thiếu Dương": { elem: "Hỏa", yang: true },
+        "Tang Môn": { elem: "Mộc", yang: false },
+        "Thiếu Âm": { elem: "Thủy", yang: false },
+        "Quan Phù (TT)": { elem: "Hỏa", yang: true },
+        "Tử Phù": { elem: "Hỏa", yang: false },
+        "Tuế Phá": { elem: "Hỏa", yang: true },
+        "Long Đức": { elem: "Thủy", yang: false },
+        "Bạch Hổ": { elem: "Kim", yang: true },
+        "Phúc Đức": { elem: "Thổ", yang: true },
+        "Điếu Khách": { elem: "Hỏa", yang: false },
+        "Trực Bệnh": { elem: "Thổ", yang: false },
+        // Lục Sát, Ám Tinh & Bại Tinh
+        "Kình Dương": { elem: "Kim", yang: true },
+        "Đà La": { elem: "Kim", yang: false },
+        "Hỏa Tinh": { elem: "Hỏa", yang: true },
+        "Linh Tinh": { elem: "Hỏa", yang: false },
+        "Địa Không": { elem: "Hỏa", yang: false },
+        "Địa Kiếp": { elem: "Hỏa", yang: true },
+        "Thiên Hình": { elem: "Hỏa", yang: true },
+        "Thiên Riêu": { elem: "Thủy", yang: false },
+        "Thiên Không": { elem: "Hỏa", yang: false },
+        "Kiếp Sát": { elem: "Hỏa", yang: true },
+        "Lưu Hà": { elem: "Thủy", yang: false },
+        "Phá Toái": { elem: "Hỏa", yang: false },
+        "Thiên Khốc": { elem: "Kim", yang: true },
+        "Thiên Hư": { elem: "Thủy", yang: false },
+        "Cô Thần": { elem: "Thổ", yang: true },
+        "Quả Tú": { elem: "Thổ", yang: false },
+        "Thiên Thương": { elem: "Thổ", yang: true },
+        "Thiên Sứ": { elem: "Thủy", yang: false },
+        "Thiên La": { elem: "Kim", yang: true },
+        "Địa Võng": { elem: "Thổ", yang: false },
+        "Đẩu Quân": { elem: "Hỏa", yang: true },
+        // Sao Lưu Niên
+        "L.Thái Tuế": { elem: "Hỏa", yang: true },
+        "L.Lộc Tồn": { elem: "Thổ", yang: false },
+        "L.Kình Dương": { elem: "Kim", yang: true },
+        "L.Đà La": { elem: "Kim", yang: false },
+        "L.Thiên Mã": { elem: "Hỏa", yang: true },
+        "L.Tang Môn": { elem: "Mộc", yang: false },
+        "L.Bạch Hổ": { elem: "Kim", yang: true },
+        "L.Thiên Khốc": { elem: "Kim", yang: true },
+        "L.Thiên Hư": { elem: "Thủy", yang: false }
+      };
+
+      function getStarColorClass(starName) {
+        const m = STAR_META[starName];
+        if (!m) return "el-tho-yin";
+        return getElemPolClass(m.elem, m.yang);
+      }
+
+      function detectTuViFormations(tv) {
+        const menh = tv.palaces[tv.menhChi];
+        const than = tv.palaces[tv.thanChi];
+        const trine1 = tv.palaces[(tv.menhChi + 4) % 12];
+        const trine2 = tv.palaces[(tv.menhChi + 8) % 12];
+        const opp = tv.palaces[(tv.menhChi + 6) % 12];
+        const leftAdj = tv.palaces[(tv.menhChi + 11) % 12];
+        const rightAdj = tv.palaces[(tv.menhChi + 1) % 12];
+
+        const tamPhuongPalaces = [menh, trine1, trine2, opp];
+        const tamHopPalaces = [menh, trine1, trine2];
+
+        const getAllStars = (pList) => {
+          const s = new Set();
+          pList.forEach(p => {
+            p.majors.forEach(m => { s.add(m.name); m.hoa.forEach(h => s.add(h)); });
+            p.minors.forEach(m => { s.add(m.name); m.hoa.forEach(h => s.add(h)); });
+          });
+          return s;
+        };
+
+        const menhStars = getAllStars([menh]);
+        const tpStars = getAllStars(tamPhuongPalaces);
+        const thStars = getAllStars(tamHopPalaces);
+        const adjStars = getAllStars([leftAdj, rightAdj]);
+
+        const goodFormations = [];
+        const brokenFormations = [];
+
+        // 1. Major Star Combinations
+        if (tpStars.has("Tử Vi") && tpStars.has("Thiên Phủ") && tpStars.has("Vũ Khúc") && tpStars.has("Thiên Tướng")) {
+          goodFormations.push({
+            name: "Tử Phủ Vũ Tướng Cách",
+            desc: "Tam phương hội đủ 4 chính tinh đế tinh & tài tinh; chủ về năng lực quản trị, giữ chữ tín, vững vàng và có quý nhân phò trợ."
+          });
+        }
+        if (tpStars.has("Thất Sát") && tpStars.has("Phá Quân") && tpStars.has("Tham Lang")) {
+          goodFormations.push({
+            name: "Sát Phá Tham Cách",
+            desc: "Tam hợp quy tụ bộ sao khai phá, hành động quyết liệt, dám nghĩ dám làm, hợp biến động và lập nghiệp lớn."
+          });
+        }
+        if (tpStars.has("Thiên Cơ") && tpStars.has("Thái Âm") && tpStars.has("Thiên Đồng") && tpStars.has("Thiên Lương")) {
+          goodFormations.push({
+            name: "Cơ Nguyệt Đồng Lương Cách",
+            desc: "Bộ sao mưu lược, văn chức, chuyên môn sâu, làm việc có nguyên tắc và dễ thành danh trong tổ chức hoặc tư vấn."
+          });
+        }
+        if (tpStars.has("Cự Môn") && tpStars.has("Thái Dương")) {
+          goodFormations.push({
+            name: "Cự Nhật Đồng Lâm / Hội Chiếu",
+            desc: "Thái Dương soi sáng Cự Môn, chủ về khả năng ăn nói, thuyết phục, truyền thông, ngoại giao hoặc giảng dạy."
+          });
+        }
+        if (menh.majors.length === 0) {
+          goodFormations.push({
+            name: "Mệnh Vô Chính Diệu",
+            desc: "Bản cung không có chính tinh, tính cách linh hoạt, dễ thích nghi hoàn cảnh, cần mượn chính tinh cung Thiên Di xung chiếu làm nòng cốt."
+          });
+        }
+
+        // 2. Auxiliary & Tu Hoa Formations
+        if (tpStars.has("Hóa Lộc") && (tpStars.has("Hóa Quyền") || tpStars.has("Hóa Khoa"))) {
+          goodFormations.push({
+            name: "Tam Kỳ Gia Hội (Khoa – Quyền – Lộc)",
+            desc: "Tam phương hội tụ cát hóa năm sinh, chủ về cơ hội tài lộc đi kèm uy tín và danh tiếng."
+          });
+        }
+        if (tpStars.has("Lộc Tồn") && tpStars.has("Hóa Lộc")) {
+          goodFormations.push({
+            name: "Song Lộc Triều Viên",
+            desc: "Lộc Tồn và Hóa Lộc cùng hội về Tam Phương Tứ Chính, tăng cường mạnh mẽ khả năng tích lũy tài chính."
+          });
+        }
+        if ((tpStars.has("Lộc Tồn") || tpStars.has("Hóa Lộc")) && tpStars.has("Thiên Mã")) {
+          goodFormations.push({
+            name: "Lộc Mã Giao Trì",
+            desc: "Càng bôn ba, dịch chuyển, mở rộng quan hệ hoặc đi xa làm ăn càng dễ sinh tài lộc."
+          });
+        }
+        if ((tpStars.has("Tả Phù") && tpStars.has("Hữu Bật")) || (adjStars.has("Tả Phù") && adjStars.has("Hữu Bật"))) {
+          goodFormations.push({
+            name: "Tả Hữu Hội / Giáp Mệnh",
+            desc: "Có nhiều trợ lực, cộng sự, đồng nghiệp hoặc quý nhân giúp đỡ trong các bước ngoặt quan trọng."
+          });
+        }
+        if ((tpStars.has("Văn Xương") && tpStars.has("Văn Khúc")) || (adjStars.has("Văn Xương") && adjStars.has("Văn Khúc"))) {
+          goodFormations.push({
+            name: "Xương Khúc Hội / Giáp",
+            desc: "Có khiếu học thuật, thẩm mỹ, ngôn ngữ, viết lách và tư duy tinh tế."
+          });
+        }
+        if (tpStars.has("Thiên Khôi") && tpStars.has("Thiên Việt")) {
+          goodFormations.push({
+            name: "Khôi Việt Tương Phùng (Tọa Quý Hướng Quý)",
+            desc: "Dễ gặp quý nhân nâng đỡ đúng lúc khó khăn, có duyên với vị trí tiên phong hoặc dẫn dắt."
+          });
+        }
+
+        // 3. Broken / Weakened Formations (Cách Cục Bị Phá)
+        const satStarsList = ["Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp"];
+        const satInMenh = satStarsList.filter(s => menhStars.has(s));
+        const satInTP = satStarsList.filter(s => tpStars.has(s));
+
+        if (menh.tuanTriet.length > 0) {
+          brokenFormations.push({
+            name: `Mệnh Ngộ ${menh.tuanTriet.join(" & ")}`,
+            desc: `Cung Mệnh bị ${menh.tuanTriet.join("/")} án ngữ làm giảm bớt sức mạnh ban đầu của cách cục, tiền vận thường vất vả hoặc phải tự lập sớm, sau 30 tuổi mới dần hanh thông.`
+          });
+        }
+        if (trine1.tuanTriet.length > 0 || trine2.tuanTriet.length > 0) {
+          const hitTrines = [trine1, trine2].filter(p => p.tuanTriet.length > 0).map(p => `${p.name} (${p.tuanTriet.join("/")})`);
+          brokenFormations.push({
+            name: `Tam Hợp Ngộ Tuần/Triệt tại ${hitTrines.join(", ")}`,
+            desc: "Cung cường trong tam hợp Mệnh–Tài–Quan bị Tuần/Triệt ngăn trở, làm chiết giảm độ thuần khiết của cách cục, dễ gặp rào cản giai đoạn đầu."
+          });
+        }
+        if (menh.majors.some(m => m.status === "Hãm")) {
+          const hamList = menh.majors.filter(m => m.status === "Hãm").map(m => m.name);
+          brokenFormations.push({
+            name: `Chính Tinh Thủ Mệnh Hãm Địa (${hamList.join(", ")})`,
+            desc: "Chính tinh bản cung ở vị trí hãm địa nên năng lực bộc lộ chưa trọn vẹn, cần nhờ cát tinh và Tuần/Triệt hoặc đại vận tốt để khai mở."
+          });
+        }
+        if (satInMenh.length >= 2 || satInTP.length >= 3) {
+          brokenFormations.push({
+            name: `Sát Tinh Xung Phá Cách Cục (${satInTP.join(", ")})`,
+            desc: "Tam Phương Tứ Chính hội nhiều sát tinh làm cách cục dễ biến động, nhiều áp lực cạnh tranh, cần giữ kỷ luật để tránh hao tổn."
+          });
+        }
+        if (tpStars.has("Hóa Kỵ")) {
+          const kyPalace = tamPhuongPalaces.find(p =>
+            p.majors.some(m => m.hoa.includes("Hóa Kỵ")) || p.minors.some(m => m.hoa.includes("Hóa Kỵ"))
+          );
+          brokenFormations.push({
+            name: `Tam Phương Hội Hóa Kỵ${kyPalace ? " (tại " + kyPalace.name + ")" : ""}`,
+            desc: "Hóa Kỵ chiếu về tam phương gây tâm lý hay lo nghĩ, vướng thị phi hoặc trắc trở ở lĩnh vực của cung chứa Hóa Kỵ."
+          });
+        }
+        if (menhStars.has("Địa Không") || menhStars.has("Địa Kiếp")) {
+          brokenFormations.push({
+            name: "Mệnh Phùng Không Kiếp",
+            desc: "Tư duy đột phá nhưng dễ thăng trầm bất ngờ; nếu đi kèm chính tinh miếu vượng thì bạo phát, còn gặp hãm địa dễ hao tán."
+          });
+        }
+
+        if (goodFormations.length === 0) {
+          goodFormations.push({
+            name: "Cách Cục Trung Bình / Bình Hòa",
+            desc: "Lá số không rơi vào đại cách cực đoan, vận trình lên xuống chủ yếu nương theo từng chu kỳ Đại Vận 10 năm."
+          });
+        }
+
+        return { goodFormations, brokenFormations };
+      }
+
       function calculateTuVi(baziData) {
         const { name, gender, lunar, adjSolar, adjHour, adjMinute, offsetMin, viewYear } = baziData;
         const isMale = (gender === 1);
@@ -1991,18 +2547,45 @@
         addMajor(thienPhuChi + 6, "Thất Sát");
         addMajor(thienPhuChi + 10, "Phá Quân");
 
-        function addMinor(chi, starName, type = "neutral") {
+        // category: "good" (left column) | "bad" (right column: Sát tinh & Ám tinh)
+        function addMinor(chi, starName, category = "good") {
           const idx = ((chi % 12) + 12) % 12;
-          palaces[idx].minors.push({ name: starName, type, hoa: [] });
+          palaces[idx].minors.push({ name: starName, category, hoa: [] });
         }
 
-        addMinor(4 + (effLunarMonth - 1), "Tả Phù", "good");
-        addMinor(10 - (effLunarMonth - 1), "Hữu Bật", "good");
-        addMinor(10 - hourChi, "Văn Xương", "good");
-        addMinor(4 + hourChi, "Văn Khúc", "good");
+        // 1. Lục Cát & Sát Tinh theo Tháng / Giờ
+        const taPhuPos = (4 + (effLunarMonth - 1)) % 12;
+        const huuBatPos = ((10 - (effLunarMonth - 1)) % 12 + 12) % 12;
+        const vanXuongPos = ((10 - hourChi) % 12 + 12) % 12;
+        const vanKhucPos = (4 + hourChi) % 12;
+
+        addMinor(taPhuPos, "Tả Phù", "good");
+        addMinor(huuBatPos, "Hữu Bật", "good");
+        addMinor(vanXuongPos, "Văn Xương", "good");
+        addMinor(vanKhucPos, "Văn Khúc", "good");
         addMinor(11 - hourChi, "Địa Không", "bad");
         addMinor(11 + hourChi, "Địa Kiếp", "bad");
 
+        // Tam Thai, Bát Tọa (theo Tả Hữu + ngày sinh âm)
+        addMinor(taPhuPos + (d - 1), "Tam Thai", "good");
+        addMinor(huuBatPos - (d - 1), "Bát Tọa", "good");
+
+        // Ân Quang, Thiên Quý (theo Xương Khúc + ngày sinh âm)
+        addMinor(vanXuongPos + (d - 2), "Ân Quang", "good");
+        addMinor(vanKhucPos - (d - 2), "Thiên Quý", "good");
+
+        // Thai Phụ, Phong Cáo (theo Giờ sinh)
+        addMinor(6 + hourChi, "Thai Phụ", "good");
+        addMinor(2 + hourChi, "Phong Cáo", "good");
+
+        // Thiên Hình, Thiên Riêu, Thiên Y, Thiên Giải, Địa Giải (theo Tháng sinh)
+        addMinor(9 + (effLunarMonth - 1), "Thiên Hình", "bad");
+        addMinor(1 + (effLunarMonth - 1), "Thiên Riêu", "bad");
+        addMinor(1 + (effLunarMonth - 1), "Thiên Y", "good");
+        addMinor(8 + (effLunarMonth - 1), "Thiên Giải", "good");
+        addMinor(7 + (effLunarMonth - 1), "Địa Giải", "good");
+
+        // 2. Sao theo Thiên Can Năm sinh
         const KHOI_VIET = [[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[3,5],[3,5]];
         addMinor(KHOI_VIET[lYearCan][0], "Thiên Khôi", "good");
         addMinor(KHOI_VIET[lYearCan][1], "Thiên Việt", "good");
@@ -2013,13 +2596,27 @@
         addMinor(locTonPos + 1, "Kình Dương", "bad");
         addMinor(locTonPos - 1, "Đà La", "bad");
 
+        // Thiên Quan, Thiên Phúc (Can năm)
+        const THIEN_QUAN_CHI = [7, 4, 5, 2, 3, 9, 11, 9, 10, 6];
+        const THIEN_PHUC_CHI = [9, 8, 0, 11, 3, 2, 6, 5, 6, 5];
+        addMinor(THIEN_QUAN_CHI[lYearCan], "Thiên Quan", "good");
+        addMinor(THIEN_PHUC_CHI[lYearCan], "Thiên Phúc", "good");
+
+        // Lưu Hà, Thiên Trù (Can năm)
+        const LUU_HA_CHI = [9, 10, 7, 8, 5, 6, 3, 4, 11, 2];
+        const THIEN_TRU_CHI = [5, 6, 0, 5, 6, 8, 2, 6, 9, 10];
+        addMinor(LUU_HA_CHI[lYearCan], "Lưu Hà", "bad");
+        addMinor(THIEN_TRU_CHI[lYearCan], "Thiên Trù", "good");
+
+        // 3. Vòng Bác Sĩ (12 sao)
         const BAC_SI_12 = ["Bác Sĩ", "Lực Sĩ", "Thanh Long", "Tiểu Hao", "Tướng Quân", "Tấu Thư", "Phi Liêm", "Hỷ Thần", "Bệnh Phù", "Đại Hao", "Phục Binh", "Quan Phủ"];
         for (let i = 0; i < 12; i++) {
           const pos = isForward ? (locTonPos + i) : (locTonPos - i);
-          const t = (i === 0 || i === 2 || i === 5 || i === 7) ? "good" : ((i === 3 || i === 8 || i === 9 || i === 10) ? "bad" : "neutral");
-          addMinor(pos, BAC_SI_12[i], t);
+          const cat = [3, 6, 8, 9, 10, 11].includes(i) ? "bad" : "good";
+          addMinor(pos, BAC_SI_12[i], cat);
         }
 
+        // 4. Hỏa Tinh, Linh Tinh
         let hoaStart, linhStart;
         if ([2, 6, 10].includes(lYearChi)) { hoaStart = 1; linhStart = 3; }
         else if ([8, 0, 4].includes(lYearChi)) { hoaStart = 2; linhStart = 10; }
@@ -2029,25 +2626,76 @@
         addMinor(isForward ? (hoaStart + hourChi) : (hoaStart - hourChi), "Hỏa Tinh", "bad");
         addMinor(isForward ? (linhStart - hourChi) : (linhStart + hourChi), "Linh Tinh", "bad");
 
-        const THAI_TUE_12 = ["Thái Tuế", "Thiếu Dương", "Tang Môn", "Thiếu Âm", "Quan Phù", "Tử Phù", "Tuế Phá", "Long Đức", "Bạch Hổ", "Phúc Đức", "Điếu Khách", "Trực Bệnh"];
+        // 5. Vòng Thái Tuế (12 sao)
+        const THAI_TUE_12 = ["Thái Tuế", "Thiếu Dương", "Tang Môn", "Thiếu Âm", "Quan Phù (TT)", "Tử Phù", "Tuế Phá", "Long Đức", "Bạch Hổ", "Phúc Đức", "Điếu Khách", "Trực Bệnh"];
         for (let i = 0; i < 12; i++) {
-          const t = (i === 1 || i === 3 || i === 7 || i === 9) ? "good" : ((i === 2 || i === 6 || i === 8 || i === 10) ? "bad" : "neutral");
-          addMinor(lYearChi + i, THAI_TUE_12[i], t);
+          const cat = [2, 4, 5, 6, 8, 10, 11].includes(i) ? "bad" : "good";
+          addMinor(lYearChi + i, THAI_TUE_12[i], cat);
         }
 
+        // 6. Các sao theo Địa Chi Năm sinh
         const DAO_HOA_IDX = [9, 6, 3, 0, 9, 6, 3, 0, 9, 6, 3, 0];
         const THIEN_MA_IDX = [2, 11, 8, 5, 2, 11, 8, 5, 2, 11, 8, 5];
+        const HOA_CAI_IDX = [4, 1, 10, 7, 4, 1, 10, 7, 4, 1, 10, 7];
+        const KIEP_SAT_IDX = [5, 2, 11, 8, 5, 2, 11, 8, 5, 2, 11, 8];
+        const PHA_TOAI_IDX = [5, 1, 9, 5, 1, 9, 5, 1, 9, 5, 1, 9];
+
         const hongLoanIdx = ((3 - lYearChi) % 12 + 12) % 12;
         addMinor(DAO_HOA_IDX[lYearChi], "Đào Hoa", "good");
         addMinor(hongLoanIdx, "Hồng Loan", "good");
         addMinor((hongLoanIdx + 6) % 12, "Thiên Hỷ", "good");
         addMinor(THIEN_MA_IDX[lYearChi], "Thiên Mã", "good");
+        addMinor(HOA_CAI_IDX[lYearChi], "Hoa Cái", "good");
+        addMinor(KIEP_SAT_IDX[lYearChi], "Kiếp Sát", "bad");
+        addMinor(PHA_TOAI_IDX[lYearChi], "Phá Toái", "bad");
 
+        // Long Trì, Phượng Các, Giải Thần
+        addMinor(4 + lYearChi, "Long Trì", "good");
+        const phuongCacPos = ((10 - lYearChi) % 12 + 12) % 12;
+        addMinor(phuongCacPos, "Phượng Các", "good");
+        addMinor(phuongCacPos, "Giải Thần", "good");
+
+        // Thiên Khốc, Thiên Hư
+        addMinor(((6 - lYearChi) % 12 + 12) % 12, "Thiên Khốc", "bad");
+        addMinor(6 + lYearChi, "Thiên Hư", "bad");
+
+        // Thiên Đức, Nguyệt Đức, Thiên Không
+        addMinor(9 + lYearChi, "Thiên Đức", "good");
+        addMinor(5 + lYearChi, "Nguyệt Đức", "good");
+        addMinor(lYearChi + 1, "Thiên Không", "bad");
+
+        // Cô Thần, Quả Tú
         const CO_THAN_IDX = [2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, 2];
         const QUA_TU_IDX = [10, 10, 1, 1, 1, 4, 4, 4, 7, 7, 7, 10];
         addMinor(CO_THAN_IDX[lYearChi], "Cô Thần", "bad");
         addMinor(QUA_TU_IDX[lYearChi], "Quả Tú", "bad");
 
+        // Thiên Tài, Thiên Thọ, Đẩu Quân
+        addMinor(menhChi + lYearChi, "Thiên Tài", "good");
+        addMinor(thanChi + lYearChi, "Thiên Thọ", "good");
+        addMinor(((lYearChi - (effLunarMonth - 1) + hourChi) % 12 + 12) % 12, "Đẩu Quân", "bad");
+
+        // Thiên Thương (Nô Bộc = Mệnh + 5), Thiên Sứ (Tật Ách = Mệnh + 7), Thiên La (Thìn=4), Địa Võng (Tuất=10)
+        addMinor(menhChi + 5, "Thiên Thương", "bad");
+        addMinor(menhChi + 7, "Thiên Sứ", "bad");
+        addMinor(4, "Thiên La", "bad");
+        addMinor(10, "Địa Võng", "bad");
+
+        // 7. Sao Lưu Niên (theo Năm xem hạn viewYear)
+        const vYearCan = ((viewYear - 4) % 10 + 10) % 10;
+        const vYearChi = ((viewYear - 4) % 12 + 12) % 12;
+        const vLocTon = LOC_TON_CHI[vYearCan];
+        addMinor(vYearChi, "L.Thái Tuế", "bad");
+        addMinor(vLocTon, "L.Lộc Tồn", "good");
+        addMinor(vLocTon + 1, "L.Kình Dương", "bad");
+        addMinor(vLocTon - 1, "L.Đà La", "bad");
+        addMinor(THIEN_MA_IDX[vYearChi], "L.Thiên Mã", "good");
+        addMinor(vYearChi + 2, "L.Tang Môn", "bad");
+        addMinor(vYearChi + 8, "L.Bạch Hổ", "bad");
+        addMinor(((6 - vYearChi) % 12 + 12) % 12, "L.Thiên Khốc", "bad");
+        addMinor(6 + vYearChi, "L.Thiên Hư", "bad");
+
+        // 8. Vòng Tràng Sinh
         const CUC_TS_START = { 2: 8, 5: 8, 3: 11, 4: 5, 6: 2 };
         const tsStart = CUC_TS_START[cucNum];
         for (let i = 0; i < 12; i++) {
@@ -2055,6 +2703,7 @@
           palaces[pos].trangSinh = TRUONG_SINH_NAMES[i];
         }
 
+        // 9. Tứ Hóa Năm Sinh
         const yearHoaStars = TU_HOA_BY_CAN[lYearCan];
         const HOA_LABELS = ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"];
         const starLocationMap = {};
@@ -2068,10 +2717,14 @@
           p.minors.forEach(s => {
             starLocationMap[s.name] = cIdx;
             const hIdx = yearHoaStars.indexOf(s.name);
-            if (hIdx !== -1) s.hoa.push(HOA_LABELS[hIdx]);
+            if (hIdx !== -1) {
+              s.hoa.push(HOA_LABELS[hIdx]);
+              if (hIdx === 3) s.category = "bad";
+            }
           });
         });
 
+        // 10. Tuần & Triệt
         const tuanStart = ((lYearChi - lYearCan) % 12 + 12) % 12;
         palaces[(tuanStart + 10) % 12].tuanTriet.push("Tuần");
         palaces[(tuanStart + 11) % 12].tuanTriet.push("Tuần");
@@ -2081,6 +2734,7 @@
         palaces[triet1].tuanTriet.push("Triệt");
         palaces[triet2].tuanTriet.push("Triệt");
 
+        // 11. Tiểu Hạn
         let thStart;
         if ([2, 6, 10].includes(lYearChi)) thStart = 4;
         else if ([8, 0, 4].includes(lYearChi)) thStart = 10;
@@ -2100,14 +2754,14 @@
         palaces.forEach(p => {
           const stars = TU_HOA_BY_CAN[p.canIdx];
           p.phiTinh = [
-            { type: "Lộc", star: stars[0], targetChi: starLocationMap[stars[0]] ?? p.chiIdx },
-            { type: "Quyền", star: stars[1], targetChi: starLocationMap[stars[1]] ?? p.chiIdx },
-            { type: "Khoa", star: stars[2], targetChi: starLocationMap[stars[2]] ?? p.chiIdx },
-            { type: "Kỵ", star: stars[3], targetChi: starLocationMap[stars[3]] ?? p.chiIdx }
+            { type: "Lộc", fullType: "Phi Hóa Lộc", star: stars[0], targetChi: starLocationMap[stars[0]] ?? p.chiIdx },
+            { type: "Quyền", fullType: "Phi Hóa Quyền", star: stars[1], targetChi: starLocationMap[stars[1]] ?? p.chiIdx },
+            { type: "Khoa", fullType: "Phi Hóa Khoa", star: stars[2], targetChi: starLocationMap[stars[2]] ?? p.chiIdx },
+            { type: "Kỵ", fullType: "Phi Hóa Kỵ", star: stars[3], targetChi: starLocationMap[stars[3]] ?? p.chiIdx }
           ];
         });
 
-        return {
+        const tvObj = {
           name: name || "Đương số",
           genderText: isMale ? "Nam" : "Nữ",
           thuanNghich,
@@ -2126,28 +2780,40 @@
           viewYear,
           palaces
         };
+
+        tvObj.formations = detectTuViFormations(tvObj);
+        return tvObj;
       }
 
       /* ========================================================================
-         4. UNIFIED APP STATE & UI BINDINGS
+         4. UNIFIED APP STATE & ISOLATED PER-METHOD KINH DỊCH STORAGE
          ======================================================================== */
       const appState = {
         activeTab: "kd", // "kd" | "btv"
-        // Kinh Dịch
-        lines: [],
-        castTime: null,
-        kdMode: "beginner",
-        lastCoins: [3, 3, 2],
+        activeKdMethod: "luchao", // "luchao" | "maihoa" | "chudich" | "tieuthi"
+        mhSubMode: "time", // "time" | "num"
+        kdMode: "beginner", // "beginner" | "pro"
         questionExpandedMobile: false,
-        kdAiInterpreted: false,
+        // Isolated storage per Kinh Dịch method so switching never overlaps!
+        kdByMethod: {
+          luchao:  { lines: [], castTime: null, lastCoins: [3, 3, 2], aiInterpreted: false, aiHtml: "", aiStatus: "" },
+          maihoa:  { lines: [], castTime: null, mhMeta: null, aiInterpreted: false, aiHtml: "", aiStatus: "" },
+          chudich: { lines: [], castTime: null, lastCoins: [3, 3, 2], aiInterpreted: false, aiHtml: "", aiStatus: "" },
+          tieuthi: { lines: [], castTime: null, lastCoins: [3, 3, 2], aiInterpreted: false, aiHtml: "", aiStatus: "" }
+        },
         // Bát Tự & Tử Vi
         gender: 1,
         calType: "solar",
         baziResult: null,
         tuviResult: null,
         selectedChi: 0,
-        tuviMode: "tamphuong"
+        tuviMode: "tamphuong",
+        activePhiArrowIdx: null
       };
+
+      function getCurKdState() {
+        return appState.kdByMethod[appState.activeKdMethod];
+      }
 
       const questionInput = document.getElementById("question-input");
       const questionEditorWrap = document.getElementById("question-editor-wrap");
@@ -2161,14 +2827,23 @@
         t.textContent = msg;
         t.classList.remove("hidden");
         clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+        window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
       }
 
-      // Main Tabs Switching
+      /* ========================================================================
+         5. TOP NAVIGATION & KINH DỊCH 4-METHOD SWITCHER
+         ======================================================================== */
       const tabBtnKd = document.getElementById("tab-btn-kd");
       const tabBtnBtv = document.getElementById("tab-btn-btv");
       const panelKd = document.getElementById("panel-kd");
       const panelBtv = document.getElementById("panel-btv");
+      const kdMethodMenu = document.getElementById("kd-method-menu");
+      const kdTabChevron = document.getElementById("kd-tab-chevron");
+
+      function closeKdDropdown() {
+        kdMethodMenu.classList.add("hidden");
+        kdTabChevron.classList.remove("rotate-180");
+      }
 
       function switchMainTab(tab) {
         appState.activeTab = tab;
@@ -2180,6 +2855,7 @@
           tabBtnBtv.classList.remove("main-tab-active");
           tabBtnBtv.classList.add("text-[#6b5e52]", "hover:bg-[#faf3e6]");
         } else {
+          closeKdDropdown();
           panelKd.classList.add("hidden");
           panelBtv.classList.remove("hidden");
           tabBtnBtv.classList.add("main-tab-active");
@@ -2191,11 +2867,129 @@
           }
         }
       }
-      tabBtnKd.addEventListener("click", () => switchMainTab("kd"));
+
+      tabBtnKd.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (appState.activeTab !== "kd") {
+          switchMainTab("kd");
+        }
+        const isHidden = kdMethodMenu.classList.contains("hidden");
+        if (isHidden) {
+          kdMethodMenu.classList.remove("hidden");
+          kdTabChevron.classList.add("rotate-180");
+        } else {
+          closeKdDropdown();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!document.getElementById("kd-method-dropdown-wrap").contains(e.target)) {
+          closeKdDropdown();
+        }
+      });
+
       tabBtnBtv.addEventListener("click", () => switchMainTab("btv"));
 
+      function renderKdMethodGuide() {
+        const info = KD_METHOD_INFO[appState.activeKdMethod];
+        document.getElementById("kd-tab-label").textContent = info.shortTitle;
+        document.getElementById("kd-guide-title").textContent = info.fullTitle;
+        document.getElementById("label-export-kd").textContent = info.exportLabel;
+
+        document.getElementById("kd-guide-content").innerHTML = `
+          <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-lg p-2.5">
+            <div class="font-bold text-[#a62b21] mb-1">⚙ Cơ chế lập &amp; luận quẻ</div>
+            <p>${info.mechanism}</p>
+          </div>
+          <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-lg p-2.5">
+            <div class="font-bold text-[#2c5e4f] mb-1">★ Điểm mạnh &amp; Trường hợp dùng</div>
+            <p>${info.strengths}</p>
+          </div>
+          <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-lg p-2.5">
+            <div class="font-bold text-[#b45309] mb-1">🧭 Cách thao tác</div>
+            <p>${info.howto}</p>
+          </div>
+        `;
+
+        // Toggle casting UI between coin-based methods and Mai Hoa
+        const coinBox = document.getElementById("kd-coin-controls");
+        const mhBox = document.getElementById("kd-maihoa-controls");
+        const depthToggle = document.getElementById("kd-depth-toggle");
+        if (info.castMode === "maihoa") {
+          coinBox.classList.add("hidden");
+          mhBox.classList.remove("hidden");
+          depthToggle.classList.add("opacity-40", "pointer-events-none");
+        } else {
+          coinBox.classList.remove("hidden");
+          mhBox.classList.add("hidden");
+          depthToggle.classList.remove("opacity-40", "pointer-events-none");
+        }
+
+        // Update dropdown active styling
+        document.querySelectorAll(".kd-method-opt").forEach(btn => {
+          const isSel = btn.dataset.kdMethod === appState.activeKdMethod;
+          const check = btn.querySelector(".kd-opt-check");
+          if (isSel) {
+            btn.classList.add("bg-[#a62b21]/10", "text-[#a62b21]", "font-bold");
+            btn.classList.remove("hover:bg-[#faf3e6]", "text-[#231f20]", "font-semibold");
+            if (check) check.classList.remove("hidden");
+          } else {
+            btn.classList.remove("bg-[#a62b21]/10", "text-[#a62b21]", "font-bold");
+            btn.classList.add("hover:bg-[#faf3e6]", "text-[#231f20]", "font-semibold");
+            if (check) check.classList.add("hidden");
+          }
+        });
+      }
+
+      function switchKdMethod(methodKey) {
+        if (!KD_METHOD_INFO[methodKey]) return;
+        if (typeof window._stopKdTts === "function") window._stopKdTts();
+        appState.activeKdMethod = methodKey;
+        closeKdDropdown();
+        renderKdMethodGuide();
+
+        const st = getCurKdState();
+        if (KD_METHOD_INFO[methodKey].castMode === "coins") {
+          renderCoins(st.lastCoins || [3, 3, 2], false);
+          document.getElementById("last-toss-status").textContent =
+            st.lines.length === 6
+              ? `Đã lập xong quẻ ${KD_METHOD_INFO[methodKey].fullTitle}. Xem kết quả bên dưới.`
+              : "Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.";
+        }
+        renderLiveDiagram();
+        renderResults(false);
+        restoreKdAiViewForMethod(st);
+        updateExportStatuses();
+        refreshPreviewIfOpen();
+      }
+
+      document.querySelectorAll(".kd-method-opt").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          switchKdMethod(btn.dataset.kdMethod);
+        });
+      });
+
+      // Mai Hoa sub-mode switcher
+      document.querySelectorAll(".mh-sub-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          appState.mhSubMode = btn.dataset.mhSub;
+          document.querySelectorAll(".mh-sub-btn").forEach(b => {
+            if (b.dataset.mhSub === appState.mhSubMode) {
+              b.classList.add("bg-[#a62b21]", "text-white", "font-bold");
+              b.classList.remove("text-[#6b5e52]", "font-semibold");
+            } else {
+              b.classList.remove("bg-[#a62b21]", "text-white", "font-bold");
+              b.classList.add("text-[#6b5e52]", "font-semibold");
+            }
+          });
+          document.getElementById("mh-time-panel").classList.toggle("hidden", appState.mhSubMode !== "time");
+          document.getElementById("mh-num-panel").classList.toggle("hidden", appState.mhSubMode !== "num");
+        });
+      });
+
       /* ========================================================================
-         5. KINH DỊCH UI & RENDERING
+         6. KINH DỊCH CASTING, MAI HOA MATH & RENDERING
          ======================================================================== */
       function syncQuestionUI() {
         const val = questionInput.value.trim();
@@ -2294,10 +3088,11 @@
       }
 
       function renderLiveDiagram() {
+        const st = getCurKdState();
         const container = document.getElementById("live-diagram");
         let html = "";
         for (let i = 5; i >= 0; i--) {
-          const val = appState.lines[i];
+          const val = st.lines[i];
           const num = i + 1;
           if (val === undefined) {
             html += `
@@ -2325,14 +3120,14 @@
         }
         container.innerHTML = html;
 
-        const count = appState.lines.length;
+        const count = st.lines.length;
         document.getElementById("cast-progress").textContent = `Đã gieo: ${count} / 6 hào`;
         const btnOne = document.getElementById("btn-cast-one");
         const btnAll = document.getElementById("btn-cast-all");
         if (count >= 6) {
           btnOne.disabled = true;
           btnAll.disabled = true;
-          btnOne.textContent = "Đã gieo đủ 6 hào";
+          btnOne.textContent = "Đã lập đủ 6 hào";
         } else {
           btnOne.disabled = false;
           btnAll.disabled = false;
@@ -2369,7 +3164,7 @@
             isYing: !palaceOverride && pal.ying === i + 1
           });
         }
-        return { code, info, pal, lowerTri, upperTri, lines };
+        return { code, info, pal, lowerTri, upperTri, lines, bits };
       }
 
       function computeHiddenLines(mainHex) {
@@ -2393,14 +3188,85 @@
         return hidden;
       }
 
-      function renderHexTable(targetId, hex, hiddenLines = [], isPro = true) {
+      function computeMaiHoaAnalysis(mainHex, movingLineIdx) {
+        // movingLineIdx is 1..6. If 1..3 -> Lower is Dụng, Upper is Thể. If 4..6 -> Upper is Dụng, Lower is Thể.
+        const isLowerMoving = movingLineIdx <= 3;
+        const theTri = isLowerMoving ? mainHex.upperTri : mainHex.lowerTri;
+        const dungTri = isLowerMoving ? mainHex.lowerTri : mainHex.upperTri;
+        const theInfo = TRIGRAMS[theTri];
+        const dungInfo = TRIGRAMS[dungTri];
+
+        // Hỗ Quái: Lower = bits[1], bits[2], bits[3]; Upper = bits[2], bits[3], bits[4]
+        const b = mainHex.bits;
+        const hoLowerTri = b[1] | (b[2] << 1) | (b[3] << 2);
+        const hoUpperTri = b[2] | (b[3] << 1) | (b[4] << 2);
+        const hoCode = (hoUpperTri << 3) | hoLowerTri;
+        const hoHex = HEX_DATA[hoCode] || { name: `Quẻ #${hoCode}`, desc: "" };
+
+        // Biến Quái Dụng Quái
+        const changedDungTri = flipBit(dungTri, (movingLineIdx - 1) % 3);
+        const changedDungInfo = TRIGRAMS[changedDungTri];
+
+        function relTheDung(tEl, dEl) {
+          if (tEl === dEl) return `Tỷ hòa (${tEl} - ${dEl}) — Thuận lợi, đồng điệu`;
+          if (ELEM_GEN[dEl] === tEl) return `Dụng sinh Thể (${dEl} sinh ${tEl}) — Đại cát, được lợi không tốn sức`;
+          if (ELEM_CTRL[tEl] === dEl) return `Thể khắc Dụng (${tEl} khắc ${dEl}) — Cát, chủ động nắm bắt được việc`;
+          if (ELEM_GEN[tEl] === dEl) return `Thể sinh Dụng (${tEl} sinh ${dEl}) — Hao tiết, mình phải bỏ công sức/tiền bạc`;
+          return `Dụng khắc Thể (${dEl} khắc ${tEl}) — Hung / Trở ngại, áp lực từ bên ngoài`;
+        }
+
+        return {
+          movingLineIdx,
+          thePos: isLowerMoving ? "Thượng quái" : "Hạ quái",
+          dungPos: isLowerMoving ? "Hạ quái" : "Thượng quái",
+          theInfo,
+          dungInfo,
+          changedDungInfo,
+          hoHex,
+          hoLowerInfo: TRIGRAMS[hoLowerTri],
+          hoUpperInfo: TRIGRAMS[hoUpperTri],
+          relMain: relTheDung(theInfo.elem, dungInfo.elem),
+          relChanged: relTheDung(theInfo.elem, changedDungInfo.elem)
+        };
+      }
+
+      function renderHexTable(targetId, hex, hiddenLines = [], showNapGiap = true, isPro = true, mhAnalysis = null) {
         const rows = [...hex.lines].reverse().map(l => {
-          const hid = hiddenLines.find(h => h.lineIdx === l.idx);
-          const tag = l.isShi ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-[#a62b21] text-white">THẾ</span>'
-                    : l.isYing ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-[#2c5e4f] text-white">ỨNG</span>'
-                    : "";
-          const xkTag = l.isXK ? '<span class="ml-1 text-[10px] font-bold text-[#b8860b]" title="Tuần Không">空</span>' : "";
+          const hid = showNapGiap ? hiddenLines.find(h => h.lineIdx === l.idx) : null;
+          let posTag = "";
+          if (showNapGiap) {
+            posTag = l.isShi ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-[#a62b21] text-white">THẾ</span>'
+                   : l.isYing ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-[#2c5e4f] text-white">ỨNG</span>'
+                   : "";
+          } else if (mhAnalysis) {
+            const isUpper = l.idx >= 4;
+            const isThe = (isUpper && mhAnalysis.thePos === "Thượng quái") || (!isUpper && mhAnalysis.thePos === "Hạ quái");
+            posTag = isThe
+              ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-[#2c5e4f] text-white">THỂ</span>'
+              : '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-[#b45309] text-white">DỤNG</span>';
+          } else {
+            posTag = `<span class="text-[11px] text-[#6b5e52]">Hào ${l.idx}</span>`;
+          }
+
+          const xkTag = (showNapGiap && l.isXK) ? '<span class="ml-1 text-[10px] font-bold text-[#b8860b]" title="Tuần Không">空</span>' : "";
           const movTag = l.moving ? `<span class="ml-1 text-[10px] font-bold text-[#a62b21]">${l.val === 9 ? "O" : "X"}</span>` : "";
+
+          if (!showNapGiap) {
+            return `
+              <tr class="border-b border-[#efe6d5] last:border-0 ${l.moving ? "bg-[#a62b21]/5" : ""}">
+                <td class="py-2 pr-2 text-xs font-semibold text-[#231f20] whitespace-nowrap">Hào ${l.idx} (${l.yang ? "Dương" : "Âm"})</td>
+                <td class="py-2 pr-2 text-center whitespace-nowrap">${posTag}</td>
+                <td class="py-2 w-28 sm:w-36">
+                  <div class="flex items-center gap-1.5">
+                    <div class="flex-1">
+                      ${l.yang ? '<div class="yao-solid"></div>' : '<div class="yao-broken"><span></span><span></span></div>'}
+                    </div>
+                    ${movTag}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }
 
           return `
             <tr class="border-b border-[#efe6d5] last:border-0 ${l.moving ? "bg-[#a62b21]/5" : ""}">
@@ -2410,7 +3276,7 @@
                 ${hid ? `<div class="text-[10px] font-normal text-[#b8860b]">Phục: ${hid.kin} (${hid.branch})</div>` : ""}
               </td>
               <td class="py-2 pr-2 text-xs text-[#231f20] whitespace-nowrap">${l.branch} (${l.elem})${xkTag}</td>
-              <td class="py-2 pr-2 text-center whitespace-nowrap">${tag}</td>
+              <td class="py-2 pr-2 text-center whitespace-nowrap">${posTag}</td>
               <td class="py-2 w-24 sm:w-28">
                 <div class="flex items-center gap-1.5">
                   <div class="flex-1">
@@ -2422,6 +3288,22 @@
             </tr>
           `;
         }).join("");
+
+        if (!showNapGiap) {
+          document.getElementById(targetId).innerHTML = `
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#e5dac7] text-[11px] text-[#6b5e52] uppercase">
+                  <th class="pb-1.5 pr-2 font-medium">Vị trí hào</th>
+                  <th class="pb-1.5 pr-2 text-center font-medium">${mhAnalysis ? "Thể / Dụng" : "Thứ tự"}</th>
+                  <th class="pb-1.5 font-medium">Âm Dương</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          `;
+          return;
+        }
 
         document.getElementById(targetId).innerHTML = `
           <table class="w-full text-left border-collapse">
@@ -2440,57 +3322,96 @@
       }
 
       function renderResults(shouldScroll = true) {
-        if (appState.lines.length < 6) {
+        const st = getCurKdState();
+        const method = appState.activeKdMethod;
+        if (st.lines.length < 6) {
           document.getElementById("results-section").classList.add("hidden");
           refreshPreviewIfOpen();
           return;
         }
-        const cal = getCalendarInfo(appState.castTime || new Date());
-        const mainHex = buildHexagramDetails(appState.lines, cal);
+        const cal = getCalendarInfo(st.castTime || new Date());
+        const mainHex = buildHexagramDetails(st.lines, cal);
         const hiddenLines = computeHiddenLines(mainHex);
         const isPro = appState.kdMode === "pro";
 
-        const hasMoving = appState.lines.some(v => v === 6 || v === 9);
-        const changedVals = appState.lines.map(v => v === 9 ? 8 : v === 6 ? 7 : v);
+        const hasMoving = st.lines.some(v => v === 6 || v === 9);
+        const changedVals = st.lines.map(v => v === 9 ? 8 : v === 6 ? 7 : v);
         const changedHex = hasMoving ? buildHexagramDetails(changedVals, cal, mainHex.pal) : null;
 
-        document.getElementById("res-palace").textContent = `Cung ${mainHex.pal.palaceName} (${mainHex.pal.palaceElem} · ${mainHex.pal.rank})`;
-        document.getElementById("res-shi-ying").textContent = `Hào Thế: ${mainHex.pal.shi} · Hào Ứng: ${mainHex.pal.ying}`;
+        const isLucHao = (method === "luchao");
+        const isMaiHoa = (method === "maihoa");
+        const movingLineIdx = st.lines.findIndex(v => v === 6 || v === 9) + 1;
+        const mhAnalysis = (isMaiHoa && movingLineIdx > 0) ? computeMaiHoaAnalysis(mainHex, movingLineIdx) : null;
+
         document.getElementById("res-time-main").textContent = `Ngày ${cal.dayGZ} · Tháng ${cal.monthGZ}`;
         document.getElementById("res-time-sub").textContent = `Năm ${cal.yearGZ} · Giờ ${cal.hourGZ} · Tiết ${cal.jieqi}`;
-        document.getElementById("res-xunkong").textContent = `Tuần Không: ${cal.xunkong.join(", ")}`;
-        document.getElementById("res-phuctang").textContent = hiddenLines.length
-          ? `Phục Tàng: ${hiddenLines.map(h => `${h.kin} (${h.branch}) dưới Hào ${h.lineIdx}`).join("; ")}`
-          : "Đủ Lục Thân (Không có Phục Tàng)";
+
+        if (isMaiHoa && mhAnalysis) {
+          document.getElementById("res-card1-title").textContent = "Thể Quái & Dụng Quái";
+          document.getElementById("res-palace").textContent = `Thể: ${mhAnalysis.theInfo.name} (${mhAnalysis.theInfo.elem}) · Dụng: ${mhAnalysis.dungInfo.name} (${mhAnalysis.dungInfo.elem})`;
+          document.getElementById("res-shi-ying").textContent = `Hào động: Hào ${mhAnalysis.movingLineIdx} · Quẻ Hỗ: ${mhAnalysis.hoHex.name}`;
+
+          document.getElementById("res-card3-title").textContent = "Sinh Khắc Thể – Dụng";
+          document.getElementById("res-xunkong").textContent = mhAnalysis.relMain.split("—")[0].trim();
+          document.getElementById("res-phuctang").textContent = `Biến cục: ${mhAnalysis.relChanged.split("—")[0].trim()}`;
+        } else if (isLucHao) {
+          document.getElementById("res-card1-title").textContent = "Cung & Ngũ Hành";
+          document.getElementById("res-palace").textContent = `Cung ${mainHex.pal.palaceName} (${mainHex.pal.palaceElem} · ${mainHex.pal.rank})`;
+          document.getElementById("res-shi-ying").textContent = `Hào Thế: ${mainHex.pal.shi} · Hào Ứng: ${mainHex.pal.ying}`;
+
+          document.getElementById("res-card3-title").textContent = "Tuần Không & Phục Tàng";
+          document.getElementById("res-xunkong").textContent = `Tuần Không: ${cal.xunkong.join(", ")}`;
+          document.getElementById("res-phuctang").textContent = hiddenLines.length
+            ? `Phục Tàng: ${hiddenLines.map(h => `${h.kin} (${h.branch}) dưới Hào ${h.lineIdx}`).join("; ")}`
+            : "Đủ Lục Thân (Không có Phục Tàng)";
+        } else {
+          document.getElementById("res-card1-title").textContent = "Bát Quái Nội Ngoại";
+          document.getElementById("res-palace").textContent = `${TRIGRAMS[mainHex.upperTri].nature} (${TRIGRAMS[mainHex.upperTri].name}) trên ${TRIGRAMS[mainHex.lowerTri].nature} (${TRIGRAMS[mainHex.lowerTri].name})`;
+          document.getElementById("res-shi-ying").textContent = `Cung ${mainHex.pal.palaceName} (${mainHex.pal.palaceElem})`;
+
+          const movNums = mainHex.lines.filter(l => l.moving).map(l => `Hào ${l.idx}`);
+          document.getElementById("res-card3-title").textContent = "Trọng Tâm Kinh Văn";
+          document.getElementById("res-xunkong").textContent = movNums.length ? `Động tại: ${movNums.join(", ")}` : "Quẻ Tĩnh (Đọc Thoán Từ)";
+          document.getElementById("res-phuctang").textContent = changedHex ? `Chuyển sang: ${changedHex.info.name}` : "Giữ nguyên quẻ gốc";
+        }
 
         document.getElementById("main-hex-name").textContent = mainHex.info.name;
-        document.getElementById("main-hex-trigrams").textContent = `Thượng ${TRIGRAMS[mainHex.upperTri].name} / Hạ ${TRIGRAMS[mainHex.lowerTri].name}`;
-        renderHexTable("main-hex-table", mainHex, hiddenLines, isPro);
+        document.getElementById("main-hex-trigrams").textContent = `Thượng ${TRIGRAMS[mainHex.upperTri].name} (${TRIGRAMS[mainHex.upperTri].elem}) / Hạ ${TRIGRAMS[mainHex.lowerTri].name} (${TRIGRAMS[mainHex.lowerTri].elem})`;
+        renderHexTable("main-hex-table", mainHex, hiddenLines, isLucHao, isPro, mhAnalysis);
         document.getElementById("main-hex-meaning").textContent = mainHex.info.desc;
 
         if (changedHex) {
           document.getElementById("changed-hex-name").textContent = changedHex.info.name;
           document.getElementById("changed-hex-trigrams").textContent = `Thượng ${TRIGRAMS[changedHex.upperTri].name} / Hạ ${TRIGRAMS[changedHex.lowerTri].name}`;
-          renderHexTable("changed-hex-table", changedHex, [], isPro);
+          renderHexTable("changed-hex-table", changedHex, [], isLucHao, isPro, mhAnalysis);
           document.getElementById("changed-hex-meaning").textContent = changedHex.info.desc;
         } else {
           document.getElementById("changed-hex-name").textContent = "Quẻ Tĩnh (Không biến)";
           document.getElementById("changed-hex-trigrams").textContent = "Không có hào động";
-          document.getElementById("changed-hex-table").innerHTML = '<p class="text-xs text-[#6b5e52] py-6 text-center bg-[#faf6ee] rounded-xl border border-dashed border-[#e5dac7]">Cả 6 hào đều tĩnh (7 hoặc 8), luận tập trung trực tiếp vào Quẻ Chủ và Hào Thế/Ứng.</p>';
+          document.getElementById("changed-hex-table").innerHTML = '<p class="text-xs text-[#6b5e52] py-6 text-center bg-[#faf6ee] rounded-xl border border-dashed border-[#e5dac7]">Cả 6 hào đều tĩnh, luận tập trung trực tiếp vào Quẻ Chủ.</p>';
           document.getElementById("changed-hex-meaning").textContent = "Sự việc có xu hướng giữ nguyên trạng thái hiện tại, ít biến động đột ngột.";
         }
 
         const movingList = mainHex.lines.filter(l => l.moving);
-        const shiLine = mainHex.lines.find(l => l.isShi);
-        const yingLine = mainHex.lines.find(l => l.isYing);
         const notes = [];
-        notes.push(`<p>• <strong>Bản thân (Hào Thế ${shiLine.idx}):</strong> ${shiLine.kin} ${shiLine.branch} (${shiLine.elem})${shiLine.isXK ? " — đang gặp <em>Tuần Không</em> (cần chờ qua tuần hoặc có lực xung mới phát huy)" : ""}.</p>`);
-        notes.push(`<p>• <strong>Đối phương / Mục tiêu (Hào Ứng ${yingLine.idx}):</strong> ${yingLine.kin} ${yingLine.branch} (${yingLine.elem})${yingLine.isXK ? " — đang gặp <em>Tuần Không</em>" : ""}.</p>`);
-        if (movingList.length) {
-          const biName = changedHex ? changedHex.info.name : mainHex.info.name;
-          notes.push(`<p>• <strong>Điểm chuyển biến (${movingList.length} hào động):</strong> ${movingList.map(m => `Hào ${m.idx} (${m.kin} ${m.branch})`).join(", ")} — trọng tâm báo hiệu chuyển dịch từ <em>${mainHex.info.name}</em> sang <em>${biName}</em>.</p>`);
+        if (isMaiHoa && mhAnalysis) {
+          notes.push(`<p>• <strong>Giai đoạn mở đầu (Quẻ Chủ — ${mainHex.info.name}):</strong> ${mhAnalysis.relMain}.</p>`);
+          notes.push(`<p>• <strong>Diễn biến giữa chừng (Quẻ Hỗ — ${mhAnalysis.hoHex.name}):</strong> Thượng hỗ ${mhAnalysis.hoUpperInfo.name} (${mhAnalysis.hoUpperInfo.elem}), Hạ hỗ ${mhAnalysis.hoLowerInfo.name} (${mhAnalysis.hoLowerInfo.elem}).</p>`);
+          notes.push(`<p>• <strong>Kết cục tương lai (Quẻ Biến — ${changedHex ? changedHex.info.name : mainHex.info.name}):</strong> ${mhAnalysis.relChanged}.</p>`);
+        } else if (isLucHao) {
+          const shiLine = mainHex.lines.find(l => l.isShi);
+          const yingLine = mainHex.lines.find(l => l.isYing);
+          notes.push(`<p>• <strong>Bản thân (Hào Thế ${shiLine.idx}):</strong> ${shiLine.kin} ${shiLine.branch} (${shiLine.elem})${shiLine.isXK ? " — đang gặp <em>Tuần Không</em>" : ""}.</p>`);
+          notes.push(`<p>• <strong>Đối phương / Mục tiêu (Hào Ứng ${yingLine.idx}):</strong> ${yingLine.kin} ${yingLine.branch} (${yingLine.elem})${yingLine.isXK ? " — đang gặp <em>Tuần Không</em>" : ""}.</p>`);
+          if (movingList.length) {
+            const biName = changedHex ? changedHex.info.name : mainHex.info.name;
+            notes.push(`<p>• <strong>Điểm chuyển biến (${movingList.length} hào động):</strong> ${movingList.map(m => `Hào ${m.idx} (${m.kin} ${m.branch})`).join(", ")} → chuyển dịch sang <em>${biName}</em>.</p>`);
+          } else {
+            notes.push("<p>• <strong>Trạng thái quẻ:</strong> Quẻ Tĩnh (không có hào động), cục diện tương đối ổn định.</p>");
+          }
         } else {
-          notes.push("<p>• <strong>Trạng thái quẻ:</strong> Quẻ Tĩnh (không có hào động), cục diện tương đối ổn định, ít biến cố bất ngờ.</p>");
+          notes.push(`<p>• <strong>Cặp quẻ Dịch:</strong> Từ <em>${mainHex.info.name}</em> chuyển hóa sang <em>${changedHex ? changedHex.info.name : mainHex.info.name}</em>.</p>`);
+          notes.push(`<p>• <strong>Hào động cần xét:</strong> ${movingList.length ? movingList.map(m => `Hào ${m.idx} (${m.val === 9 ? "Cửu" : "Lục"})`).join(", ") : "Không có hào động — đọc trực tiếp Thoán Từ & Đại Tượng của Quẻ Chủ"}.</p>`);
         }
         document.getElementById("quick-notes").innerHTML = notes.join("");
 
@@ -2502,69 +3423,164 @@
         }
       }
 
-      function resetKdAiState() {
-        appState.kdAiInterpreted = false;
-        if (typeof window._stopKdTts === "function") window._stopKdTts();
+      function restoreKdAiViewForMethod(st) {
         const btn = document.getElementById("btn-kd-ai-run");
-        if (btn) {
+        const statusEl = document.getElementById("kd-ai-status");
+        const bar = document.getElementById("kd-tts-bar");
+        const outputEl = document.getElementById("kd-ai-output");
+
+        if (st.aiInterpreted && st.aiHtml) {
+          btn.disabled = true;
+          btn.textContent = "Đã luận quẻ này (Bấm Lập quẻ mới để luận tiếp)";
+          statusEl.className = "text-xs font-medium text-[#2c5e4f] bg-[#eef6f2] border border-[#cde0d6] rounded-xl px-3.5 py-2.5";
+          statusEl.textContent = st.aiStatus || "Hoàn tất luận giải trung lập.";
+          statusEl.classList.remove("hidden");
+          if (typeof window._renderAiHtmlForMethod === "function") {
+            window._renderAiHtmlForMethod(st.aiRawText || "");
+          }
+          outputEl.classList.remove("hidden");
+        } else {
           btn.disabled = false;
           btn.textContent = "✨ AI Luận Quẻ Này";
-        }
-        const st = document.getElementById("kd-ai-status");
-        const bar = document.getElementById("kd-tts-bar");
-        const out = document.getElementById("kd-ai-output");
-        if (st) st.classList.add("hidden");
-        if (bar) bar.classList.add("hidden");
-        if (out) {
-          out.classList.add("hidden");
-          out.innerHTML = "";
+          statusEl.classList.add("hidden");
+          bar.classList.add("hidden");
+          outputEl.classList.add("hidden");
+          outputEl.innerHTML = "";
         }
       }
 
-      function resetBoardOnly() {
-        appState.lines = [];
-        appState.castTime = null;
-        resetKdAiState();
-        renderCoins([3, 3, 2], false);
-        document.getElementById("last-toss-status").textContent = "Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.";
+      function resetCurrentKdMethodState() {
+        const method = appState.activeKdMethod;
+        if (typeof window._stopKdTts === "function") window._stopKdTts();
+        appState.kdByMethod[method] = {
+          lines: [],
+          castTime: null,
+          lastCoins: [3, 3, 2],
+          mhMeta: null,
+          aiInterpreted: false,
+          aiHtml: "",
+          aiRawText: "",
+          aiStatus: ""
+        };
+        const st = getCurKdState();
+        restoreKdAiViewForMethod(st);
+        if (KD_METHOD_INFO[method].castMode === "coins") {
+          renderCoins([3, 3, 2], false);
+          document.getElementById("last-toss-status").textContent = "Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.";
+        }
         renderLiveDiagram();
         renderResults(false);
       }
 
       document.getElementById("btn-cast-one").addEventListener("click", (e) => {
-        if (appState.lines.length >= 6) return;
+        const st = getCurKdState();
+        if (st.lines.length >= 6) return;
         if (appState.questionExpandedMobile) setMobileQuestionExpanded(false, false);
-        if (appState.lines.length === 0) appState.castTime = new Date();
+        if (st.lines.length === 0) st.castTime = new Date();
         const coins = tossThreeCoins(e);
         const sum = coins.reduce((a, b) => a + b, 0);
-        appState.lastCoins = coins;
-        appState.lines.push(sum);
+        st.lastCoins = coins;
+        st.lines.push(sum);
         renderCoins(coins, true);
         const lbl = lineLabel(sum);
-        document.getElementById("last-toss-status").innerHTML = `Hào ${appState.lines.length}: Tổng <strong>${sum}</strong> điểm — <span class="${lbl.yang ? "text-[#a62b21]" : "text-[#231f20]"}">${lbl.text}</span>`;
+        document.getElementById("last-toss-status").innerHTML = `Hào ${st.lines.length}: Tổng <strong>${sum}</strong> điểm — <span class="${lbl.yang ? "text-[#a62b21]" : "text-[#231f20]"}">${lbl.text}</span>`;
         renderLiveDiagram();
-        if (appState.lines.length === 6) renderResults(true);
+        if (st.lines.length === 6) renderResults(true);
       });
 
       document.getElementById("btn-cast-all").addEventListener("click", (e) => {
-        if (appState.lines.length >= 6) return;
+        const st = getCurKdState();
+        if (st.lines.length >= 6) return;
         if (appState.questionExpandedMobile) setMobileQuestionExpanded(false, false);
-        if (appState.lines.length === 0) appState.castTime = new Date();
-        let lastCoins = appState.lastCoins;
-        while (appState.lines.length < 6) {
+        if (st.lines.length === 0) st.castTime = new Date();
+        let lastCoins = st.lastCoins || [3, 3, 2];
+        while (st.lines.length < 6) {
           lastCoins = tossThreeCoins(e);
-          appState.lines.push(lastCoins.reduce((a, b) => a + b, 0));
+          st.lines.push(lastCoins.reduce((a, b) => a + b, 0));
         }
-        appState.lastCoins = lastCoins;
+        st.lastCoins = lastCoins;
         renderCoins(lastCoins, true);
         document.getElementById("last-toss-status").textContent = "Đã gieo xong cả 6 hào. Xem chi tiết quẻ ở bên dưới.";
         renderLiveDiagram();
         renderResults(true);
       });
 
+      // Mai Hoa Casting Handlers
+      function applyMaiHoaLines(upperNum, lowerNum, movingNum, metaDesc) {
+        if (appState.questionExpandedMobile) setMobileQuestionExpanded(false, false);
+        const uRem = ((upperNum - 1) % 8 + 8) % 8 + 1;
+        const lRem = ((lowerNum - 1) % 8 + 8) % 8 + 1;
+        const mRem = ((movingNum - 1) % 6 + 6) % 6 + 1;
+
+        const upperTri = XIANTIAN_NUM_TO_TRI[uRem];
+        const lowerTri = XIANTIAN_NUM_TO_TRI[lRem];
+
+        const lines = [];
+        for (let i = 0; i < 3; i++) {
+          const isYang = ((lowerTri >> i) & 1) === 1;
+          const isMov = (i + 1 === mRem);
+          lines.push(isYang ? (isMov ? 9 : 7) : (isMov ? 6 : 8));
+        }
+        for (let i = 0; i < 3; i++) {
+          const isYang = ((upperTri >> i) & 1) === 1;
+          const isMov = (i + 4 === mRem);
+          lines.push(isYang ? (isMov ? 9 : 7) : (isMov ? 6 : 8));
+        }
+
+        if (typeof window._stopKdTts === "function") window._stopKdTts();
+        appState.kdByMethod.maihoa = {
+          lines,
+          castTime: new Date(),
+          mhMeta: `${metaDesc} (Thượng quái số ${uRem}: ${TRIGRAMS[upperTri].name}, Hạ quái số ${lRem}: ${TRIGRAMS[lowerTri].name}, Động hào ${mRem})`,
+          aiInterpreted: false,
+          aiHtml: "",
+          aiRawText: "",
+          aiStatus: ""
+        };
+        restoreKdAiViewForMethod(appState.kdByMethod.maihoa);
+        renderLiveDiagram();
+        renderResults(true);
+      }
+
+      document.getElementById("btn-mh-cast-time").addEventListener("click", () => {
+        const now = new Date();
+        const cal = getCalendarInfo(now);
+        const yearChiNum = cal.yearBranchIdx + 1; // Tý=1..Hợi=12
+        const lunarMonth = cal.lunarObj.month;
+        const lunarDay = cal.lunarObj.day;
+        const hourChiNum = cal.hourBranchIdx + 1;
+
+        const upperSum = yearChiNum + lunarMonth + lunarDay;
+        const lowerSum = upperSum + hourChiNum;
+        applyMaiHoaLines(
+          upperSum,
+          lowerSum,
+          lowerSum,
+          `Khởi theo giờ thực tế: Chi năm ${CHI[cal.yearBranchIdx]}(${yearChiNum}) + Tháng ${lunarMonth} + Ngày ${lunarDay} = ${upperSum}; cộng Chi giờ ${CHI[cal.hourBranchIdx]}(${hourChiNum}) = ${lowerSum}`
+        );
+      });
+
+      document.getElementById("btn-mh-cast-num").addEventListener("click", () => {
+        const n1 = parseInt(document.getElementById("mh-num1").value, 10);
+        const n2 = parseInt(document.getElementById("mh-num2").value, 10);
+        if (!n1 || !n2 || n1 < 1 || n2 < 1) {
+          showToast("Vui lòng nhập 2 số nguyên dương hợp lệ.");
+          return;
+        }
+        const now = new Date();
+        const cal = getCalendarInfo(now);
+        const hourChiNum = cal.hourBranchIdx + 1;
+        applyMaiHoaLines(
+          n1,
+          n2,
+          n1 + n2 + hourChiNum,
+          `Khởi theo 2 số (${n1}, ${n2}) + Chi giờ ${CHI[cal.hourBranchIdx]}(${hourChiNum})`
+        );
+      });
+
       document.getElementById("btn-new-question").addEventListener("click", () => {
         questionInput.value = "";
-        resetBoardOnly();
+        resetCurrentKdMethodState();
         if (window.innerWidth < 640) {
           setMobileQuestionExpanded(true, true);
         } else {
@@ -2575,8 +3591,8 @@
       });
 
       document.getElementById("btn-reset").addEventListener("click", () => {
-        resetBoardOnly();
-        showToast("Đã làm mới bàn gieo xu");
+        resetCurrentKdMethodState();
+        showToast("Đã làm mới bàn lập quẻ");
       });
 
       document.querySelectorAll(".sample-q").forEach(btn => {
@@ -2599,7 +3615,7 @@
               b.classList.add("text-[#6b5e52]");
             }
           });
-          if (appState.lines.length === 6) renderResults(false);
+          if (getCurKdState().lines.length === 6) renderResults(false);
         });
       });
 
@@ -2620,7 +3636,7 @@
       });
 
       /* ========================================================================
-         6. BÁT TỰ & TỬ VI UI & RENDERING
+         7. BÁT TỰ & TỬ VI UI & RENDERING
          ======================================================================== */
       function initBtvFormControls() {
         const inpDay = document.getElementById("inpDay");
@@ -2697,6 +3713,7 @@
           document.querySelectorAll("#tuviModeSwitch .tv-mode-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           appState.tuviMode = btn.dataset.mode;
+          appState.activePhiArrowIdx = null;
           updateTuViLegend();
           if (appState.tuviResult) renderTuViBoard();
         });
@@ -2775,7 +3792,9 @@
             html += '<div class="bz-cell"><span class="bz-god">Chưa nhập</span><span class="bz-stem text-[#78716c]">—</span></div>';
           } else {
             const el = CAN_ELEMENT[p.can];
-            html += `<div class="bz-cell"><span class="bz-god">${p.god}</span><span class="bz-stem ${EL_CLASS[el]}">${CAN[p.can]}</span><span class="bz-sub ${EL_CLASS[el]}">${el}</span></div>`;
+            const isYang = (p.can % 2 === 0);
+            const cls = getElemPolClass(el, isYang);
+            html += `<div class="bz-cell"><span class="bz-god">${p.god}</span><span class="bz-stem ${cls}">${CAN[p.can]}</span><span class="bz-sub ${cls}">${el} (${isYang ? "+" : "-"})</span></div>`;
           }
         });
 
@@ -2785,7 +3804,9 @@
             html += '<div class="bz-cell"><span class="bz-branch text-[#78716c]">—</span></div>';
           } else {
             const el = CHI_ELEMENT[p.chi];
-            html += `<div class="bz-cell"><span class="bz-branch ${EL_CLASS[el]}">${CHI[p.chi]}</span><span class="bz-sub ${EL_CLASS[el]}">${el}</span></div>`;
+            const isYang = CHI_POLARITY[p.chi];
+            const cls = getElemPolClass(el, isYang);
+            html += `<div class="bz-cell"><span class="bz-branch ${cls}">${CHI[p.chi]}</span><span class="bz-sub ${cls}">${el} (${isYang ? "+" : "-"})</span></div>`;
           }
         });
 
@@ -2794,7 +3815,11 @@
           if (!p) {
             html += '<div class="bz-cell"><span class="bz-sub text-[#78716c]">—</span></div>';
           } else {
-            const items = p.tangCan.map(tc => `<div class="bz-hidden-item"><strong class="${EL_CLASS[CAN_ELEMENT[tc.can]]}">${CAN[tc.can]}</strong> (${tc.god})</div>`).join("");
+            const items = p.tangCan.map(tc => {
+              const cls = getElemPolClass(CAN_ELEMENT[tc.can], tc.can % 2 === 0);
+              const shortGod = THAP_THAN_SHORT[tc.god] || tc.god;
+              return `<div class="bz-hidden-item"><strong class="${cls}">${CAN[tc.can]}</strong> <span class="text-[#6b5e52]">(${shortGod})</span></div>`;
+            }).join("");
             html += `<div class="bz-cell">${items}</div>`;
           }
         });
@@ -2823,15 +3848,19 @@
         document.getElementById("baziStartLuckInfo").textContent =
           `Khởi vận: ${bz.luckInfo.startAgeYears} tuổi ${bz.luckInfo.startAgeMonths} tháng (${bz.isForward ? "Thuận" : "Nghịch"})`;
 
-        document.getElementById("baziLuckScroll").innerHTML = bz.luckInfo.pillars.map(lp => `
-          <div class="luck-pillar ${lp.isCurrent ? "current" : ""}">
-            <div class="luck-age">${lp.ageStart}t (${lp.yearStart})</div>
-            <div class="bz-god">${lp.canGod}</div>
-            <div class="bz-stem ${EL_CLASS[CAN_ELEMENT[lp.can]]}" style="font-size:1.05rem;">${CAN[lp.can]}</div>
-            <div class="bz-branch ${EL_CLASS[CHI_ELEMENT[lp.chi]]}" style="font-size:1.05rem;">${CHI[lp.chi]}</div>
-            <div style="font-size:0.65rem; color:var(--muted); margin-top:2px;">${lp.napAm}</div>
-          </div>
-        `).join("");
+        document.getElementById("baziLuckScroll").innerHTML = bz.luckInfo.pillars.map(lp => {
+          const canCls = getElemPolClass(CAN_ELEMENT[lp.can], lp.can % 2 === 0);
+          const chiCls = getElemPolClass(CHI_ELEMENT[lp.chi], CHI_POLARITY[lp.chi]);
+          return `
+            <div class="luck-pillar ${lp.isCurrent ? "current" : ""}">
+              <div class="luck-age">${lp.ageStart}t (${lp.yearStart})</div>
+              <div class="bz-god">${lp.canGod}</div>
+              <div class="bz-stem ${canCls}" style="font-size:1.05rem;">${CAN[lp.can]}</div>
+              <div class="bz-branch ${chiCls}" style="font-size:1.05rem;">${CHI[lp.chi]}</div>
+              <div style="font-size:0.65rem; color:var(--muted); margin-top:2px;">${lp.napAm}</div>
+            </div>
+          `;
+        }).join("");
 
         updateExportStatuses();
       }
@@ -2848,25 +3877,26 @@
         if (appState.tuviMode === "tamphuong") {
           leg.innerHTML = `
             <span><i class="legend-dot" style="background:var(--crimson);"></i>Bản cung</span>
-            <span><i class="legend-dot" style="background:var(--bronze);"></i>Tam hợp</span>
+            <span><i class="legend-dot" style="background:#dc2626;"></i>Tam hợp</span>
             <span><i class="legend-dot" style="background:var(--indigo);"></i>Xung chiếu</span>
           `;
         } else {
           leg.innerHTML = `
-            <span><i class="legend-dot" style="background:var(--crimson);"></i>Cung phát (Can cung)</span>
+            <span><i class="legend-dot" style="background:var(--crimson);"></i>Cung phát</span>
             <span><i class="legend-dot" style="background:#15803d;"></i>Phi Lộc</span>
             <span><i class="legend-dot" style="background:#b45309;"></i>Phi Quyền</span>
             <span><i class="legend-dot" style="background:#1d4ed8;"></i>Phi Khoa</span>
             <span><i class="legend-dot" style="background:#991b1b;"></i>Phi Kỵ</span>
+            <span class="text-[11px] text-[#78716c]">(Rê chuột / chạm vào mũi tên để xem tên Hóa)</span>
           `;
         }
       }
 
-      function getHoaClass(hoaName) {
-        if (hoaName.includes("Lộc")) return "hoa-loc";
-        if (hoaName.includes("Quyền")) return "hoa-quyen";
-        if (hoaName.includes("Khoa")) return "hoa-khoa";
-        return "hoa-ky";
+      function getHoaCircleInfo(hoaName) {
+        if (hoaName.includes("Lộc")) return { cls: "hoa-loc", short: "L", bgCls: "minor-hoa-loc" };
+        if (hoaName.includes("Quyền")) return { cls: "hoa-quyen", short: "Q", bgCls: "minor-hoa-quyen" };
+        if (hoaName.includes("Khoa")) return { cls: "hoa-khoa", short: "K", bgCls: "minor-hoa-khoa" };
+        return { cls: "hoa-ky", short: "Kỵ", bgCls: "minor-hoa-ky" };
       }
 
       function renderTuViBoard() {
@@ -2899,15 +3929,29 @@
           }
 
           const majorsHtml = p.majors.map(m => {
-            const hoaHtml = m.hoa.map(h => `<span class="hoa-badge ${getHoaClass(h)}">${h.replace("Hóa ", "")}</span>`).join(" ");
-            return `<span class="major-star" style="color:var(--crimson);">${m.name} <span class="star-status">(${m.status[0]})</span> ${hoaHtml}</span>`;
+            const starCls = getStarColorClass(m.name);
+            const hoaHtml = m.hoa.map(h => {
+              const info = getHoaCircleInfo(h);
+              return `<span class="hoa-circle-tag ${info.cls}" title="${h}">${info.short}</span>`;
+            }).join("");
+            return `<span class="major-star ${starCls}">${m.name} <span class="star-status">(${m.status[0]})</span>${hoaHtml}</span>`;
           }).join("");
 
-          const minorsHtml = p.minors.map(m => {
-            const cls = m.type === "good" ? "minor-good" : (m.type === "bad" ? "minor-bad" : "minor-neutral");
-            const hoaHtml = m.hoa.map(h => `<span class="hoa-badge ${getHoaClass(h)}">${h.replace("Hóa ", "")}</span>`).join("");
-            return `<span class="${cls}">${m.name}${hoaHtml}</span>`;
-          }).join(" ");
+          // Split minor stars into 2 clean columns: Left = Cát tinh (good), Right = Sát & Ám tinh (bad)
+          const goodMinors = p.minors.filter(m => m.category === "good");
+          const badMinors = p.minors.filter(m => m.category === "bad");
+
+          const renderMinorItem = (m) => {
+            const starCls = getStarColorClass(m.name);
+            const hasHoa = m.hoa.length > 0;
+            const hoaInfo = hasHoa ? getHoaCircleInfo(m.hoa[0]) : null;
+            const wrapBg = hoaInfo ? `minor-hoa-highlight ${hoaInfo.bgCls}` : "";
+            const hoaTag = hoaInfo ? `<span class="hoa-circle-tag ${hoaInfo.cls}" title="${m.hoa[0]}">${hoaInfo.short}</span>` : "";
+            return `<div class="minor-item ${starCls} ${wrapBg}"><span>${m.name}</span>${hoaTag}</div>`;
+          };
+
+          const goodColHtml = goodMinors.map(renderMinorItem).join("");
+          const badColHtml = badMinors.map(renderMinorItem).join("");
 
           const thanBadge = p.isThan ? ' <span style="color:var(--bronze);">(Thân)</span>' : "";
           const ttHtml = p.tuanTriet.length ? `<span class="tuan-triet-tag">${p.tuanTriet.join("/")}</span>` : `<span>${p.trangSinh}</span>`;
@@ -2919,8 +3963,11 @@
                 <span class="palace-name ${p.isMenh ? "is-menh" : ""}">${p.name}${thanBadge}</span>
                 <span class="palace-dv">${p.daiVan}</span>
               </div>
-              <div class="palace-majors">${majorsHtml || '<span style="font-size:0.64rem; color:var(--ink-light); font-style:italic;">Vô Chính Diệu</span>'}</div>
-              <div class="palace-minors">${minorsHtml}</div>
+              <div class="palace-majors">${majorsHtml || '<span style="font-size:0.63rem; color:var(--ink-light); font-style:italic;">Vô Chính Diệu</span>'}</div>
+              <div class="palace-minors-cols">
+                <div class="minor-col-good">${goodColHtml}</div>
+                <div class="minor-col-bad">${badColHtml}</div>
+              </div>
               <div class="palace-bottom">
                 <span>${p.tieuHan}</span>
                 ${ttHtml}
@@ -2949,13 +3996,36 @@
         grid.querySelectorAll(".palace-cell").forEach(cell => {
           cell.addEventListener("click", () => {
             appState.selectedChi = parseInt(cell.dataset.chi, 10);
+            appState.activePhiArrowIdx = null;
             renderTuViBoard();
           });
         });
 
         requestAnimationFrame(drawTuViOverlayLines);
         renderSelectedPalaceDetail(selPalace, tv);
+        renderTuViFormations(tv);
         updateExportStatuses();
+      }
+
+      // Compute anchor point at the INNER EDGE of a palace cell facing the center Thiên Bàn so lines/arrows stay clean outside cells
+      function getInnerEdgeAnchor(wrapperRect, cellRect, centerX, centerY) {
+        const cx = cellRect.left - wrapperRect.left + cellRect.width / 2;
+        const cy = cellRect.top - wrapperRect.top + cellRect.height / 2;
+        const halfW = cellRect.width / 2;
+        const halfH = cellRect.height / 2;
+
+        const dx = centerX - cx;
+        const dy = centerY - cy;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return { x: cx, y: cy };
+
+        const scaleX = Math.abs(dx) > 0.01 ? halfW / Math.abs(dx) : Infinity;
+        const scaleY = Math.abs(dy) > 0.01 ? halfH / Math.abs(dy) : Infinity;
+        const t = Math.min(scaleX, scaleY);
+
+        return {
+          x: cx + dx * t,
+          y: cy + dy * t
+        };
       }
 
       function drawTuViOverlayLines() {
@@ -2970,32 +4040,33 @@
         const h = rect.height;
         svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
 
-        function getPalaceAnchor(chiIdx) {
+        const centerX = w / 2;
+        const centerY = h / 2;
+
+        function getAnchor(chiIdx) {
           const cell = wrapper.querySelector(`.palace-cell[data-chi="${chiIdx}"]`);
-          if (!cell) return { x: w / 2, y: h / 2 };
+          if (!cell) return { x: centerX, y: centerY };
           const cRect = cell.getBoundingClientRect();
-          return {
-            x: cRect.left - rect.left + cRect.width / 2,
-            y: cRect.top - rect.top + cRect.height / 2
-          };
+          return getInnerEdgeAnchor(rect, cRect, centerX, centerY);
         }
 
         const sel = appState.selectedChi;
-        const pSelf = getPalaceAnchor(sel);
+        const pSelf = getAnchor(sel);
 
         if (appState.tuviMode === "tamphuong") {
-          const pTrine1 = getPalaceAnchor((sel + 4) % 12);
-          const pTrine2 = getPalaceAnchor((sel + 8) % 12);
-          const pOpp = getPalaceAnchor((sel + 6) % 12);
+          const pTrine1 = getAnchor((sel + 4) % 12);
+          const pTrine2 = getAnchor((sel + 8) % 12);
+          const pOpp = getAnchor((sel + 6) % 12);
 
+          // Red solid triangle connecting Bản cung & 2 Tam hợp along inner borders, Blue solid line for Xung chiếu
           svg.innerHTML = `
             <polygon points="${pSelf.x},${pSelf.y} ${pTrine1.x},${pTrine1.y} ${pTrine2.x},${pTrine2.y}"
-                     fill="rgba(180, 83, 9, 0.06)" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,3" />
+                     fill="rgba(220, 38, 38, 0.05)" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" />
             <line x1="${pSelf.x}" y1="${pSelf.y}" x2="${pOpp.x}" y2="${pOpp.y}"
                   stroke="#1e40af" stroke-width="2" />
             <circle cx="${pSelf.x}" cy="${pSelf.y}" r="4.5" fill="#991b1b" />
-            <circle cx="${pTrine1.x}" cy="${pTrine1.y}" r="3.5" fill="#b45309" />
-            <circle cx="${pTrine2.x}" cy="${pTrine2.y}" r="3.5" fill="#b45309" />
+            <circle cx="${pTrine1.x}" cy="${pTrine1.y}" r="3.5" fill="#dc2626" />
+            <circle cx="${pTrine2.x}" cy="${pTrine2.y}" r="3.5" fill="#dc2626" />
             <circle cx="${pOpp.x}" cy="${pOpp.y}" r="4" fill="#1e40af" />
           `;
         } else {
@@ -3013,26 +4084,78 @@
           defs += "</defs>";
 
           let lines = "";
+          let tooltipTag = "";
+
           selPalace.phiTinh.forEach((pt, idx) => {
-            const target = getPalaceAnchor(pt.targetChi);
+            const target = getAnchor(pt.targetChi);
             const color = PHI_COLORS[pt.type];
+            const isSelectedArrow = (appState.activePhiArrowIdx === idx);
+
             if (pt.targetChi === sel) {
+              // Self-transformation loop drawn on inner border corner
+              const r = 10 + idx * 3.5;
               lines += `
-                <circle cx="${pSelf.x}" cy="${pSelf.y}" r="${12 + idx * 4}" fill="none" stroke="${color}" stroke-width="1.8" stroke-dasharray="3,2" />
-                <text x="${pSelf.x + 14}" y="${pSelf.y - 8 + idx * 10}" fill="${color}" font-size="10" font-weight="bold">Tự ${pt.type}</text>
+                <circle cx="${pSelf.x}" cy="${pSelf.y}" r="${r}" fill="none" stroke="${color}" stroke-width="${isSelectedArrow ? 3 : 2}" stroke-dasharray="3,2" />
+                <circle class="phi-arrow-hit" data-phi-idx="${idx}" cx="${pSelf.x}" cy="${pSelf.y}" r="${r + 4}" fill="none" stroke="transparent" stroke-width="10">
+                  <title>Tự ${pt.fullType}: ${pt.star}</title>
+                </circle>
               `;
+              if (isSelectedArrow) {
+                const tx = Math.min(Math.max(pSelf.x, 55), w - 55);
+                const ty = Math.min(Math.max(pSelf.y - 16, 20), h - 20);
+                tooltipTag = `
+                  <g pointer-events="none">
+                    <rect x="${tx - 54}" y="${ty - 11}" width="108" height="20" rx="5" fill="#fffdf8" stroke="${color}" stroke-width="1.5" />
+                    <text x="${tx}" y="${ty + 3}" text-anchor="middle" fill="${color}" font-size="10" font-weight="bold">Tự ${pt.type} (${pt.star})</text>
+                  </g>
+                `;
+              }
             } else {
-              const midX = (pSelf.x + target.x) / 2 + (idx - 1.5) * 10;
-              const midY = (pSelf.y + target.y) / 2 + (idx - 1.5) * 10;
+              // Curve the arrow slightly inward toward Thiên Bàn so arrows stay outside the outer palace cells
+              const rawMidX = (pSelf.x + target.x) / 2;
+              const rawMidY = (pSelf.y + target.y) / 2;
+              const pullFactor = 0.22 + idx * 0.06;
+              const ctrlX = rawMidX + (centerX - rawMidX) * pullFactor + (idx - 1.5) * 6;
+              const ctrlY = rawMidY + (centerY - rawMidY) * pullFactor + (idx - 1.5) * 6;
+              const pathD = `M ${pSelf.x} ${pSelf.y} Q ${ctrlX} ${ctrlY} ${target.x} ${target.y}`;
+
               lines += `
-                <path d="M ${pSelf.x} ${pSelf.y} Q ${midX} ${midY} ${target.x} ${target.y}"
-                      fill="none" stroke="${color}" stroke-width="2" marker-end="url(#arrow-${pt.type})" />
-                <rect x="${midX - 16}" y="${midY - 8}" width="32" height="14" rx="3" fill="#fcfaf2" stroke="${color}" stroke-width="1" />
-                <text x="${midX}" y="${midY + 2}" text-anchor="middle" fill="${color}" font-size="9.5" font-weight="bold">${pt.type}</text>
+                <path d="${pathD}" fill="none" stroke="${color}" stroke-width="${isSelectedArrow ? 3.2 : 2.1}" marker-end="url(#arrow-${pt.type})" />
+                <path class="phi-arrow-hit" data-phi-idx="${idx}" d="${pathD}" fill="none" stroke="transparent" stroke-width="14">
+                  <title>${pt.fullType}: ${pt.star} → ${tv.palaces[pt.targetChi].name}</title>
+                </path>
               `;
+
+              if (isSelectedArrow) {
+                const labelX = Math.min(Math.max((pSelf.x + 2 * ctrlX + target.x) / 4, 58), w - 58);
+                const labelY = Math.min(Math.max((pSelf.y + 2 * ctrlY + target.y) / 4, 18), h - 18);
+                tooltipTag = `
+                  <g pointer-events="none">
+                    <rect x="${labelX - 56}" y="${labelY - 11}" width="112" height="20" rx="5" fill="#fffdf8" stroke="${color}" stroke-width="1.5" />
+                    <text x="${labelX}" y="${labelY + 3}" text-anchor="middle" fill="${color}" font-size="10" font-weight="bold">Phi ${pt.type} (${pt.star})</text>
+                  </g>
+                `;
+              }
             }
           });
-          svg.innerHTML = defs + `<circle cx="${pSelf.x}" cy="${pSelf.y}" r="5" fill="#991b1b" />` + lines;
+
+          svg.innerHTML = defs + `<circle cx="${pSelf.x}" cy="${pSelf.y}" r="4.5" fill="#991b1b" />` + lines + tooltipTag;
+
+          // Bind hover (desktop) & tap (mobile) on arrows to display the tag
+          svg.querySelectorAll(".phi-arrow-hit").forEach(hit => {
+            const idx = parseInt(hit.dataset.phiIdx, 10);
+            hit.addEventListener("mouseenter", () => {
+              if (appState.activePhiArrowIdx !== idx) {
+                appState.activePhiArrowIdx = idx;
+                drawTuViOverlayLines();
+              }
+            });
+            hit.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              appState.activePhiArrowIdx = (appState.activePhiArrowIdx === idx) ? null : idx;
+              drawTuViOverlayLines();
+            });
+          });
         }
       }
 
@@ -3044,7 +4167,9 @@
         const majorsText = p.majors.length
           ? p.majors.map(m => `${m.name} (${m.status})${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ")
           : "Vô Chính Diệu";
-        const minorsText = p.minors.map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ");
+        const goodText = p.minors.filter(m => m.category === "good").map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ") || "Không có";
+        const badText = p.minors.filter(m => m.category === "bad").map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ") || "Không có";
+
         const phiHtml = p.phiTinh.map(pt => {
           const targetPalace = tv.palaces[pt.targetChi];
           const relation = (pt.targetChi === p.chiIdx) ? "Tự Hóa tại bản cung" : `bay sang ${targetPalace.name} (${targetPalace.chiName})`;
@@ -3056,14 +4181,54 @@
             <span class="font-bold text-sm sm:text-base text-[#a62b21]">Cung ${p.name}${p.isThan ? " (Cung Thân)" : ""} — ${p.canName} ${p.chiName}</span>
             <span class="text-xs font-bold text-[#b45309]">Đại vận ${p.daiVan}t</span>
           </div>
-          <div class="text-xs sm:text-sm space-y-1 leading-relaxed">
+          <div class="text-xs sm:text-sm space-y-1.5 leading-relaxed">
             <div><strong>Chính tinh:</strong> <span class="text-[#a62b21] font-bold">${majorsText}</span></div>
-            <div><strong>Phụ tinh:</strong> ${minorsText}</div>
+            <div><strong>Phụ tinh tốt (Cát tinh):</strong> <span class="text-[#15803d]">${goodText}</span></div>
+            <div><strong>Sát tinh &amp; Ám tinh:</strong> <span class="text-[#991b1b]">${badText}</span></div>
             <div><strong>Tràng sinh &amp; Tuần/Triệt:</strong> ${p.trangSinh}${p.tuanTriet.length ? " • " + p.tuanTriet.join(", ") : ""} • ${p.tieuHan}</div>
             <div class="text-xs text-[#6b5e52] pt-1">
               <strong>Tam Phương Tứ Chính:</strong> Tam hợp [${trine1.name} (${trine1.chiName}), ${trine2.name} (${trine2.chiName})] • Xung chiếu [${opp.name} (${opp.chiName})]
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2 border-t border-dashed border-[#d6cbb5] text-xs">${phiHtml}</div>
+          </div>
+        `;
+      }
+
+      function renderTuViFormations(tv) {
+        const container = document.getElementById("tuviFormationsCard");
+        if (!tv || !tv.formations) return;
+        const { goodFormations, brokenFormations } = tv.formations;
+
+        const goodHtml = goodFormations.map(f => `
+          <div class="bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-3 py-2 text-xs">
+            <div class="font-bold text-[#15803d]">✦ ${f.name}</div>
+            <p class="text-[#231f20] mt-0.5 leading-relaxed">${f.desc}</p>
+          </div>
+        `).join("");
+
+        const brokenHtml = brokenFormations.length
+          ? brokenFormations.map(f => `
+              <div class="bg-[#fef2f2] border border-[#fecaca] rounded-lg px-3 py-2 text-xs">
+                <div class="font-bold text-[#991b1b]">⚠ ${f.name}</div>
+                <p class="text-[#231f20] mt-0.5 leading-relaxed">${f.desc}</p>
+              </div>
+            `).join("")
+          : `<div class="bg-[#faf6ee] border border-[#e5dac7] rounded-lg px-3 py-2 text-xs text-[#6b5e52]">Không phát hiện yếu tố phá cách lớn tại Mệnh – Thân và Tam Phương Tứ Chính.</div>`;
+
+        container.innerHTML = `
+          <div class="flex items-center justify-between border-b border-dashed border-[#e5dac7] pb-2">
+            <h3 class="font-serif-title text-sm sm:text-base font-bold text-[#231f20]">Tổng Hợp Cách Cục Lá Số (Thành Cách &amp; Phá Cách)</h3>
+            <span class="text-[11px] text-[#6b5e52]">Xét Mệnh · Thân · Tam Phương</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[#2c5e4f] uppercase tracking-wider">Cách Cục Nổi Bật</div>
+              ${goodHtml}
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[#a62b21] uppercase tracking-wider">Yếu Tố Chiết Giảm / Bị Phá</div>
+              ${brokenHtml}
+            </div>
           </div>
         `;
       }
@@ -3089,24 +4254,72 @@
         appState.baziResult = bz;
         appState.tuviResult = calculateTuVi(bz);
         appState.selectedChi = appState.tuviResult.menhChi;
+        appState.activePhiArrowIdx = null;
         renderTuViBoard();
-        showToast("Đã xuất lá số Tử Vi thành công. Chạm vào từng cung để soi!");
+        showToast("Đã xuất lá số Tử Vi đầy đủ sao & cách cục!");
         document.getElementById("tuviSection").scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
       /* ========================================================================
-         7. UNIFIED AI EXPORT ENGINE (KINH DỊCH + BÁT TỰ + TỬ VI)
+         8. UNIFIED AI EXPORT ENGINE (ISOLATED PER METHOD + FULL PHI TINH)
          ======================================================================== */
       function formatKinhDichText() {
-        if (appState.lines.length < 6) return "";
-        const cal = getCalendarInfo(appState.castTime || new Date());
-        const mainHex = buildHexagramDetails(appState.lines, cal);
+        const method = appState.activeKdMethod;
+        const st = getCurKdState();
+        if (st.lines.length < 6) return "";
+
+        const cal = getCalendarInfo(st.castTime || new Date());
+        const mainHex = buildHexagramDetails(st.lines, cal);
         const hiddenLines = computeHiddenLines(mainHex);
-        const hasMoving = appState.lines.some(v => v === 6 || v === 9);
-        const changedVals = appState.lines.map(v => v === 9 ? 8 : v === 6 ? 7 : v);
+        const hasMoving = st.lines.some(v => v === 6 || v === 9);
+        const changedVals = st.lines.map(v => v === 9 ? 8 : v === 6 ? 7 : v);
         const changedHex = hasMoving ? buildHexagramDetails(changedVals, cal, mainHex.pal) : null;
 
+        const monthEl = CHI_ELEMENT[cal.monthBranchIdx];
+        const dayEl = CHI_ELEMENT[cal.dayBranchIdx];
         const yaoGlyph = (isYang) => (isYang ? "━━━━━━━" : "━━   ━━");
+
+        if (method === "maihoa") {
+          const movingLineIdx = st.lines.findIndex(v => v === 6 || v === 9) + 1;
+          const mh = computeMaiHoaAnalysis(mainHex, movingLineIdx);
+          return [
+            "=== QUẺ KINH DỊCH — PHƯƠNG PHÁP: MAI HOA DỊCH SỐ ===",
+            `• Thời gian khởi quẻ: ${cal.clock} ngày ${cal.solar} (Âm lịch: ${cal.lunar}) | Năm ${cal.yearGZ}, Tháng ${cal.monthGZ} [${monthEl}], Ngày ${cal.dayGZ} [${dayEl}], Giờ ${cal.hourGZ} (Tiết ${cal.jieqi})`,
+            st.mhMeta ? `• Cách lập số: ${st.mhMeta}` : "",
+            `• Quẻ Chủ: ${mainHex.info.name} (Thượng ${TRIGRAMS[mainHex.upperTri].name} [${TRIGRAMS[mainHex.upperTri].elem}] / Hạ ${TRIGRAMS[mainHex.lowerTri].name} [${TRIGRAMS[mainHex.lowerTri].elem}])`,
+            `• Quẻ Hỗ (Diễn biến giữa chừng): ${mh.hoHex.name} (Thượng ${mh.hoUpperInfo.name} [${mh.hoUpperInfo.elem}] / Hạ ${mh.hoLowerInfo.name} [${mh.hoLowerInfo.elem}])`,
+            `• Quẻ Biến (Kết cục): ${changedHex ? changedHex.info.name : mainHex.info.name}`,
+            `• Phân ngôi Thể – Dụng (Động hào ${mh.movingLineIdx}):`,
+            `  - Thể Quái (Bản thân/Chủ thể): ${mh.theInfo.name} (${mh.theInfo.elem}) ở ${mh.thePos}`,
+            `  - Dụng Quái (Sự việc/Đối phương): ${mh.dungInfo.name} (${mh.dungInfo.elem}) ở ${mh.dungPos} → Biến thành ${mh.changedDungInfo.name} (${mh.changedDungInfo.elem})`,
+            `• Quan hệ Sinh Khắc Ngũ Hành:`,
+            `  - Ban đầu (Quẻ Chủ): ${mh.relMain}`,
+            `  - Kết thúc (Quẻ Biến): ${mh.relChanged}`
+          ].filter(Boolean).join("\n");
+        }
+
+        if (method === "chudich" || method === "tieuthi") {
+          const title = method === "chudich"
+            ? "=== QUẺ KINH DỊCH — PHƯƠNG PHÁP: CHU DỊCH CỔ PHÁP (THOÁN TỪ & HÀO TỪ) ==="
+            : "=== QUẺ KINH DỊCH — PHƯƠNG PHÁP: TIÊU THỊ DỊCH LÂM & THỜI KHÔNG ===";
+          const movingLines = mainHex.lines.filter(l => l.moving);
+          const linesExport = [...mainHex.lines].reverse().map(l => {
+            const label = l.moving ? (l.val === 9 ? "Cửu (Dương Động O)" : "Lục (Âm Động X)") : (l.yang ? "Cửu (Dương Tĩnh)" : "Lục (Âm Tĩnh)");
+            return `Hào ${l.idx}: ${yaoGlyph(l.yang)} | ${label}`;
+          }).join("\n");
+
+          return [
+            title,
+            `• Thời gian khởi quẻ: ${cal.clock} ngày ${cal.solar} (Âm lịch: ${cal.lunar}) | Tiết khí: ${cal.jieqi} | Năm ${cal.yearGZ}, Tháng ${cal.monthGZ} [${monthEl}], Ngày ${cal.dayGZ} [${dayEl}], Giờ ${cal.hourGZ}`,
+            `• Quẻ Chủ: ${mainHex.info.name} (Thượng ${TRIGRAMS[mainHex.upperTri].nature}/${TRIGRAMS[mainHex.upperTri].name} [${TRIGRAMS[mainHex.upperTri].elem}] - Hạ ${TRIGRAMS[mainHex.lowerTri].nature}/${TRIGRAMS[mainHex.lowerTri].name} [${TRIGRAMS[mainHex.lowerTri].elem}])`,
+            `• Quẻ Biến: ${changedHex ? changedHex.info.name : "Quẻ Tĩnh (Không biến)"}`,
+            `• Danh sách hào động: ${movingLines.length ? movingLines.map(m => `Hào ${m.idx} (${m.val === 9 ? "Lão Dương" : "Lão Âm"})`).join(", ") : "Không có hào động"}`,
+            "• Đồ hình 6 hào (Từ Hào 6 xuống Hào 1):",
+            linesExport
+          ].join("\n");
+        }
+
+        // Default: Lục Hào Nạp Giáp (with pre-computed element relations so AI never miscalculates!)
         const linesExport = [...mainHex.lines].reverse().map(l => {
           const ch = (changedHex && changedHex.lines) ? changedHex.lines[l.idx - 1] : null;
           const mainGlyph = yaoGlyph(l.yang);
@@ -3114,18 +4327,19 @@
           const pos = l.isShi ? " [THẾ]" : l.isYing ? " [ỨNG]" : "";
           const xk = l.isXK ? " [Tuần Không]" : "";
           const basePart = `Hào ${l.idx}: ${mainGlyph}${movMark} | ${l.beast} | ${l.kin} ${l.branch} (${l.elem})${pos}${xk}`;
-          if (!changedHex || !ch) return basePart;
+          if (!changedHex || !ch || !l.moving) return basePart;
           const chGlyph = yaoGlyph(ch.yang);
-          return `${basePart}  ──▶  ${chGlyph} | ${ch.kin} ${ch.branch} (${ch.elem})`;
+          const transRel = describeLineTransformation(l.branch, l.elem, ch.branch, ch.elem);
+          return `${basePart}  ──▶  ${chGlyph} | ${ch.kin} ${ch.branch} (${ch.elem}) [${transRel}]`;
         }).join("\n");
 
         return [
-          "=== QUẺ KINH DỊCH (LỤC HÀO NẠP GIÁP) ===",
-          `• Thời gian khởi quẻ: ${cal.clock} ngày ${cal.solar} (Âm lịch: ${cal.lunar}) | Năm ${cal.yearGZ}, Tháng ${cal.monthGZ}, Ngày ${cal.dayGZ}, Giờ ${cal.hourGZ} (Tiết ${cal.jieqi})`,
+          "=== QUẺ KINH DỊCH — PHƯƠNG PHÁP: LỤC HÀO NẠP GIÁP ===",
+          `• Thời gian khởi quẻ: ${cal.clock} ngày ${cal.solar} (Âm lịch: ${cal.lunar}) | Năm ${cal.yearGZ}, Tháng ${cal.monthGZ} [Nguyệt Kiến: ${CHI[cal.monthBranchIdx]} - hành ${monthEl}], Ngày ${cal.dayGZ} [Nhật Kiến: ${CHI[cal.dayBranchIdx]} - hành ${dayEl}], Giờ ${cal.hourGZ} (Tiết ${cal.jieqi})`,
           `• Tuần Không: ${cal.xunkong.join(", ")}`,
-          `• Quẻ Chủ: ${mainHex.info.name} (Cung ${mainHex.pal.palaceName} - ${mainHex.pal.palaceElem}, ${mainHex.pal.rank})`,
+          `• Quẻ Chủ: ${mainHex.info.name} (Cung ${mainHex.pal.palaceName} - hành ${mainHex.pal.palaceElem}, ${mainHex.pal.rank})`,
           `• Quẻ Biến: ${changedHex ? changedHex.info.name : "Quẻ Tĩnh (Không biến)"}`,
-          hiddenLines.length ? `• Phục Tàng: ${hiddenLines.map(h => `${h.kin} ${h.branch} (${h.elem}) dưới Hào ${h.lineIdx}`).join("; ")}` : "• Phục Tàng: Không có",
+          hiddenLines.length ? `• Phục Tàng: ${hiddenLines.map(h => `${h.kin} ${h.branch} (${h.elem}) ẩn dưới Hào ${h.lineIdx}`).join("; ")}` : "• Phục Tàng: Không có",
           "• Chi tiết 6 hào (Từ trên xuống dưới):",
           linesExport
         ].join("\n");
@@ -3140,7 +4354,7 @@
 
         const fmtPillar = (p) => {
           if (!p) return "Chưa nhập giờ sinh (Tam Trụ)";
-          const tc = p.tangCan.map(x => `${CAN[x.can]}(${x.god})`).join(", ");
+          const tc = p.tangCan.map(x => `${CAN[x.can]}(${x.god} - ${THAP_THAN_SHORT[x.god]})`).join(", ");
           return `${CAN[p.can]} ${CHI[p.chi]} [${CAN_ELEMENT[p.can]}/${CHI_ELEMENT[p.chi]}] | Thập thần: ${p.god} | Tàng can: ${tc} | Nạp âm: ${p.napAm} | Trường sinh: ${p.ts} | Không vong: ${p.kv}`;
         };
 
@@ -3181,49 +4395,85 @@
           const majors = p.majors.length
             ? p.majors.map(m => `${m.name} (${m.status})${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ")
             : "Vô Chính Diệu";
-          const minors = p.minors.map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ");
+          const goodMinors = p.minors.filter(m => m.category === "good").map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ") || "Không có";
+          const badMinors = p.minors.filter(m => m.category === "bad").map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ") || "Không có";
           const phiStr = p.phiTinh.map(pt => {
             const tPal = tv.palaces[pt.targetChi];
-            return `Phi ${pt.type} (${pt.star}) -> ${pt.targetChi === p.chiIdx ? "Tự Hóa" : tPal.name + " [" + tPal.chiName + "]"}`;
+            return `Phi ${pt.type} (${pt.star}) -> ${pt.targetChi === p.chiIdx ? "Tự Hóa tại bản cung" : "Cung " + tPal.name + " [" + tPal.canName + " " + tPal.chiName + "]"}`;
           }).join("; ");
 
           return [
             `${idx + 1}. CUNG ${p.name.toUpperCase()}${p.isThan ? " (ĐỒNG CUNG THÂN)" : ""} — Tại ${p.canName} ${p.chiName} | Đại vận: ${p.daiVan} tuổi | ${p.tieuHan}`,
             `   - Chính tinh: ${majors}`,
-            `   - Phụ tinh: ${minors}`,
+            `   - Cát tinh / Phụ tinh tốt: ${goodMinors}`,
+            `   - Sát tinh & Ám tinh: ${badMinors}`,
             `   - Vòng Tràng Sinh & Tuần/Triệt: ${p.trangSinh}${p.tuanTriet.length ? " | " + p.tuanTriet.join(", ") : ""}`,
-            `   - Phi Tinh Tứ Hóa (${p.canName}): ${phiStr}`
+            `   - Phi Tinh Tứ Hóa từ can cung ${p.canName}: ${phiStr}`
           ].join("\n");
         }).join("\n\n");
 
+        // Complete 12-Palace Phi Tinh Matrix Summary Table for AI Cross-Checking
+        const phiMatrixStr = orderedPalaces.map(p => {
+          const items = p.phiTinh.map(pt => {
+            const tPal = tv.palaces[pt.targetChi];
+            return `${pt.type}: ${pt.star} → ${pt.targetChi === p.chiIdx ? "Tự Hóa" : tPal.name + "(" + tPal.chiName + ")"}`;
+          }).join(" | ");
+          return `• Cung ${p.name} (${p.canName} ${p.chiName}): ${items}`;
+        }).join("\n");
+
+        const formGoodStr = tv.formations.goodFormations.map(f => `• ${f.name}: ${f.desc}`).join("\n");
+        const formBadStr = tv.formations.brokenFormations.length
+          ? tv.formations.brokenFormations.map(f => `• ${f.name}: ${f.desc}`).join("\n")
+          : "• Không phát hiện yếu tố phá cách lớn.";
+
         return [
-          "=== LÁ SỐ TỬ VI ĐẨU SỐ (XẾP THEO THỨ TỰ ĐẠI VẬN TỪ CUNG MỆNH) ===",
+          "=== LÁ SỐ TỬ VI ĐẨU SỐ (ĐẦY ĐỦ CHÍNH/PHỤ TINH, PHI TINH TỨ HÓA & CÁCH CỤC) ===",
           `• Đương số: ${tv.name} | Giới tính: ${tv.genderText} | Năm Âm lịch: ${tv.lunarYearName}`,
           `• Dương lịch: ${tv.adjSolar.day}/${tv.adjSolar.month}/${tv.adjSolar.year} | Âm lịch: ${tv.lunar.day}/${tv.lunar.month}${tv.lunar.leap ? " (Nhuận)" : ""}/${tv.lunar.year}`,
           `• Giờ sinh tính toán: ${String(tv.adjHour).padStart(2, "0")}:${String(tv.adjMinute).padStart(2, "0")} (lệch địa phương ${tv.offsetMin >= 0 ? "+" : ""}${tv.offsetMin} phút)`,
           `• Âm Dương & Cục: ${tv.thuanNghich} | ${tv.cucName}`,
           `• Mệnh an tại: ${CHI[tv.menhChi]} | Thân an tại: ${CHI[tv.thanChi]} | Mệnh chủ: ${tv.menhChu} | Thân chủ: ${tv.thanChu}`,
-          `• Năm xem Tiểu Hạn: ${tv.viewYear}`,
+          `• Năm xem Tiểu Hạn & Sao Lưu Niên: ${tv.viewYear}`,
           "",
+          "[TỔNG HỢP CÁCH CỤC LÁ SỐ]",
+          "Cách cục nổi bật:",
+          formGoodStr,
+          "Yếu tố chiết giảm / bị phá:",
+          formBadStr,
+          "",
+          "[BẢNG TỔNG HỢP PHI TINH TỨ HÓA 12 CUNG]",
+          phiMatrixStr,
+          "",
+          "[CHI TIẾT 12 CUNG THEO THỨ TỰ ĐẠI VẬN]",
           palacesStr
         ].join("\n");
       }
 
       function buildPromptFooter(wantKd, wantBazi, wantTuvi) {
+        const method = appState.activeKdMethod;
         const count = [wantKd, wantBazi, wantTuvi].filter(Boolean).length;
         if (count === 1) {
           if (wantKd) {
-            return "YÊU CẦU LUẬN GIẢI:\nHãy giúp tôi luận giải quẻ Lục Hào trên sát với câu hỏi, chỉ rõ Dụng Thần, vượng suy theo Nhật/Nguyệt kiến, tác động của hào động/Tuần Không và đưa ra lời khuyên thực tế. Lưu ý: Chỉ luận thuần túy theo dữ kiện quẻ Lục Hào và thời điểm khởi quẻ ở trên, không yêu cầu hay suy diễn ngày giờ sinh của người hỏi.";
+            if (method === "maihoa") {
+              return "YÊU CẦU LUẬN GIẢI:\nHãy luận giải quẻ Mai Hoa Dịch Số trên sát với câu hỏi: phân tích rõ quan hệ sinh khắc Ngũ Hành giữa Thể Quái và Dụng Quái qua Quẻ Chủ (mở đầu) → Quẻ Hỗ (diễn biến giữa) → Quẻ Biến (kết cục), kết hợp vượng suy theo tiết khí lúc khởi quẻ. Lưu ý: Chỉ luận thuần túy theo quẻ Mai Hoa và thời điểm khởi quẻ, không yêu cầu hay suy diễn ngày giờ sinh của người hỏi.";
+            }
+            if (method === "chudich") {
+              return "YÊU CẦU LUẬN GIẢI:\nHãy luận giải quẻ theo Chu Dịch Cổ Pháp sát với câu hỏi: trích dẫn ý nghĩa Quẻ Từ (Thoán Từ), Đại Tượng Truyện của Quẻ Chủ và Hào Từ của hào động (nếu có) cùng hình tượng chuyển hóa sang Quẻ Biến. Lưu ý: Chỉ luận theo kinh văn Chu Dịch và thời điểm khởi quẻ, không yêu cầu ngày giờ sinh.";
+            }
+            if (method === "tieuthi") {
+              return "YÊU CẦU LUẬN GIẢI:\nHãy luận giải cặp Quẻ Chủ → Quẻ Biến theo tinh thần Tiêu Thị Dịch Lâm kết hợp vượng suy của Bát Quái trong Tiết Khí và Thời Thần lúc khởi quẻ để trả lời sát câu hỏi. Không yêu cầu ngày giờ sinh.";
+            }
+            return "YÊU CẦU LUẬN GIẢI:\nHãy luận giải quẻ Lục Hào Nạp Giáp trên sát với câu hỏi: phân tích mạch lạc chuỗi tương sinh – tương khắc – hợp – xung – tuần không giữa Nhật Kiến, Nguyệt Kiến, Dụng Thần, Hào Thế, Hào Ứng và Hào Động/Hào Biến trước khi đưa ra kết luận và lời khuyên thực tế. Lưu ý: Chỉ luận thuần túy theo dữ kiện quẻ Lục Hào và thời điểm khởi quẻ ở trên, không yêu cầu hay suy diễn ngày giờ sinh của người hỏi.";
           }
           if (wantBazi) {
             return "YÊU CẦU LUẬN GIẢI:\nHãy phân tích lá số Bát Tự trên sát với câu hỏi (nếu có): đánh giá thân vượng/nhược, xác định Dụng thần - Hỷ thần - Kỵ thần, cách cục chính và phân tích Đại vận hiện tại cùng năm xem hạn.";
           }
-          return "YÊU CẦU LUẬN GIẢI:\nHãy phân tích lá số Tử Vi trên sát với câu hỏi (nếu có): đánh giá cục diện Mệnh - Thân, Tam Phương Tứ Chính, Phi Tinh Tứ Hóa và Đại vận/Tiểu hạn năm xem hạn.";
+          return "YÊU CẦU LUẬN GIẢI:\nHãy phân tích lá số Tử Vi trên sát với câu hỏi (nếu có): đánh giá cục diện Mệnh - Thân, cách cục thành/phá, Tam Phương Tứ Chính, Phi Tinh Tứ Hóa 12 cung và Đại vận/Tiểu hạn cùng sao Lưu niên năm xem hạn.";
         }
 
         const steps = [];
         let idx = 1;
-        if (wantKd) steps.push(`(${idx++}) Dùng Kinh Dịch Lục Hào phân tích diễn biến trực tiếp và kết quả sự việc trước mắt (Dụng Thần, hào động, Nhật/Nguyệt kiến, Tuần Không)`);
+        if (wantKd) steps.push(`(${idx++}) Dùng Kinh Dịch (${KD_METHOD_INFO[method].fullTitle}) phân tích diễn biến trực tiếp và kết quả sự việc trước mắt theo đúng nguyên lý ngũ hành sinh khắc của phương pháp này`);
         if (wantBazi) steps.push(`(${idx++}) Dùng Bát Tự đánh giá nền tảng Dụng/Hỷ thần và xu hướng Đại vận hiện tại`);
         if (wantTuvi) steps.push(`(${idx++}) Dùng Tử Vi soi cung chức năng liên quan đến câu hỏi, Phi Tinh Tứ Hóa và Tiểu hạn năm xem`);
         steps.push(`(${idx}) Tổng kết điểm đồng thuận giữa các bộ môn, lưu ý rủi ro và đưa ra lời khuyên hành động thực tế.`);
@@ -3232,12 +4482,18 @@
       }
 
       function updateExportStatuses() {
+        const method = appState.activeKdMethod;
+        const st = getCurKdState();
         const stKd = document.getElementById("status-export-kd");
-        if (appState.lines.length === 6) {
-          stKd.textContent = "Đã gieo đủ 6/6 hào · Sẵn sàng";
+        document.getElementById("label-export-kd").textContent = KD_METHOD_INFO[method].exportLabel;
+
+        if (st.lines.length === 6) {
+          stKd.textContent = "Đã lập đủ 6/6 hào · Sẵn sàng";
           stKd.className = "text-[11px] text-[#2c5e4f] font-semibold mt-0.5";
         } else {
-          stKd.textContent = `Đã gieo ${appState.lines.length}/6 hào (cần gieo đủ)`;
+          stKd.textContent = method === "maihoa"
+            ? "Chưa khởi quẻ Mai Hoa"
+            : `Đã gieo ${st.lines.length}/6 hào (cần lập đủ)`;
           stKd.className = "text-[11px] text-[#6b5e52] mt-0.5";
         }
 
@@ -3286,8 +4542,8 @@
           return { error: true, text: "" };
         }
 
-        if (wantKd && appState.lines.length < 6) {
-          if (!silent) showToast("Bạn đang chọn Kinh Dịch nhưng chưa gieo đủ 6 hào!");
+        if (wantKd && getCurKdState().lines.length < 6) {
+          if (!silent) showToast(`Bạn đang chọn ${KD_METHOD_INFO[appState.activeKdMethod].exportLabel} nhưng chưa lập xong quẻ!`);
           return { error: true, text: "" };
         }
 
@@ -3438,7 +4694,7 @@
       });
 
       /* ========================================================================
-         8. ONLINE PRESENCE & INITIALIZATION
+         9. ONLINE PRESENCE & INITIALIZATION
          ======================================================================== */
       function initOnlinePresence() {
         const countEls = document.querySelectorAll(".online-count-val");
@@ -3493,7 +4749,7 @@
       });
 
       /* ========================================================================
-         8B. KINH DỊCH NEUTRAL AI INTERPRETATION & QUICK SCROLL
+         10. KINH DỊCH NEUTRAL AI INTERPRETATION (ELEMENTAL LOGIC + NATURAL FLOW)
          ======================================================================== */
       const KD_KEY_STORAGE = "kdq_gemini_api_key_v1";
 
@@ -3808,14 +5064,71 @@
             ttsBar.classList.add("hidden");
           }
         }
+        window._renderAiHtmlForMethod = renderAiInteractiveOutput;
+
+        function buildMethodSystemPrompt(method) {
+          const baseRules = [
+            "Bạn là học giả Dịch học am hiểu sâu sắc Kinh Dịch truyền thống, luận giải bằng tiếng Việt tự nhiên, mạch lạc, sắc sảo và hoàn toàn TRUNG LẬP.",
+            "Nguyên tắc cốt lõi:",
+            "- Tuyệt đối KHÔNG viết theo kiểu điền biểu mẫu máy móc lặp đi lặp lại, không dùng văn phong sáo rỗng.",
+            "- Tuyệt đối KHÔNG suy diễn thông tin ngoài dữ kiện quẻ và KHÔNG bao giờ yêu cầu hay nhắc đến ngày giờ sinh của người hỏi.",
+            "- Mọi nhận định cát/hung đều phải chứng minh rõ ràng bằng chuỗi tương sinh – tương khắc – hợp – xung của Ngũ Hành để người đọc thấy thuyết phục và hợp logic."
+          ];
+
+          if (method === "maihoa") {
+            return [
+              ...baseRules,
+              "Phương pháp hiện tại: MAI HOA DỊCH SỐ (Thiệu Khang Tiết).",
+              "Cách triển khai tự nhiên:",
+              "1. Chỉ rõ quẻ nào là Thể Quái (người hỏi) và quẻ nào là Dụng Quái (sự việc/đối phương), xét vượng suy của Thể – Dụng theo mùa/tiết khí lúc khởi quẻ.",
+              "2. Phân tích diễn tiến 3 chặng: Quẻ Chủ (tình thế hiện tại) → Quẻ Hỗ (diễn biến bên trong / giai đoạn giữa) → Quẻ Biến (kết cục cuối cùng) thông qua quan hệ sinh khắc Ngũ Hành (Dụng sinh Thể, Thể khắc Dụng, Thể sinh Dụng, Dụng khắc Thể, Tỷ hòa).",
+              "3. Chốt lại câu trả lời trực diện cho câu hỏi và gợi ý ứng xử thực tế."
+            ].join("\n");
+          }
+
+          if (method === "chudich") {
+            return [
+              ...baseRules,
+              "Phương pháp hiện tại: CHU DỊCH CỔ PHÁP (Thoán Từ, Đại Tượng & Hào Từ).",
+              "Cách triển khai tự nhiên:",
+              "1. Phân tích hình tượng nội ngoại Bát Quái và ý nghĩa Thoán Từ / Đại Tượng Truyện của Quẻ Chủ đặt vào đúng bối cảnh câu hỏi.",
+              "2. Nếu có hào động, trích ý nghĩa Hào Từ tại vị trí hào động đó và giải thích bước chuyển hóa sang Quẻ Biến.",
+              "3. Đưa ra định hướng chiến lược, cách ứng xử hợp thời thế."
+            ].join("\n");
+          }
+
+          if (method === "tieuthi") {
+            return [
+              ...baseRules,
+              "Phương pháp hiện tại: TIÊU THỊ DỊCH LÂM & THỜI KHÔNG.",
+              "Cách triển khai tự nhiên:",
+              "1. Luận ý tượng chuyển dịch của cặp Quẻ Chủ → Quẻ Biến theo tinh thần Dịch Lâm.",
+              "2. Kết hợp vượng suy của Thượng/Hạ quái trong tiết khí hiện hành để chỉ rõ thời điểm thuận hay nghịch.",
+              "3. Kết luận thẳng thắn và gợi ý hành động gọn gàng."
+            ].join("\n");
+          }
+
+          // Default: Lục Hào Nạp Giáp
+          return [
+            ...baseRules,
+            "Phương pháp hiện tại: LỤC HÀO NẠP GIÁP (Dã Hạc / Tăng San Bốc Dịch).",
+            "Cách triển khai tự nhiên:",
+            "1. Xác định chính xác Dụng Thần theo câu hỏi (ví dụ: hỏi tình cảm/nhớ nhung thì xét Ứng hào và Tài/Quan tùy giới tính hoặc tâm ý đối phương; hỏi việc/tài lộc thì xét Phụ Mẫu/Thê Tài/Quan Quỷ tương ứng) đặt cạnh Hào Thế (bản thân người hỏi).",
+            "2. Phân tích chuỗi tương tác Ngũ Hành thực tế: Nguyệt Kiến và Nhật Kiến đang sinh, khắc, hợp hay xung Dụng Thần và Hào Thế? Có hào nào rơi vào Tuần Không (tạm rỗng/chưa thực) hay Phục Tàng không?",
+            "3. Phân tích Hào Động và Hào Biến dựa đúng theo quan hệ hồi đầu sinh, hồi đầu khắc, hóa hợp hay hóa xung đã tính sẵn trong dữ kiện (tuyệt đối không nhầm lẫn sinh thành khắc; ví dụ Hỏa sinh Thổ chứ không khắc Thổ).",
+            "4. Tổng hợp toàn bộ chuỗi lực lượng trên để đưa ra kết luận dứt khoát (thuận/nghịch, kết nối/ngắt kết nối, nên tiến/nên chờ) và lời khuyên thực tế, thấu tình đạt lý."
+          ].join("\n");
+        }
 
         btnRun.addEventListener("click", async () => {
-          if (appState.lines.length < 6) {
-            showToast("Hãy gieo đủ 6 hào trước khi nhờ AI luận quẻ.");
+          const st = getCurKdState();
+          const method = appState.activeKdMethod;
+          if (st.lines.length < 6) {
+            showToast("Hãy lập đủ quẻ trước khi nhờ AI luận giải.");
             return;
           }
-          if (appState.kdAiInterpreted) {
-            showToast("Quẻ này đã được luận xong. Bấm Gieo mới nếu muốn luận quẻ khác.");
+          if (st.aiInterpreted) {
+            showToast("Quẻ này đã được luận xong. Bấm Lập quẻ mới nếu muốn luận quẻ khác.");
             return;
           }
           const apiKey = keyInput.value.trim();
@@ -3830,22 +5143,13 @@
 
           const q = questionInput.value.trim() || "(Chưa nhập câu hỏi cụ thể)";
           const kdText = formatKinhDichText();
-          const systemPrompt = [
-            "Bạn là chuyên gia Kinh Dịch Lục Hào Nạp Giáp.",
-            "Nhiệm vụ: Luận giải quẻ hoàn toàn TRUNG LẬP, KHÁCH QUAN, không chiều lòng hay nịnh người hỏi, không suy diễn thông tin ngoài dữ liệu quẻ.",
-            "Quy trình luận rõ ràng:",
-            "1. Xác định Dụng Thần theo câu hỏi (nếu câu hỏi chung chung thì xét Thế/Ứng và hào động).",
-            "2. Đánh giá vượng/suy của Dụng Thần và Hào Thế theo Nhật Kiến, Nguyệt Kiến, Tuần Không, Phục Tàng.",
-            "3. Phân tích tác động của Hào Động và Quẻ Biến.",
-            "4. Kết luận thẳng thắn (Cát / Hung / Bình / Chờ thời) và gợi ý hành động thực tế, ngắn gọn bằng tiếng Việt."
-          ].join("\n");
-
+          const systemPrompt = buildMethodSystemPrompt(method);
           const userPrompt = `CÂU HỎI: ${q}\n\n${kdText}`;
 
           btnRun.disabled = true;
           btnRun.textContent = "Đang luận quẻ...";
           statusEl.className = "text-xs font-medium text-[#2c5e4f] bg-[#eef6f2] border border-[#cde0d6] rounded-xl px-3.5 py-2.5";
-          statusEl.textContent = "Đang gửi dữ liệu quẻ (phiên sạch, không lưu ký ức) tới Gemini API...";
+          statusEl.textContent = `Đang gửi dữ liệu ${KD_METHOD_INFO[method].fullTitle} (phiên sạch) tới Gemini API...`;
           statusEl.classList.remove("hidden");
 
           const modelCandidates = ["gemini-3.5-flash-lite", "gemini-2.5-flash"];
@@ -3861,7 +5165,7 @@
                   body: JSON.stringify({
                     systemInstruction: { parts: [{ text: systemPrompt }] },
                     contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-                    generationConfig: { temperature: 0.4 }
+                    generationConfig: { temperature: 0.65 }
                   })
                 }
               );
@@ -3880,10 +5184,13 @@
             if (!text.trim()) {
               throw lastErr || new Error("API không trả về nội dung luận giải.");
             }
-            appState.kdAiInterpreted = true;
-            btnRun.textContent = "Đã luận quẻ này (Bấm Gieo mới để luận tiếp)";
-            statusEl.textContent = "Hoàn tất luận giải trung lập.";
+            st.aiInterpreted = true;
+            st.aiRawText = text;
+            st.aiStatus = `Hoàn tất luận giải (${KD_METHOD_INFO[method].fullTitle}).`;
+            btnRun.textContent = "Đã luận quẻ này (Bấm Lập quẻ mới để luận tiếp)";
+            statusEl.textContent = st.aiStatus;
             renderAiInteractiveOutput(text);
+            st.aiHtml = outputEl.innerHTML;
             outputEl.classList.remove("hidden");
             outputEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
           } catch (err) {
@@ -3908,7 +5215,7 @@
 
       document.getElementById("btn-scroll-bottom").addEventListener("click", () => {
         window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
-        if (appState.activeTab === "kd" && appState.lines.length === 6) {
+        if (appState.activeTab === "kd" && getCurKdState().lines.length === 6) {
           const aiCard = document.getElementById("kd-ai-card");
           if (aiCard) {
             setTimeout(() => {
@@ -3921,10 +5228,11 @@
 
       initBtvFormControls();
       initKdAiControls();
+      renderKdMethodGuide();
       updateHeaderClock();
       setInterval(updateHeaderClock, 1000);
       syncQuestionUI();
-      renderCoins(appState.lastCoins, false);
+      renderCoins([3, 3, 2], false);
       renderLiveDiagram();
       updateExportStatuses();
       initOnlinePresence();
