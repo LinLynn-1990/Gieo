@@ -926,7 +926,7 @@
             <div id="coins-row" class="flex items-center justify-center gap-4 sm:gap-7 py-1.5 sm:py-2"></div>
 
             <div id="last-toss-status" class="text-center text-xs sm:text-sm font-medium text-[#6b5e52] min-h-[20px]">
-              Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.
+              Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào<span class="hidden sm:inline"> </span><br class="sm:hidden" />hoặc gieo nhanh 6 hào.
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -2082,7 +2082,7 @@
         },
         tieuthi: {
           shortTitle: "Kinh Dịch · Dịch Lâm",
-          fullTitle: "Tiêu Thị Dịch Lâm & Thời Không",
+          fullTitle: "Tiêu Thị Dịch Lâm<span class=\"hidden min-[460px]:inline\"> </span><br class=\"min-[460px]:hidden\">&amp; Thời Không",
           exportLabel: "Kinh Dịch (Tiêu Thị Dịch Lâm)",
           castMode: "coins",
           mechanism: "Xét trực tiếp cặp chuyển hóa Quẻ Chủ → Quẻ Biến (trong 4.096 biến quẻ của Tiêu Diên Thọ) kết hợp vượng suy của Bát Quái theo Tiết Khí và Thời Thần lúc khởi quẻ.",
@@ -3054,7 +3054,7 @@
       function renderKdMethodGuide() {
         const info = KD_METHOD_INFO[appState.activeKdMethod];
         document.getElementById("kd-tab-label").textContent = info.shortTitle;
-        document.getElementById("kd-guide-title").textContent = info.fullTitle;
+        document.getElementById("kd-guide-title").innerHTML = info.fullTitle;
         document.getElementById("label-export-kd").textContent = info.exportLabel;
 
         document.getElementById("kd-guide-content").innerHTML = `
@@ -3112,10 +3112,10 @@
         const st = getCurKdState();
         if (KD_METHOD_INFO[methodKey].castMode === "coins") {
           renderCoins(st.lastCoins || [3, 3, 2], false);
-          document.getElementById("last-toss-status").textContent =
+          document.getElementById("last-toss-status").innerHTML =
             st.lines.length === 6
-              ? `Đã lập xong quẻ ${KD_METHOD_INFO[methodKey].fullTitle}. Xem kết quả bên dưới.`
-              : "Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.";
+              ? `Đã lập xong quẻ ${KD_METHOD_INFO[methodKey].fullTitle.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&")}. Xem kết quả bên dưới.`
+              : 'Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào<span class="hidden sm:inline"> </span><br class="sm:hidden" />hoặc gieo nhanh 6 hào.';
         }
         renderLiveDiagram();
         renderResults(false);
@@ -3627,7 +3627,7 @@
         restoreKdAiViewForMethod(st);
         if (KD_METHOD_INFO[method].castMode === "coins") {
           renderCoins([3, 3, 2], false);
-          document.getElementById("last-toss-status").textContent = "Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào hoặc gieo nhanh 6 hào.";
+          document.getElementById("last-toss-status").innerHTML = 'Tĩnh tâm nghĩ về câu hỏi rồi bấm gieo từng hào<span class="hidden sm:inline"> </span><br class="sm:hidden" />hoặc gieo nhanh 6 hào.';
         }
         renderLiveDiagram();
         renderResults(false);
