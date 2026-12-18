@@ -70,13 +70,31 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-paper);
       color: var(--ink);
       background-image: radial-gradient(rgba(184, 134, 11, 0.06) 1px, transparent 1px);
       background-size: 22px 22px;
-      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    button, a, summary, [role="button"] {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 640px) {
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
     }
 
     .font-serif-title {
@@ -662,36 +680,36 @@
   <header class="border-b border-[#e5dac7] bg-[#fffdf8]/95 z-20">
     <div class="max-w-6xl mx-auto px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col gap-2">
       <!-- Row 1: Full-width Title -->
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-full flex items-center gap-2.5 sm:gap-3 min-w-0">
         <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-[#a62b21] text-[#fffdf8] flex items-center justify-center font-serif-title font-bold text-base sm:text-lg shadow-sm">
           易
         </div>
-        <div class="min-w-0 flex-1">
-          <h1 class="font-serif-title font-bold text-base sm:text-lg md:text-xl tracking-wide text-[#a62b21] leading-tight">
+        <div class="min-w-0 flex-1 flex flex-col justify-center">
+          <h1 class="w-full font-serif-title font-bold text-[15px] min-[400px]:text-base sm:text-lg md:text-xl tracking-[0.04em] sm:tracking-wider text-[#a62b21] leading-tight">
             KINH DỊCH QUÁN · BÁT TỰ · TỬ VI
           </h1>
-          <p class="text-[11px] sm:text-xs text-[#6b5e52]">Gieo Quẻ Đa Pháp · Tứ Trụ · Tử Vi &amp; Trích Xuất AI</p>
+          <p class="w-full text-[11px] sm:text-xs text-[#6b5e52] leading-snug">Gieo Quẻ Đa Pháp · Tứ Trụ · Tử Vi &amp; Trích Xuất AI</p>
         </div>
       </div>
 
-      <!-- Row 2: Live Calendar & Astronomical Info -->
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
-        <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+      <!-- Row 2: Live Calendar & Astronomical Info (stretches full width across desktop & mobile) -->
+      <div class="w-full flex flex-col md:flex-row items-stretch gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
+        <div class="w-full md:w-auto shrink-0 bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2.5 sm:px-3 py-1.5 flex items-center justify-between md:justify-start gap-2.5">
           <span id="live-clock" class="font-semibold text-[#a62b21] tabular-nums">--:--:--</span>
           <span id="live-solar" class="text-[#231f20]">--/--/----</span>
           <span id="live-lunar" class="text-[#6b5e52]">Âm lịch: --</span>
         </div>
-        <div class="w-full md:w-auto bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+        <div class="w-full md:flex-1 bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2.5 sm:px-3 py-1.5 flex flex-wrap items-center justify-between gap-x-2.5 gap-y-0.5">
           <span id="live-ganzhi" class="font-medium text-[#2c5e4f]">--</span>
-          <span class="text-[#d4c3aa]">|</span>
+          <span class="hidden sm:inline text-[#d4c3aa]">|</span>
           <span id="live-jieqi" class="text-[#6b5e52]">Tiết: --</span>
-          <span class="text-[#d4c3aa]">|</span>
+          <span class="hidden sm:inline text-[#d4c3aa]">|</span>
           <span id="live-xunkong" class="font-semibold text-[#b8860b]">Tuần Không: --</span>
         </div>
       </div>
 
-      <!-- Row 3: Left = Sổ Tay Đối Chiếu | Right = Người mới/Chuyên sâu + Compact Online Indicator -->
-      <div class="flex items-center justify-between gap-2 pt-0.5">
+      <!-- Row 3: Left = Sổ Tay Đối Chiếu | Right = Người mới/Chuyên sâu + Hướng dẫn + Compact Online Indicator -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pt-0.5">
         <button
           id="btn-open-journal"
           type="button"
@@ -703,13 +721,24 @@
           <span id="journal-count-badge" class="px-1.5 py-0.2 rounded-full bg-[#a62b21] text-white text-[10px] font-bold tabular-nums">0</span>
         </button>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
           <div id="kd-depth-toggle" class="flex items-center bg-[#f3eadb] p-0.5 sm:p-1 rounded-lg border border-[#e5dac7] text-[11px] sm:text-xs font-medium">
             <button type="button" data-mode="beginner" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition mode-pill-active cursor-pointer">Người mới</button>
             <button type="button" data-mode="pro" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition text-[#6b5e52] cursor-pointer">Chuyên sâu</button>
           </div>
 
-          <div class="inline-flex items-center gap-1.5 bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 py-1.5 text-xs text-[#2c5e4f]" title="Số tab/phiên đang mở trên trình duyệt">
+          <button
+            id="btn-open-guide"
+            type="button"
+            class="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-[#faf3e6] hover:bg-[#f0e5d1] border border-[#d9c8ae] text-[11px] sm:text-xs font-semibold text-[#a62b21] transition cursor-pointer shrink-0"
+            title="Cẩm nang hướng dẫn sử dụng toàn bộ tính năng"
+            aria-label="Hướng dẫn sử dụng"
+          >
+            <span>❓</span>
+            <span class="hidden sm:inline">Hướng dẫn</span>
+          </button>
+
+          <div class="inline-flex items-center gap-1 bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 py-1.5 text-xs text-[#2c5e4f]" title="Số tab/phiên đang mở trên trình duyệt">
             <span class="relative flex h-2 w-2">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
@@ -721,13 +750,13 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-3.5 sm:px-4 mt-4 sm:mt-5 space-y-5">
+  <main class="max-w-6xl w-full overflow-x-clip mx-auto px-3 sm:px-4 mt-3.5 sm:mt-5 space-y-4 sm:space-y-5">
     <!-- Top Section Tabs with Kinh Dịch 4-Method Dropdown -->
-    <nav class="sticky top-1.5 z-30 card p-1.5 flex items-center gap-1.5 sm:gap-2 bg-[#fffdf8]/95 backdrop-blur shadow-md" aria-label="Chuyển đổi bộ môn">
+    <nav class="sticky top-1.5 z-30 card p-1 sm:p-1.5 flex items-center gap-1 sm:gap-2 bg-[#fffdf8]/95 backdrop-blur shadow-md max-w-full" aria-label="Chuyển đổi bộ môn">
       <!-- Kinh Dịch Dropdown Button -->
-      <div class="relative flex-1" id="kd-method-dropdown-wrap">
-        <button type="button" id="tab-btn-kd" class="main-tab-btn main-tab-active w-full py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer">
-          <span>☯</span>
+      <div class="relative flex-1 min-w-0" id="kd-method-dropdown-wrap">
+        <button type="button" id="tab-btn-kd" class="main-tab-btn main-tab-active w-full py-2 sm:py-2.5 px-2 sm:px-3 rounded-xl text-[11px] min-[380px]:text-xs sm:text-sm font-bold flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer min-w-0">
+          <span class="shrink-0">☯</span>
           <span id="kd-tab-label" class="truncate">Kinh Dịch · Lục Hào</span>
           <svg id="kd-tab-chevron" class="w-3.5 h-3.5 shrink-0 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
@@ -735,7 +764,7 @@
         </button>
 
         <!-- Dropdown Menu (4 Methods) -->
-        <div id="kd-method-menu" class="hidden absolute left-0 right-0 mt-1.5 bg-[#fffdf8] border border-[#d9c8ae] rounded-xl shadow-xl p-1.5 z-40 space-y-1">
+        <div id="kd-method-menu" class="hidden absolute left-0 w-[min(90vw,22rem)] sm:w-auto sm:right-0 mt-1.5 bg-[#fffdf8] border border-[#d9c8ae] rounded-xl shadow-xl p-1.5 z-40 space-y-1">
           <button type="button" data-kd-method="luchao" class="kd-method-opt w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-start justify-between gap-2 bg-[#a62b21]/10 text-[#a62b21] font-bold">
             <div>
               <div>1. Lục Hào Nạp Giáp</div>
@@ -771,10 +800,10 @@
       </div>
 
       <!-- Bát Tự & Tử Vi Tab -->
-      <button type="button" id="tab-btn-btv" class="main-tab-btn flex-1 py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold text-[#6b5e52] hover:bg-[#faf3e6] flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
-        <span>📜</span>
-        <span class="sm:hidden">Bát Tự &amp; Tử Vi</span>
-        <span class="hidden sm:inline">Bát Tự &amp; Tử Vi Quán</span>
+      <button type="button" id="tab-btn-btv" class="main-tab-btn flex-1 min-w-0 py-2 sm:py-2.5 px-2 sm:px-3 rounded-xl text-[11px] min-[380px]:text-xs sm:text-sm font-bold text-[#6b5e52] hover:bg-[#faf3e6] flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer">
+        <span class="shrink-0">📜</span>
+        <span class="sm:hidden truncate">Bát Tự &amp; Tử Vi</span>
+        <span class="hidden sm:inline truncate">Bát Tự &amp; Tử Vi Quán</span>
       </button>
     </nav>
 
@@ -783,17 +812,17 @@
          ======================================================================= -->
     <div id="panel-kd" class="space-y-5">
       <!-- Method Guide Banner (Updates dynamically per selected Kinh Dịch method) -->
-      <details id="kd-method-guide-box" open class="card p-3.5 sm:p-4 bg-[#fffdf8] border-[#e5dac7]">
+      <details id="kd-method-guide-box" open class="group card p-3.5 sm:p-4 bg-[#fffdf8] border-[#e5dac7]">
         <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#2c5e4f]/10 text-[#2c5e4f] shrink-0">
+          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-[#2c5e4f]/10 text-[#2c5e4f] shrink-0">
               Hướng dẫn &amp; Cơ chế
             </span>
-            <h2 id="kd-guide-title" class="font-serif-title font-bold text-sm sm:text-base text-[#231f20] truncate">
+            <h2 id="kd-guide-title" class="font-serif-title font-bold text-[13px] min-[400px]:text-sm sm:text-base text-[#231f20] leading-snug">
               Lục Hào Nạp Giáp
             </h2>
           </div>
-          <span class="text-[11px] font-semibold text-[#6b5e52] shrink-0 underline">Thu gọn / Mở</span>
+          <span class="w-6 h-6 rounded-full bg-[#f3eadb] border border-[#e5dac7] inline-flex items-center justify-center text-[10px] font-bold text-[#6b5e52] shrink-0 transition-transform duration-200 group-open:rotate-180" aria-label="Thu gọn hoặc mở rộng">▼</span>
         </summary>
         <div id="kd-guide-content" class="mt-2.5 pt-2.5 border-t border-[#efe6d5] grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs leading-relaxed text-[#231f20]"></div>
       </details>
@@ -1400,15 +1429,67 @@
   </main>
 
   <!-- Journal / Notebook Popup Modal (Sổ Tay Đối Chiếu Quẻ) -->
+    <!-- User Guide Popup Modal -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-3 sm:p-4">
+    <div class="card max-w-2xl w-full max-h-[88dvh] flex flex-col bg-[#fffdf8] border-[#d6cbb5] shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-[#e5dac7] bg-[#faf3e6] flex items-center justify-between gap-2 shrink-0">
+        <h3 class="font-serif-title font-bold text-base sm:text-lg text-[#a62b21] truncate">
+          📖 Cẩm Nang Hướng Dẫn Sử Dụng
+        </h3>
+        <button id="btn-close-guide" type="button" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-[#d9c8ae] hover:bg-[#f0e5d1] text-[#231f20] cursor-pointer">
+          Đóng ✕
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-[13px] leading-relaxed text-[#231f20] flex-1">
+        <section class="p-3.5 rounded-xl bg-[#faf3e6] border border-[#e5dac7] space-y-1.5">
+          <h4 class="font-serif-title font-bold text-sm text-[#a62b21]">1. Chế độ hiển thị: Người mới vs. Chuyên sâu</h4>
+          <ul class="list-disc pl-4 space-y-1 text-[#3a322d]">
+            <li><strong>Người mới:</strong> Lược bớt thuật ngữ hàn lâm, tập trung giải thích ý nghĩa cốt lõi của quẻ/lá số bằng ngôn ngữ đời thường và gợi ý hành động thực tế.</li>
+            <li><strong>Chuyên sâu:</strong> Mở toàn bộ thông số học thuật (Lục Thân, Địa Chi, Vượng/Suy theo Nhật Nguyệt, Thần Sát, Tuần Không, Cách Cục Tử Vi, Bản đồ Phi Tinh) và yêu cầu AI phân tích từng bước lập luận âm dương – ngũ hành trước khi chốt kết luận.</li>
+          </ul>
+        </section>
+
+        <section class="p-3.5 rounded-xl bg-white border border-[#e5dac7] space-y-1.5">
+          <h4 class="font-serif-title font-bold text-sm text-[#2c5e4f]">2. Gieo Quẻ Kinh Dịch (4 Phương Pháp)</h4>
+          <ul class="list-disc pl-4 space-y-1 text-[#3a322d]">
+            <li><strong>Cách đặt câu hỏi chuẩn:</strong> Hỏi rõ <strong>1 việc cụ thể</strong>, có chủ thể và mốc thời gian (ví dụ: <em>"Dự án X ký kết trong tháng này có thuận lợi không?"</em> thay vì hỏi chung chung).</li>
+            <li><strong>1. Lục Hào Nạp Giáp:</strong> Hỏi việc cụ thể, phân định được/mất, tìm đồ, người đi xa, tài lộc, tình cảm.</li>
+            <li><strong>2. Mai Hoa Dịch Số:</strong> Bắt khoảnh khắc bất chợt, đoán nhanh xu hướng sự việc qua Thể – Dụng.</li>
+            <li><strong>3. Chu Dịch Cổ Pháp:</strong> Chiêm nghiệm triết lý, định hướng lớn, chọn thời cơ hành động qua Thoán từ &amp; Hào từ.</li>
+            <li><strong>4. Tiêu Thị Dịch Lâm &amp; Thời Không:</strong> Xem diễn biến theo chu kỳ mùa vụ và cát hung định tính qua Dịch Lâm.</li>
+            <li><strong>Lưu ý:</strong> Mỗi phương pháp lưu dữ liệu riêng biệt. Khi muốn gieo lại từ đầu cho câu hỏi mới, hãy bấm nút <strong>↻ Lập quẻ mới</strong> để làm sạch dữ liệu cũ.</li>
+          </ul>
+        </section>
+
+        <section class="p-3.5 rounded-xl bg-white border border-[#e5dac7] space-y-1.5">
+          <h4 class="font-serif-title font-bold text-sm text-[#b8860b]">3. Bát Tự &amp; Tử Vi Đẩu Số</h4>
+          <ul class="list-disc pl-4 space-y-1 text-[#3a322d]">
+            <li><strong>Nhập thông tin:</strong> Điền đầy đủ Ngày – Tháng – Năm – Giờ sinh (dương lịch) và Giới tính để hệ thống tự quy đổi lịch âm, tiết khí và lập lá số.</li>
+            <li><strong>Màu sắc Ngũ Hành:</strong> <span class="font-semibold text-[#15803d]">Xanh lá (Mộc)</span>, <span class="font-semibold text-[#b91c1c]">Đỏ (Hỏa)</span>, <span class="font-semibold text-[#92400e]">Nâu vàng (Thổ)</span>, <span class="font-semibold text-[#475569]">Xám bạc (Kim)</span>, <span class="font-semibold text-[#1d4ed8]">Xanh dương (Thủy)</span> áp dụng đồng bộ cho Can Chi và các sao.</li>
+            <li><strong>Tử Vi Đẩu Số:</strong> Chạm vào bất kỳ cung nào trên thiên bàn để xem <strong>Tam Phương Tứ Chính</strong> (cung chiếu &amp; tam hợp) hoặc bấm chuyển sang <strong>Bản Đồ Phi Tinh (Tứ Hóa)</strong> để xem 4 mũi tên màu bay từ cung đang chọn; chạm/rê chuột vào mũi tên để xem tên hóa khí.</li>
+          </ul>
+        </section>
+
+        <section class="p-3.5 rounded-xl bg-[#faf3e6] border border-[#e5dac7] space-y-1.5">
+          <h4 class="font-serif-title font-bold text-sm text-[#a62b21]">4. Luận Giải Bằng AI &amp; Sổ Tay Đối Chiếu</h4>
+          <ul class="list-disc pl-4 space-y-1 text-[#3a322d]">
+            <li><strong>AI Luận Quẻ Trực Tiếp:</strong> Nhập Google Gemini API Key (lưu cục bộ ngay trên trình duyệt của bạn, không gửi ra ngoài) để AI luận giải khách quan theo đúng nguyên lý ngũ hành sinh khắc.</li>
+            <li><strong>Copy Prompt Sang AI Khác:</strong> Dùng nút sao chép dữ liệu quẻ/lá số nếu muốn dán sang ChatGPT, Claude hoặc Gemini bản web.</li>
+            <li><strong>📓 Sổ Quẻ &amp; Đồng Bộ Thiết Bị:</strong> Bấm <strong>💾 Lưu vào Sổ</strong> sau khi luận để lưu lại câu hỏi, quẻ và lời giải; sau này mở <strong>📓 Sổ quẻ</strong> để đối chiếu thực tế, hoặc dùng <strong>Copy mã Sổ</strong> để chuyển dữ liệu sang điện thoại/máy tính khác.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <div id="journal-modal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-3 sm:p-4">
-    <div class="card max-w-2xl w-full max-h-[88vh] flex flex-col bg-[#fffdf8] border-[#d6cbb5] shadow-2xl overflow-hidden">
+    <div class="card max-w-2xl w-full max-h-[88dvh] flex flex-col bg-[#fffdf8] border-[#d6cbb5] shadow-2xl overflow-hidden">
       <!-- Modal Header -->
       <div class="px-4 py-3 border-b border-[#e5dac7] bg-[#faf3e6] flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <h3 class="font-serif-title font-bold text-base sm:text-lg text-[#a62b21] truncate">
             📓 Sổ Tay Đối Chiếu Quẻ &amp; Luận Giải
           </h3>
-          <p class="text-[11px] text-[#6b5e52] truncate">Bấm vào từng câu hỏi để xem quẻ, lời luận AI và ghi chú nghiệm lý thực tế</p>
         </div>
         <button id="btn-close-journal" type="button" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-[#d9c8ae] hover:bg-[#f0e5d1] text-[#231f20] cursor-pointer">
           Đóng ✕
@@ -5451,6 +5532,15 @@
         const importBox = document.getElementById("journal-import-box");
         const importInput = document.getElementById("journal-import-input");
 
+        document.getElementById("btn-open-guide").addEventListener("click", () => {
+          document.getElementById("guide-modal").classList.remove("hidden");
+        });
+        document.getElementById("btn-close-guide").addEventListener("click", () => {
+          document.getElementById("guide-modal").classList.add("hidden");
+        });
+        document.getElementById("guide-modal").addEventListener("click", (e) => {
+          if (e.target.id === "guide-modal") document.getElementById("guide-modal").classList.add("hidden");
+        });
         document.getElementById("btn-open-journal").addEventListener("click", () => {
           renderJournalList();
           modal.classList.remove("hidden");
