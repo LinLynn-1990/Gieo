@@ -661,47 +661,25 @@
   <!-- Header & Real-time Astronomical Calendar -->
   <header class="border-b border-[#e5dac7] bg-[#fffdf8]/95 z-20">
     <div class="max-w-6xl mx-auto px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col gap-2">
-      <div class="flex items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-[#a62b21] text-[#fffdf8] flex items-center justify-center font-serif-title font-bold text-base sm:text-lg shadow-sm">
-            易
-          </div>
-          <div class="min-w-0">
-            <h1 class="font-serif-title font-bold text-base sm:text-lg md:text-xl tracking-wide text-[#a62b21] leading-tight truncate">
-              KINH DỊCH QUÁN · BÁT TỰ · TỬ VI
-            </h1>
-            <p class="text-[11px] sm:text-xs text-[#6b5e52] truncate">Gieo Quẻ Đa Pháp · Tứ Trụ · Tử Vi &amp; Trích Xuất AI</p>
-          </div>
+      <!-- Row 1: Full-width Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-[#a62b21] text-[#fffdf8] flex items-center justify-center font-serif-title font-bold text-base sm:text-lg shadow-sm">
+          易
         </div>
-
-        <div class="flex shrink-0 items-center gap-2">
-          <div class="hidden md:flex bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2.5 py-1.5 items-center gap-1.5 text-xs text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-            </span>
-            <span class="font-medium">Đang mở: <strong class="online-count-val tabular-nums">1</strong></span>
-          </div>
-
-          <div id="kd-depth-toggle" class="flex items-center bg-[#f3eadb] p-0.5 sm:p-1 rounded-lg border border-[#e5dac7] text-[11px] sm:text-xs font-medium">
-            <button type="button" data-mode="beginner" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition mode-pill-active">Người mới</button>
-            <button type="button" data-mode="pro" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition text-[#6b5e52]">Chuyên sâu</button>
-          </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-serif-title font-bold text-base sm:text-lg md:text-xl tracking-wide text-[#a62b21] leading-tight">
+            KINH DỊCH QUÁN · BÁT TỰ · TỬ VI
+          </h1>
+          <p class="text-[11px] sm:text-xs text-[#6b5e52]">Gieo Quẻ Đa Pháp · Tứ Trụ · Tử Vi &amp; Trích Xuất AI</p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between md:justify-start gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
+      <!-- Row 2: Live Calendar & Astronomical Info -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
         <div class="bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span id="live-clock" class="font-semibold text-[#a62b21] tabular-nums">--:--:--</span>
           <span id="live-solar" class="text-[#231f20]">--/--/----</span>
           <span id="live-lunar" class="text-[#6b5e52]">Âm lịch: --</span>
-        </div>
-        <div class="md:hidden shrink-0 bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 py-1 flex items-center gap-1.5 text-[#2c5e4f]" title="Đếm số tab/phiên đang mở trên trình duyệt">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-          </span>
-          <span class="font-medium">Đang mở: <strong class="online-count-val tabular-nums">1</strong></span>
         </div>
         <div class="w-full md:w-auto bg-[#faf3e6] border border-[#e5dac7] rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span id="live-ganzhi" class="font-medium text-[#2c5e4f]">--</span>
@@ -709,6 +687,35 @@
           <span id="live-jieqi" class="text-[#6b5e52]">Tiết: --</span>
           <span class="text-[#d4c3aa]">|</span>
           <span id="live-xunkong" class="font-semibold text-[#b8860b]">Tuần Không: --</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Left = Sổ Tay Đối Chiếu | Right = Người mới/Chuyên sâu + Compact Online Indicator -->
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <button
+          id="btn-open-journal"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#faf3e6] hover:bg-[#f0e5d1] border border-[#d9c8ae] text-xs font-semibold text-[#231f20] shadow-xs active:scale-[0.98] transition cursor-pointer"
+          title="Mở Sổ tay lưu quẻ & đối chiếu nghiệm lý thực tế"
+        >
+          <span>📓</span>
+          <span>Sổ quẻ</span>
+          <span id="journal-count-badge" class="px-1.5 py-0.2 rounded-full bg-[#a62b21] text-white text-[10px] font-bold tabular-nums">0</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div id="kd-depth-toggle" class="flex items-center bg-[#f3eadb] p-0.5 sm:p-1 rounded-lg border border-[#e5dac7] text-[11px] sm:text-xs font-medium">
+            <button type="button" data-mode="beginner" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition mode-pill-active cursor-pointer">Người mới</button>
+            <button type="button" data-mode="pro" class="mode-btn px-2 sm:px-3 py-1 rounded-md transition text-[#6b5e52] cursor-pointer">Chuyên sâu</button>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 bg-[#eef6f2] border border-[#cde0d6] rounded-lg px-2 py-1.5 text-xs text-[#2c5e4f]" title="Số tab/phiên đang mở trên trình duyệt">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+            </span>
+            <strong class="online-count-val tabular-nums font-bold">1</strong>
+          </div>
         </div>
       </div>
     </div>
@@ -1062,9 +1069,14 @@
                 Phân tích chuỗi tương sinh – tương khắc – hợp – xung – tuần không theo đúng bộ môn đang chọn.
               </p>
             </div>
-            <button id="btn-kd-ai-run" type="button" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#2c5e4f] hover:bg-[#21473c] active:scale-[0.99] text-white shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
-              ✨ AI Luận Quẻ Này
-            </button>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="btn-save-journal" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#faf3e6] hover:bg-[#f0e5d1] border border-[#b45309]/50 text-[#92400e] active:scale-[0.99] transition cursor-pointer">
+                💾 Lưu vào Sổ
+              </button>
+              <button id="btn-kd-ai-run" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#2c5e4f] hover:bg-[#21473c] active:scale-[0.99] text-white shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                ✨ AI Luận Quẻ Này
+              </button>
+            </div>
           </div>
 
           <!-- Collapsible API Key Config -->
@@ -1301,7 +1313,7 @@
               <span class="inline-flex items-center gap-1"><span class="hoa-circle-tag hoa-quyen">Q</span> Hóa Quyền</span>
               <span class="inline-flex items-center gap-1"><span class="hoa-circle-tag hoa-khoa">K</span> Hóa Khoa</span>
               <span class="inline-flex items-center gap-1"><span class="hoa-circle-tag hoa-ky">Kỵ</span> Hóa Kỵ</span>
-              <span class="text-[#78716c]">(Cột trái ô cung: Cát tinh · Cột phải: Sát &amp; Ám tinh)</span>
+              <span class="text-[#78716c]">(Cột trái: Cát tinh · Cột phải: Sát &amp; Ám tinh · <strong>(Đ)</strong>/<strong>(H)</strong>: Đắc/Hãm 16 phụ tinh trọng yếu)</span>
             </div>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
               <strong class="text-[#231f20]">Màu Ngũ Hành Sao (Đậm: Dương · Nhạt: Âm):</strong>
@@ -1386,6 +1398,52 @@
       <textarea id="ai-export-preview" readonly rows="12" class="hidden w-full bg-[#faf6ee] border border-[#e5dac7] rounded-xl p-3.5 text-xs text-[#231f20] font-mono max-h-96 overflow-y-auto focus:outline-none focus:border-[#a62b21]"></textarea>
     </section>
   </main>
+
+  <!-- Journal / Notebook Popup Modal (Sổ Tay Đối Chiếu Quẻ) -->
+  <div id="journal-modal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-3 sm:p-4">
+    <div class="card max-w-2xl w-full max-h-[88vh] flex flex-col bg-[#fffdf8] border-[#d6cbb5] shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-4 py-3 border-b border-[#e5dac7] bg-[#faf3e6] flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 class="font-serif-title font-bold text-base sm:text-lg text-[#a62b21] truncate">
+            📓 Sổ Tay Đối Chiếu Quẻ &amp; Luận Giải
+          </h3>
+          <p class="text-[11px] text-[#6b5e52] truncate">Bấm vào từng câu hỏi để xem quẻ, lời luận AI và ghi chú nghiệm lý thực tế</p>
+        </div>
+        <button id="btn-close-journal" type="button" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-[#d9c8ae] hover:bg-[#f0e5d1] text-[#231f20] cursor-pointer">
+          Đóng ✕
+        </button>
+      </div>
+
+      <!-- Sync / Export / Import Toolbar -->
+      <div class="px-4 py-2.5 border-b border-[#efe6d5] bg-[#fffdf8] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-journal-export-code" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#2c5e4f] hover:bg-[#21473c] text-white transition cursor-pointer">
+            📋 Copy mã Sổ chuyển máy khác
+          </button>
+          <button id="btn-journal-toggle-import" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#faf3e6] hover:bg-[#f0e5d1] border border-[#d9c8ae] text-[#231f20] transition cursor-pointer">
+            📥 Dán mã nhập Sổ
+          </button>
+        </div>
+        <span id="journal-summary-label" class="text-[11px] font-semibold text-[#6b5e52]">0 bản ghi</span>
+      </div>
+
+      <!-- Import Box (Hidden by default) -->
+      <div id="journal-import-box" class="hidden px-4 py-3 border-b border-[#e5dac7] bg-[#faf6ee] space-y-2 shrink-0">
+        <label for="journal-import-input" class="block text-xs font-semibold text-[#231f20]">
+          Dán chuỗi mã Sổ tay từ thiết bị khác vào đây (hệ thống sẽ tự gộp thêm, không mất dữ liệu cũ):
+        </label>
+        <textarea id="journal-import-input" rows="3" placeholder='Dán mã bắt đầu bằng {"v":1,"items":[...]} hoặc KDQ_NB:...' class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-[#d9c8ae] bg-white focus:outline-none focus:border-[#a62b21]"></textarea>
+        <div class="flex items-center justify-end gap-2">
+          <button id="btn-journal-cancel-import" type="button" class="px-3 py-1.5 rounded-lg text-xs border border-[#d9c8ae] bg-white text-[#6b5e52] cursor-pointer">Hủy</button>
+          <button id="btn-journal-confirm-import" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#a62b21] hover:bg-[#7f1d15] text-white cursor-pointer">Gộp vào Sổ</button>
+        </div>
+      </div>
+
+      <!-- Scrollable List of Saved Readings -->
+      <div id="journal-list-container" class="p-3.5 sm:p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+    </div>
+  </div>
 
   <!-- In-page Pop-up Modal (Glossary) -->
   <div id="term-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
@@ -2305,6 +2363,26 @@
         "L.Thiên Hư": { elem: "Thủy", yang: false }
       };
 
+      // Đắc (Đ) / Hãm (H) table for 16 core auxiliary/malefic stars across 12 earthly branches (Tý=0..Hợi=11)
+      const MINOR_STAR_BRIGHTNESS = {
+        "Kình Dương": ["H","Đ","H","H","Đ","H","H","Đ","H","H","Đ","H"],
+        "Đà La":      ["H","Đ","H","H","Đ","H","H","Đ","H","H","Đ","H"],
+        "Hỏa Tinh":   ["H","H","Đ","Đ","H","Đ","Đ","H","H","H","Đ","H"],
+        "Linh Tinh":  ["H","H","Đ","Đ","H","Đ","Đ","H","H","H","Đ","H"],
+        "Địa Không":  ["H","H","Đ","H","H","Đ","H","H","Đ","H","H","Đ"],
+        "Địa Kiếp":   ["H","H","Đ","H","H","Đ","H","H","Đ","H","H","Đ"],
+        "Văn Xương":  ["Đ","Đ","H","Đ","Đ","Đ","H","Đ","Đ","Đ","H","Đ"],
+        "Văn Khúc":   ["Đ","Đ","H","Đ","Đ","Đ","H","Đ","Đ","Đ","H","Đ"],
+        "Lộc Tồn":    ["Đ","H","Đ","Đ","H","Đ","Đ","H","Đ","Đ","H","Đ"],
+        "Thiên Mã":   ["H","H","Đ","H","H","Đ","H","H","Đ","H","H","Đ"],
+        "Thiên Hình": ["H","H","Đ","Đ","H","H","H","H","Đ","Đ","H","H"],
+        "Thiên Riêu": ["H","H","Đ","Đ","H","H","H","H","H","Đ","Đ","H"],
+        "Thiên Khốc": ["Đ","Đ","H","Đ","H","H","Đ","Đ","H","Đ","H","H"],
+        "Thiên Hư":   ["Đ","Đ","H","Đ","H","H","Đ","Đ","H","Đ","H","H"],
+        "Tang Môn":   ["H","H","Đ","Đ","H","H","H","H","Đ","Đ","H","H"],
+        "Bạch Hổ":    ["H","H","Đ","Đ","H","H","H","H","Đ","Đ","H","H"]
+      };
+
       function getStarColorClass(starName) {
         const m = STAR_META[starName];
         if (!m) return "el-tho-yin";
@@ -2550,7 +2628,9 @@
         // category: "good" (left column) | "bad" (right column: Sát tinh & Ám tinh)
         function addMinor(chi, starName, category = "good") {
           const idx = ((chi % 12) + 12) % 12;
-          palaces[idx].minors.push({ name: starName, category, hoa: [] });
+          const bArr = MINOR_STAR_BRIGHTNESS[starName];
+          const status = bArr ? bArr[idx] : null;
+          palaces[idx].minors.push({ name: starName, category, status, hoa: [] });
         }
 
         // 1. Lục Cát & Sát Tinh theo Tháng / Giờ
@@ -3946,8 +4026,9 @@
             const hasHoa = m.hoa.length > 0;
             const hoaInfo = hasHoa ? getHoaCircleInfo(m.hoa[0]) : null;
             const wrapBg = hoaInfo ? `minor-hoa-highlight ${hoaInfo.bgCls}` : "";
+            const stTag = m.status ? `<span class="text-[9px] opacity-80 font-semibold">(${m.status})</span>` : "";
             const hoaTag = hoaInfo ? `<span class="hoa-circle-tag ${hoaInfo.cls}" title="${m.hoa[0]}">${hoaInfo.short}</span>` : "";
-            return `<div class="minor-item ${starCls} ${wrapBg}"><span>${m.name}</span>${hoaTag}</div>`;
+            return `<div class="minor-item ${starCls} ${wrapBg}"><span>${m.name}${stTag}</span>${hoaTag}</div>`;
           };
 
           const goodColHtml = goodMinors.map(renderMinorItem).join("");
@@ -4167,8 +4248,9 @@
         const majorsText = p.majors.length
           ? p.majors.map(m => `${m.name} (${m.status})${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ")
           : "Vô Chính Diệu";
-        const goodText = p.minors.filter(m => m.category === "good").map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ") || "Không có";
-        const badText = p.minors.filter(m => m.category === "bad").map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ") || "Không có";
+        const fmtM = (m) => `${m.name}${m.status ? " (" + m.status + ")" : ""}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`;
+        const goodText = p.minors.filter(m => m.category === "good").map(fmtM).join(", ") || "Không có";
+        const badText = p.minors.filter(m => m.category === "bad").map(fmtM).join(", ") || "Không có";
 
         const phiHtml = p.phiTinh.map(pt => {
           const targetPalace = tv.palaces[pt.targetChi];
@@ -4395,8 +4477,9 @@
           const majors = p.majors.length
             ? p.majors.map(m => `${m.name} (${m.status})${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ")
             : "Vô Chính Diệu";
-          const goodMinors = p.minors.filter(m => m.category === "good").map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ") || "Không có";
-          const badMinors = p.minors.filter(m => m.category === "bad").map(m => `${m.name}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`).join(", ") || "Không có";
+          const fmtExpM = (m) => `${m.name}${m.status ? " (" + m.status + ")" : ""}${m.hoa.length ? " [" + m.hoa.join(", ") + "]" : ""}`;
+          const goodMinors = p.minors.filter(m => m.category === "good").map(fmtExpM).join(", ") || "Không có";
+          const badMinors = p.minors.filter(m => m.category === "bad").map(fmtExpM).join(", ") || "Không có";
           const phiStr = p.phiTinh.map(pt => {
             const tPal = tv.palaces[pt.targetChi];
             return `Phi ${pt.type} (${pt.star}) -> ${pt.targetChi === p.chiIdx ? "Tự Hóa tại bản cung" : "Cung " + tPal.name + " [" + tPal.canName + " " + tPal.chiName + "]"}`;
@@ -5226,8 +5309,294 @@
         }
       });
 
+      /* ========================================================================
+         11. SỔ TAY ĐỐI CHIẾU QUẺ (LOCAL STORAGE + CROSS-DEVICE SYNC)
+         ======================================================================== */
+      const JOURNAL_STORAGE_KEY = "kdq_reading_journal_v1";
+
+      function loadJournalEntries() {
+        try {
+          const raw = localStorage.getItem(JOURNAL_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveJournalEntries(entries) {
+        try {
+          localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(entries));
+        } catch (e) {
+          showToast("Bộ nhớ trình duyệt đầy, hãy copy mã Sổ tay để sao lưu!");
+        }
+        updateJournalBadge(entries.length);
+      }
+
+      function updateJournalBadge(count) {
+        const badge = document.getElementById("journal-count-badge");
+        const label = document.getElementById("journal-summary-label");
+        if (badge) badge.textContent = String(count);
+        if (label) label.textContent = `${count} bản ghi`;
+      }
+
+      function escapeHtmlSafe(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatAiTextForJournalDisplay(raw) {
+        if (!raw || !raw.trim()) {
+          return '<p class="italic text-[#78716c]">Quẻ này được lưu khi chưa chạy AI Luận Quẻ.</p>';
+        }
+        return raw.split(/\r?\n/).filter(l => l.trim()).map(line => {
+          const trimmed = line.trim();
+          const isHeading = /^#{1,4}\s+/.test(trimmed);
+          const clean = trimmed.replace(/^#{1,4}\s+/, "").replace(/^[-*]\s+/, "• ");
+          const formatted = escapeHtmlSafe(clean).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+          return `<div class="${isHeading ? "font-serif-title font-bold text-[#a62b21] pt-1.5" : ""}">${formatted}</div>`;
+        }).join("");
+      }
+
+      function renderJournalList() {
+        const entries = loadJournalEntries();
+        updateJournalBadge(entries.length);
+        const container = document.getElementById("journal-list-container");
+        if (!container) return;
+
+        if (entries.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-10 px-4 bg-[#faf6ee] border border-dashed border-[#d9c8ae] rounded-xl space-y-2">
+              <div class="text-2xl">📓</div>
+              <div class="text-sm font-bold text-[#231f20]">Sổ tay đối chiếu đang trống</div>
+              <p class="text-xs text-[#6b5e52] max-w-md mx-auto leading-relaxed">
+                Sau khi gieo quẻ và bấm <strong>AI Luận Quẻ Này</strong>, hãy nhấn nút <strong>💾 Lưu vào Sổ</strong> để lưu lại câu hỏi, quẻ và lời luận giải nhằm đối chiếu với kết quả thực tế sau này.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const statusMeta = {
+          pending: { label: "⏳ Chờ nghiệm lý", cls: "bg-[#faf3e6] text-[#92400e] border-[#d9c8ae]" },
+          matched: { label: "✅ Ứng nghiệm đúng", cls: "bg-[#eef6f2] text-[#15803d] border-[#cde0d6]" },
+          missed:  { label: "❌ Chưa đúng / Khác", cls: "bg-[#fef2f2] text-[#991b1b] border-[#fecaca]" }
+        };
+
+        container.innerHTML = entries.map((item) => {
+          const st = statusMeta[item.outcome] || statusMeta.pending;
+          return `
+            <details class="group border border-[#e5dac7] rounded-xl bg-white overflow-hidden shadow-2xs" data-entry-id="${escapeHtmlSafe(item.id)}">
+              <summary class="px-3.5 py-2.5 cursor-pointer list-none flex items-start justify-between gap-2.5 hover:bg-[#faf6ee] transition select-none">
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                    <span class="font-bold text-[#2c5e4f] bg-[#eef6f2] px-2 py-0.5 rounded">${escapeHtmlSafe(item.methodTitle)}</span>
+                    <span class="text-[#6b5e52]">${escapeHtmlSafe(item.dateStr)}</span>
+                    <span class="px-2 py-0.5 rounded border font-semibold ${st.cls}">${st.label}</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-[#231f20] leading-snug break-words">
+                    ${escapeHtmlSafe(item.question)}
+                  </div>
+                </div>
+                <span class="shrink-0 text-xs font-bold text-[#6b5e52] group-open:rotate-180 transition-transform mt-1">▾</span>
+              </summary>
+
+              <div class="px-3.5 py-3 border-t border-[#efe6d5] bg-[#fffdf8] space-y-3 text-xs">
+                <!-- Hexagram Summary -->
+                <div class="bg-[#faf6ee] border border-[#e5dac7] rounded-lg p-2.5 space-y-1">
+                  <div class="font-bold text-[#a62b21] uppercase text-[10px] tracking-wider">Tóm gọn dữ kiện quẻ</div>
+                  <pre class="whitespace-pre-wrap font-mono text-[11px] text-[#231f20] leading-relaxed">${escapeHtmlSafe(item.hexSummary)}</pre>
+                </div>
+
+                <!-- Full AI Response -->
+                <div class="bg-white border border-[#e5dac7] rounded-lg p-2.5 space-y-1.5">
+                  <div class="font-bold text-[#2c5e4f] uppercase text-[10px] tracking-wider">Luận giải đầy đủ của AI</div>
+                  <div class="text-xs text-[#231f20] leading-relaxed space-y-1">
+                    ${formatAiTextForJournalDisplay(item.aiText)}
+                  </div>
+                </div>
+
+                <!-- Reality Verification Controls & Delete -->
+                <div class="bg-[#faf3e6]/70 border border-[#e5dac7] rounded-lg p-2.5 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-[#231f20] text-[11px]">Đối chiếu thực tế:</span>
+                    <div class="flex flex-wrap items-center gap-1">
+                      <button type="button" data-action="set-outcome" data-outcome="pending" data-id="${escapeHtmlSafe(item.id)}" class="px-2 py-0.5 rounded text-[10px] font-semibold border cursor-pointer ${item.outcome === "pending" ? "bg-[#b45309] text-white border-[#92400e]" : "bg-white text-[#6b5e52] border-[#d9c8ae]"}">⏳ Chờ</button>
+                      <button type="button" data-action="set-outcome" data-outcome="matched" data-id="${escapeHtmlSafe(item.id)}" class="px-2 py-0.5 rounded text-[10px] font-semibold border cursor-pointer ${item.outcome === "matched" ? "bg-[#15803d] text-white border-[#14532d]" : "bg-white text-[#6b5e52] border-[#d9c8ae]"}">✅ Đúng</button>
+                      <button type="button" data-action="set-outcome" data-outcome="missed" data-id="${escapeHtmlSafe(item.id)}" class="px-2 py-0.5 rounded text-[10px] font-semibold border cursor-pointer ${item.outcome === "missed" ? "bg-[#991b1b] text-white border-[#7f1d15]" : "bg-white text-[#6b5e52] border-[#d9c8ae]"}">❌ Khác</button>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" data-note-id="${escapeHtmlSafe(item.id)}" value="${escapeHtmlSafe(item.realNote || "")}" placeholder="Ghi chú diễn biến thực tế (VD: Ngày 25/12 đã liên lạc lại...)" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-[#d9c8ae] bg-white focus:outline-none focus:border-[#a62b21]" />
+                    <button type="button" data-action="save-note" data-id="${escapeHtmlSafe(item.id)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#2c5e4f] text-white cursor-pointer">Lưu chú</button>
+                  </div>
+                  <div class="flex justify-end pt-1">
+                    <button type="button" data-action="delete-entry" data-id="${escapeHtmlSafe(item.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#fef2f2] hover:bg-[#fee2e2] border border-[#fecaca] text-[#991b1b] cursor-pointer">
+                      🗑️ Xóa bản ghi này
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          `;
+        }).join("");
+      }
+
+      function initJournalControls() {
+        const modal = document.getElementById("journal-modal");
+        const importBox = document.getElementById("journal-import-box");
+        const importInput = document.getElementById("journal-import-input");
+
+        document.getElementById("btn-open-journal").addEventListener("click", () => {
+          renderJournalList();
+          modal.classList.remove("hidden");
+        });
+        document.getElementById("btn-close-journal").addEventListener("click", () => {
+          modal.classList.add("hidden");
+        });
+        modal.addEventListener("click", (e) => {
+          if (e.target.id === "journal-modal") modal.classList.add("hidden");
+        });
+
+        // Save current reading into Journal
+        document.getElementById("btn-save-journal").addEventListener("click", () => {
+          const st = getCurKdState();
+          const method = appState.activeKdMethod;
+          if (st.lines.length < 6) {
+            showToast("Hãy lập đủ quẻ trước khi lưu vào Sổ đối chiếu.");
+            return;
+          }
+          const q = questionInput.value.trim() || "(Câu hỏi chưa đặt tiêu đề)";
+          const cal = getCalendarInfo(st.castTime || new Date());
+          const hexSummary = formatKinhDichText();
+          const entries = loadJournalEntries();
+
+          const newEntry = {
+            id: "kd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            createdAt: Date.now(),
+            dateStr: `${cal.clock} · ${cal.solar} (Âm ${cal.lunar})`,
+            methodKey: method,
+            methodTitle: KD_METHOD_INFO[method].fullTitle,
+            question: q,
+            hexSummary,
+            aiText: st.aiRawText || "",
+            outcome: "pending",
+            realNote: ""
+          };
+
+          entries.unshift(newEntry);
+          saveJournalEntries(entries);
+          showToast("Đã lưu quẻ & luận giải vào Sổ tay đối chiếu!");
+        });
+
+        // Delegated actions inside Journal list (outcome, note, delete)
+        document.getElementById("journal-list-container").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          let entries = loadJournalEntries();
+
+          if (action === "delete-entry") {
+            entries = entries.filter(item => item.id !== id);
+            saveJournalEntries(entries);
+            renderJournalList();
+            showToast("Đã xóa quẻ khỏi Sổ tay.");
+          } else if (action === "set-outcome") {
+            const outcome = btn.dataset.outcome;
+            entries = entries.map(item => item.id === id ? { ...item, outcome } : item);
+            saveJournalEntries(entries);
+            renderJournalList();
+            showToast("Đã cập nhật trạng thái nghiệm lý.");
+          } else if (action === "save-note") {
+            const inp = document.querySelector(`input[data-note-id="${id}"]`);
+            const val = inp ? inp.value.trim() : "";
+            entries = entries.map(item => item.id === id ? { ...item, realNote: val } : item);
+            saveJournalEntries(entries);
+            showToast("Đã lưu ghi chú thực tế.");
+          }
+        });
+
+        // Copy full Journal code for cross-device transfer
+        document.getElementById("btn-journal-export-code").addEventListener("click", () => {
+          const entries = loadJournalEntries();
+          if (entries.length === 0) {
+            showToast("Sổ tay đang trống, chưa có dữ liệu để sao chép.");
+            return;
+          }
+          const payload = "KDQ_NB:" + JSON.stringify({ v: 1, exportedAt: new Date().toISOString(), items: entries });
+          if (execCopyFallback(payload)) {
+            showToast(`Đã sao chép mã Sổ tay (${entries.length} quẻ) để dán sang thiết bị khác!`);
+            return;
+          }
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(payload).then(() => {
+              showToast(`Đã sao chép mã Sổ tay (${entries.length} quẻ) để dán sang thiết bị khác!`);
+            }).catch(() => {
+              importBox.classList.remove("hidden");
+              importInput.value = payload;
+              importInput.select();
+              showToast("Đã hiện sẵn mã Sổ tay — hãy sao chép thủ công.");
+            });
+          }
+        });
+
+        // Toggle import box
+        document.getElementById("btn-journal-toggle-import").addEventListener("click", () => {
+          importBox.classList.toggle("hidden");
+          if (!importBox.classList.contains("hidden")) {
+            importInput.value = "";
+            importInput.focus();
+          }
+        });
+        document.getElementById("btn-journal-cancel-import").addEventListener("click", () => {
+          importBox.classList.add("hidden");
+        });
+
+        // Merge imported JSON code
+        document.getElementById("btn-journal-confirm-import").addEventListener("click", () => {
+          let raw = importInput.value.trim();
+          if (!raw) {
+            showToast("Vui lòng dán mã Sổ tay trước khi nhập.");
+            return;
+          }
+          if (raw.startsWith("KDQ_NB:")) raw = raw.slice(7).trim();
+          try {
+            const parsed = JSON.parse(raw);
+            const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+            if (!incoming) throw new Error("Cấu trúc mã không hợp lệ");
+
+            const current = loadJournalEntries();
+            const existingIds = new Set(current.map(x => x.id));
+            let addedCount = 0;
+            incoming.forEach(item => {
+              if (item && item.id && item.question && !existingIds.has(item.id)) {
+                current.push(item);
+                existingIds.add(item.id);
+                addedCount++;
+              }
+            });
+            current.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            saveJournalEntries(current);
+            renderJournalList();
+            importBox.classList.add("hidden");
+            importInput.value = "";
+            showToast(`Đã nhập thành công ${addedCount} quẻ mới vào Sổ tay!`);
+          } catch (err) {
+            showToast("Mã Sổ tay không đúng định dạng, vui lòng kiểm tra lại.");
+          }
+        });
+
+        updateJournalBadge(loadJournalEntries().length);
+      }
+
       initBtvFormControls();
       initKdAiControls();
+      initJournalControls();
       renderKdMethodGuide();
       updateHeaderClock();
       setInterval(updateHeaderClock, 1000);
