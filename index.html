@@ -814,15 +814,15 @@
       <!-- Method Guide Banner (Updates dynamically per selected Kinh Dịch method) -->
       <details id="kd-method-guide-box" open class="group card p-3.5 sm:p-4 bg-[#fffdf8] border-[#e5dac7]">
         <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
-          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
-            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-[#2c5e4f]/10 text-[#2c5e4f] shrink-0">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+            <span id="kd-guide-badge" class="px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider leading-tight text-center bg-[#2c5e4f]/10 text-[#2c5e4f] shrink-0">
               Hướng dẫn &amp; Cơ chế
             </span>
-            <h2 id="kd-guide-title" class="font-serif-title font-bold text-[13px] min-[400px]:text-sm sm:text-base text-[#231f20] leading-snug">
+            <h2 id="kd-guide-title" class="font-serif-title font-bold text-[13px] min-[390px]:text-sm sm:text-base text-[#231f20] leading-snug">
               Lục Hào Nạp Giáp
             </h2>
           </div>
-          <span class="w-6 h-6 rounded-full bg-[#f3eadb] border border-[#e5dac7] inline-flex items-center justify-center text-[10px] font-bold text-[#6b5e52] shrink-0 transition-transform duration-200 group-open:rotate-180" aria-label="Thu gọn hoặc mở rộng">▼</span>
+          <span class="inline-flex items-center justify-center px-1 text-[11px] font-bold text-[#6b5e52] shrink-0 transition-transform duration-200 group-open:rotate-180" aria-label="Thu gọn hoặc mở rộng">▼</span>
         </summary>
         <div id="kd-guide-content" class="mt-2.5 pt-2.5 border-t border-[#efe6d5] grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs leading-relaxed text-[#231f20]"></div>
       </details>
@@ -2082,7 +2082,7 @@
         },
         tieuthi: {
           shortTitle: "Kinh Dịch · Dịch Lâm",
-          fullTitle: "Tiêu Thị Dịch Lâm<span class=\"hidden min-[460px]:inline\"> </span><br class=\"min-[460px]:hidden\">&amp; Thời Không",
+          fullTitle: "Tiêu Thị Dịch Lâm & Thời Không",
           exportLabel: "Kinh Dịch (Tiêu Thị Dịch Lâm)",
           castMode: "coins",
           mechanism: "Xét trực tiếp cặp chuyển hóa Quẻ Chủ → Quẻ Biến (trong 4.096 biến quẻ của Tiêu Diên Thọ) kết hợp vượng suy của Bát Quái theo Tiết Khí và Thời Thần lúc khởi quẻ.",
@@ -3051,10 +3051,39 @@
 
       tabBtnBtv.addEventListener("click", () => switchMainTab("btv"));
 
+            function syncGuideBadgeWrap() {
+        const badgeEl = document.getElementById("kd-guide-badge");
+        const titleEl = document.getElementById("kd-guide-title");
+        if (!badgeEl || !titleEl) return;
+        titleEl.style.fontSize = "";
+        badgeEl.innerHTML = "Hướng dẫn &amp; Cơ chế";
+        badgeEl.classList.remove("rounded-xl", "py-1");
+        badgeEl.classList.add("rounded-full", "py-0.5");
+
+        let lineHeight = parseFloat(getComputedStyle(titleEl).lineHeight) || 22;
+        if (titleEl.offsetHeight > lineHeight * 1.45) {
+          const basePx = parseFloat(getComputedStyle(titleEl).fontSize) || 14;
+          for (let px = basePx - 0.5; px >= 11.5; px -= 0.5) {
+            titleEl.style.fontSize = px + "px";
+            lineHeight = parseFloat(getComputedStyle(titleEl).lineHeight) || (px * 1.35);
+            if (titleEl.offsetHeight <= lineHeight * 1.45) break;
+          }
+        }
+
+        lineHeight = parseFloat(getComputedStyle(titleEl).lineHeight) || 20;
+        if (titleEl.offsetHeight > lineHeight * 1.45) {
+          badgeEl.innerHTML = "Hướng dẫn<br />&amp; Cơ chế";
+          badgeEl.classList.remove("rounded-full", "py-0.5");
+          badgeEl.classList.add("rounded-xl", "py-1");
+        }
+      }
+      window.addEventListener("resize", syncGuideBadgeWrap);
+
       function renderKdMethodGuide() {
         const info = KD_METHOD_INFO[appState.activeKdMethod];
         document.getElementById("kd-tab-label").textContent = info.shortTitle;
         document.getElementById("kd-guide-title").innerHTML = info.fullTitle;
+        syncGuideBadgeWrap();
         document.getElementById("label-export-kd").textContent = info.exportLabel;
 
         document.getElementById("kd-guide-content").innerHTML = `
@@ -3108,6 +3137,7 @@
         appState.activeKdMethod = methodKey;
         closeKdDropdown();
         renderKdMethodGuide();
+      requestAnimationFrame(syncGuideBadgeWrap);
 
         const st = getCurKdState();
         if (KD_METHOD_INFO[methodKey].castMode === "coins") {
