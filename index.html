@@ -1517,6 +1517,13 @@
           <button id="btn-journal-toggle-import" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#faf3e6] hover:bg-[#f0e5d1] border border-[#d9c8ae] text-[#231f20] transition cursor-pointer">
             📥 Dán mã nhập Sổ
           </button>
+          <button id="btn-journal-export-file" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-[#faf3e6] border border-[#d9c8ae] text-[#2c5e4f] transition cursor-pointer">
+            💾 Tải .json
+          </button>
+          <button id="btn-journal-import-file" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-[#faf3e6] border border-[#d9c8ae] text-[#231f20] transition cursor-pointer">
+            📂 Mở .json
+          </button>
+          <input id="journal-file-input" type="file" accept=".json,application/json,text/plain" class="hidden" />
         </div>
         <span id="journal-summary-label" class="text-[11px] font-semibold text-[#6b5e52]">0 bản ghi</span>
       </div>
@@ -1526,7 +1533,7 @@
         <label for="journal-import-input" class="block text-xs font-semibold text-[#231f20]">
           Dán chuỗi mã Sổ tay từ thiết bị khác vào đây (hệ thống sẽ tự gộp thêm, không mất dữ liệu cũ):
         </label>
-        <textarea id="journal-import-input" rows="3" placeholder='Dán mã bắt đầu bằng {"v":1,"items":[...]} hoặc KDQ_NB:...' class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-[#d9c8ae] bg-white focus:outline-none focus:border-[#a62b21]"></textarea>
+        <textarea id="journal-import-input" rows="3" placeholder='Dán mã KDQ_Z:..., KDQ_NB:... hoặc JSON {"v":1,"items":[...]}' class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-[#d9c8ae] bg-white focus:outline-none focus:border-[#a62b21]"></textarea>
         <div class="flex items-center justify-end gap-2">
           <button id="btn-journal-cancel-import" type="button" class="px-3 py-1.5 rounded-lg text-xs border border-[#d9c8ae] bg-white text-[#6b5e52] cursor-pointer">Hủy</button>
           <button id="btn-journal-confirm-import" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#a62b21] hover:bg-[#7f1d15] text-white cursor-pointer">Gộp vào Sổ</button>
@@ -5652,27 +5659,125 @@
           }
         });
 
-        // Copy full Journal code for cross-device transfer
-        document.getElementById("btn-journal-export-code").addEventListener("click", () => {
+        // Helper: merge parsed journal JSON object/array into localStorage
+        function mergeJournalPayload(parsed) {
+          const incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+          if (!incoming) throw new Error("Cấu trúc mã không hợp lệ");
+          const current = loadJournalEntries();
+          const existingIds = new Set(current.map(x => x.id));
+          let addedCount = 0;
+          incoming.forEach(item => {
+            if (item && item.id && item.question && !existingIds.has(item.id)) {
+              current.push(item);
+              existingIds.add(item.id);
+              addedCount++;
+            }
+          });
+          current.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          saveJournalEntries(current);
+          renderJournalList();
+          return addedCount;
+        }
+
+        // Helper: encode string -> KDQ_Z:<base64(gzip)> (fallback KDQ_NB:<json>)
+        async function compressJournalPayload(jsonStr) {
+          if (typeof CompressionStream === "function") {
+            const stream = new Blob([jsonStr]).stream().pipeThrough(new CompressionStream("gzip"));
+            const buf = await new Response(stream).arrayBuffer();
+            const bytes = new Uint8Array(buf);
+            let bin = "";
+            for (let i = 0; i < bytes.length; i += 0x8000) {
+              bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+            }
+            return "KDQ_Z:" + btoa(bin);
+          }
+          return "KDQ_NB:" + jsonStr;
+        }
+
+        // Helper: decode KDQ_Z: / KDQ_NB: / raw JSON -> string
+        async function decodeJournalRaw(raw) {
+          const s = raw.trim();
+          if (s.startsWith("KDQ_Z:")) {
+            if (typeof DecompressionStream !== "function") {
+              throw new Error("Trình duyệt không hỗ trợ giải nén mã KDQ_Z");
+            }
+            const b64 = s.slice(6).replace(/\s+/g, "");
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+            return await new Response(stream).text();
+          }
+          if (s.startsWith("KDQ_NB:")) return s.slice(7).trim();
+          return s;
+        }
+
+        // Copy compressed Journal code (KDQ_Z:) for cross-device transfer
+        document.getElementById("btn-journal-export-code").addEventListener("click", async () => {
           const entries = loadJournalEntries();
           if (entries.length === 0) {
             showToast("Sổ tay đang trống, chưa có dữ liệu để sao chép.");
             return;
           }
-          const payload = "KDQ_NB:" + JSON.stringify({ v: 1, exportedAt: new Date().toISOString(), items: entries });
+          const jsonStr = JSON.stringify({ v: 1, exportedAt: new Date().toISOString(), items: entries });
+          const payload = await compressJournalPayload(jsonStr);
+          const pct = Math.max(0, Math.round((1 - payload.length / jsonStr.length) * 100));
+          const msg = payload.startsWith("KDQ_Z:")
+            ? `Đã copy mã nén (${entries.length} quẻ · gọn hơn ${pct}%)!`
+            : `Đã sao chép mã Sổ tay (${entries.length} quẻ)!`;
+
           if (execCopyFallback(payload)) {
-            showToast(`Đã sao chép mã Sổ tay (${entries.length} quẻ) để dán sang thiết bị khác!`);
+            showToast(msg);
             return;
           }
           if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
             navigator.clipboard.writeText(payload).then(() => {
-              showToast(`Đã sao chép mã Sổ tay (${entries.length} quẻ) để dán sang thiết bị khác!`);
+              showToast(msg);
             }).catch(() => {
               importBox.classList.remove("hidden");
               importInput.value = payload;
               importInput.select();
               showToast("Đã hiện sẵn mã Sổ tay — hãy sao chép thủ công.");
             });
+          }
+        });
+
+        // Export Journal as .json file
+        document.getElementById("btn-journal-export-file").addEventListener("click", () => {
+          const entries = loadJournalEntries();
+          if (entries.length === 0) {
+            showToast("Sổ tay đang trống, chưa có dữ liệu để tải.");
+            return;
+          }
+          const jsonStr = JSON.stringify({ v: 1, exportedAt: new Date().toISOString(), items: entries }, null, 2);
+          const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `so-tay-kinh-dich-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(`Đã tải file Sổ tay (${entries.length} quẻ)!`);
+        });
+
+        // Import Journal from .json file
+        const journalFileInput = document.getElementById("journal-file-input");
+        document.getElementById("btn-journal-import-file").addEventListener("click", () => {
+          journalFileInput.value = "";
+          journalFileInput.click();
+        });
+        journalFileInput.addEventListener("change", async () => {
+          const file = journalFileInput.files && journalFileInput.files[0];
+          if (!file) return;
+          try {
+            const raw = await file.text();
+            const jsonStr = await decodeJournalRaw(raw);
+            const addedCount = mergeJournalPayload(JSON.parse(jsonStr));
+            showToast(addedCount > 0 ? `Đã nhập thêm ${addedCount} quẻ từ file!` : "Tất cả quẻ trong file đã có sẵn trong Sổ.");
+          } catch (err) {
+            showToast("Không đọc được file — hãy kiểm tra đúng file .json Sổ tay.");
           }
         });
 
@@ -5688,37 +5793,21 @@
           importBox.classList.add("hidden");
         });
 
-        // Merge imported JSON code
-        document.getElementById("btn-journal-confirm-import").addEventListener("click", () => {
-          let raw = importInput.value.trim();
+        // Merge imported code (supports KDQ_Z: gzip, KDQ_NB:, and raw JSON)
+        document.getElementById("btn-journal-confirm-import").addEventListener("click", async () => {
+          const raw = importInput.value.trim();
           if (!raw) {
             showToast("Vui lòng dán mã Sổ tay trước khi nhập.");
             return;
           }
-          if (raw.startsWith("KDQ_NB:")) raw = raw.slice(7).trim();
           try {
-            const parsed = JSON.parse(raw);
-            const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
-            if (!incoming) throw new Error("Cấu trúc mã không hợp lệ");
-
-            const current = loadJournalEntries();
-            const existingIds = new Set(current.map(x => x.id));
-            let addedCount = 0;
-            incoming.forEach(item => {
-              if (item && item.id && item.question && !existingIds.has(item.id)) {
-                current.push(item);
-                existingIds.add(item.id);
-                addedCount++;
-              }
-            });
-            current.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            saveJournalEntries(current);
-            renderJournalList();
+            const jsonStr = await decodeJournalRaw(raw);
+            const addedCount = mergeJournalPayload(JSON.parse(jsonStr));
             importBox.classList.add("hidden");
             importInput.value = "";
-            showToast(`Đã nhập thành công ${addedCount} quẻ mới vào Sổ tay!`);
-          } catch (err) {
-            showToast("Mã Sổ tay không đúng định dạng, vui lòng kiểm tra lại.");
+            showToast(addedCount > 0 ? `Đã gộp thêm ${addedCount} quẻ mới vào Sổ tay!` : "Tất cả quẻ trong mã đã có sẵn trong Sổ.");
+          } catch (e) {
+            showToast("Mã không hợp lệ! Vui lòng kiểm tra lại.");
           }
         });
 
