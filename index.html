@@ -2339,17 +2339,18 @@
       ];
 
       const STAR_BRIGHTNESS = {
-        "Tử Vi":      ["Bình","Đắc","Miếu","Vượng","Đắc","Vượng","Miếu","Đắc","Vượng","Bình","Đắc","Vượng"],
-        "Thiên Cơ":   ["Miếu","Hãm","Đắc","Vượng","Đắc","Bình","Miếu","Hãm","Đắc","Vượng","Đắc","Bình"],
-        "Thái Dương": ["Hãm","Hãm","Vượng","Miếu","Vượng","Miếu","Miếu","Đắc","Bình","Hãm","Hãm","Hãm"],
-        "Vũ Khúc":    ["Vượng","Miếu","Đắc","Hãm","Miếu","Bình","Vượng","Miếu","Đắc","Hãm","Miếu","Bình"],
-        "Thiên Đồng": ["Vượng","Hãm","Đắc","Miếu","Bình","Miếu","Hãm","Hãm","Vượng","Bình","Bình","Miếu"],
+        // Index: Tý=0, Sửu=1, Dần=2, Mão=3, Thìn=4, Tỵ=5, Ngọ=6, Mùi=7, Thân=8, Dậu=9, Tuất=10, Hợi=11
+        "Tử Vi":      ["Bình","Đắc","Miếu","Vượng","Đắc","Miếu","Miếu","Đắc","Miếu","Vượng","Đắc","Bình"],
+        "Thiên Cơ":   ["Đắc","Đắc","Hãm","Miếu","Miếu","Vượng","Đắc","Đắc","Vượng","Miếu","Miếu","Hãm"],
+        "Thái Dương": ["Hãm","Hãm","Vượng","Miếu","Vượng","Vượng","Miếu","Đắc","Bình","Hãm","Hãm","Hãm"],
+        "Vũ Khúc":    ["Vượng","Miếu","Đắc","Hãm","Miếu","Bình","Vượng","Miếu","Đắc","Vượng","Miếu","Bình"],
+        "Thiên Đồng": ["Vượng","Hãm","Bình","Miếu","Bình","Miếu","Hãm","Hãm","Vượng","Hãm","Bình","Miếu"],
         "Liêm Trinh": ["Bình","Đắc","Miếu","Hãm","Vượng","Hãm","Bình","Đắc","Miếu","Hãm","Vượng","Hãm"],
         "Thiên Phủ":  ["Miếu","Miếu","Miếu","Bình","Vượng","Đắc","Vượng","Miếu","Đắc","Bình","Vượng","Đắc"],
         "Thái Âm":    ["Miếu","Miếu","Hãm","Hãm","Hãm","Hãm","Hãm","Bình","Đắc","Vượng","Vượng","Miếu"],
         "Tham Lang":  ["Vượng","Miếu","Bình","Đắc","Miếu","Hãm","Vượng","Miếu","Bình","Đắc","Miếu","Hãm"],
         "Cự Môn":     ["Vượng","Hãm","Miếu","Miếu","Hãm","Bình","Vượng","Hãm","Miếu","Miếu","Hãm","Bình"],
-        "Thiên Tướng":["Miếu","Miếu","Miếu","Hãm","Đắc","Đắc","Vượng","Đắc","Miếu","Hãm","Đắc","Đắc"],
+        "Thiên Tướng":["Miếu","Đắc","Miếu","Hãm","Vượng","Đắc","Vượng","Đắc","Miếu","Hãm","Vượng","Đắc"],
         "Thiên Lương":["Vượng","Đắc","Miếu","Miếu","Vượng","Hãm","Miếu","Đắc","Hãm","Bình","Vượng","Hãm"],
         "Thất Sát":   ["Vượng","Đắc","Miếu","Hãm","Bình","Bình","Vượng","Đắc","Miếu","Hãm","Bình","Bình"],
         "Phá Quân":   ["Miếu","Vượng","Hãm","Đắc","Vượng","Hãm","Miếu","Vượng","Hãm","Đắc","Vượng","Hãm"]
@@ -2653,14 +2654,20 @@
         const lYearCan = ((lunar.year - 4) % 10 + 10) % 10;
         const lYearChi = ((lunar.year - 4) % 12 + 12) % 12;
         const isYangYear = (lYearCan % 2 === 0);
-        const thuanNghich = ((isYangYear && isMale) || (!isYangYear && !isMale)) ? "Âm Dương Thuận Lý" : "Âm Dương Nghịch Lý";
-        const isForward = (thuanNghich === "Âm Dương Thuận Lý");
+
+        // Chiều đi Đại Hạn / Bác Sĩ / Hỏa Linh / Tràng Sinh: Dương Nam – Âm Nữ = Thuận
+        const isForward = (isYangYear && isMale) || (!isYangYear && !isMale);
 
         // Mặc định tính tháng nhuận theo tháng chính (khớp công cụ lập lá số Tử Vi Cổ Học)
         const effLunarMonth = lunar.month;
 
         const menhChi = ((2 + (effLunarMonth - 1) - hourChi) % 12 + 12) % 12;
         const thanChi = (2 + (effLunarMonth - 1) + hourChi) % 12;
+
+        // Âm Dương Thuận / Nghịch Lý: so sánh tính chất năm với tính chất cung Mệnh
+        // Cung Dương: Tý Dần Thìn Ngọ Thân Tuất (0,2,4,6,8,10)
+        const menhIsYang = [0, 2, 4, 6, 8, 10].includes(menhChi);
+        const thuanNghich = (isYangYear === menhIsYang) ? "Âm Dương Thuận Lý" : "Âm Dương Nghịch Lý";
 
         const danCan = ((lYearCan % 5) * 2 + 2) % 10;
         const palaceCans = new Array(12);
@@ -4776,7 +4783,10 @@
         const viewYear = parseInt(document.getElementById("inpViewYear").value, 10) || 2026;
 
         const sections = [];
-        sections.push(`CÂU HỎI / VẤN ĐỀ CẦN LUẬN: ${q}`);
+        // Chỉ đưa câu hỏi vào khi người dùng chọn Kinh Dịch
+        if (wantKd) {
+          sections.push(`CÂU HỎI / VẤN ĐỀ CẦN LUẬN: ${q}`);
+        }
         if (wantBazi || wantTuvi) {
           sections.push(`NĂM XEM VẬN HẠN: ${viewYear}`);
         }
